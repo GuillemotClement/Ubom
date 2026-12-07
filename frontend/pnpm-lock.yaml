@@ -227,13 +227,13 @@ importers:
         version: 22.8.0(chokidar@6.0.0)(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
       '@angular/build':
         specifier: ^22.1.8
-        version: 22.3.0(@angular/compiler-cli@22.3.0(@angular/compiler@22.3.0)(typescript@6.0.3))(@angular/compiler@22.3.0)(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(jiti@2.7.0)(postcss@8.5.33)(supports-color@8.1.1)(tailwindcss@4.3.5)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12(jsdom@28.1.0(supports-color@8.1.1))(vite@8.3.8(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)))
+        version: 22.3.0(@angular/compiler-cli@22.3.2(@angular/compiler@22.3.0)(typescript@6.0.3))(@angular/compiler@22.3.0)(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(jiti@2.7.0)(postcss@8.5.33)(supports-color@8.1.1)(tailwindcss@4.3.5)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12(jsdom@28.1.0(supports-color@8.1.1))(vite@8.3.8(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)))
       '@angular/cli':
         specifier: ^22.1.8
         version: 22.3.0(chokidar@6.0.0)
       '@angular/compiler-cli':
-        specifier: ^22.1.0
-        version: 22.3.0(@angular/compiler@22.3.0)(typescript@6.0.3)
+        specifier: ^22.3.2
+        version: 22.3.2(@angular/compiler@22.3.0)(typescript@6.0.3)
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
@@ -413,12 +413,12 @@ packages:
       '@angular/core': 22.3.0
       rxjs: ^6.5.3 || ^7.4.0
 
-  '@angular/compiler-cli@22.3.0':
-    resolution: {integrity: sha512-eSBIg9CdJL7CQhLbNFBKrZw2bFJx9USBi4b6aXaiiLb2/i17qXXuqXkX4pM61JSeAREDEM9tNWteDLLQQovAjg==}
+  '@angular/compiler-cli@22.3.2':
+    resolution: {integrity: sha512-8AYk8kf4McP1h/Agj+2sKwUEUEGpP9wl4zBVjgW6ac3HgiIZ3+9Xk30gBqdV58D1/Q+/z4bi/Jm8qx+/2Zvv2A==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
-      '@angular/compiler': 22.3.0
+      '@angular/compiler': 22.3.2
       typescript: '>=6.0 <6.1'
     peerDependenciesMeta:
       typescript:
@@ -3401,12 +3401,12 @@ snapshots:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
       typescript: 6.0.3
 
-  '@angular/build@22.3.0(@angular/compiler-cli@22.3.0(@angular/compiler@22.3.0)(typescript@6.0.3))(@angular/compiler@22.3.0)(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(jiti@2.7.0)(postcss@8.5.33)(supports-color@8.1.1)(tailwindcss@4.3.5)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12(jsdom@28.1.0(supports-color@8.1.1))(vite@8.3.8(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)))':
+  '@angular/build@22.3.0(@angular/compiler-cli@22.3.2(@angular/compiler@22.3.0)(typescript@6.0.3))(@angular/compiler@22.3.0)(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(@angular/platform-browser@22.3.0(@angular/common@22.3.0(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.0(@angular/compiler@22.3.0)(rxjs@7.8.2)))(jiti@2.7.0)(postcss@8.5.33)(supports-color@8.1.1)(tailwindcss@4.3.5)(tslib@2.9.1)(typescript@6.0.3)(vitest@4.1.12(jsdom@28.1.0(supports-color@8.1.1))(vite@8.3.8(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)))':
     dependencies:
       '@ampproject/remapping': 2.3.0
       '@angular-devkit/architect': 0.2203.0(chokidar@6.0.0)
       '@angular/compiler': 22.3.0
-      '@angular/compiler-cli': 22.3.0(@angular/compiler@22.3.0)(typescript@6.0.3)
+      '@angular/compiler-cli': 22.3.2(@angular/compiler@22.3.0)(typescript@6.0.3)
       '@babel/core': 8.1.0
       '@inquirer/confirm': 6.4.0
       '@parcel/watcher': 2.6.0
@@ -3497,7 +3497,7 @@ snapshots:
       rxjs: 7.8.2
       tslib: 2.9.1
 
-  '@angular/compiler-cli@22.3.0(@angular/compiler@22.3.0)(typescript@6.0.3)':
+  '@angular/compiler-cli@22.3.2(@angular/compiler@22.3.0)(typescript@6.0.3)':
     dependencies:
       '@angular/compiler': 22.3.0
       '@babel/core': 8.1.0
