@@ -1,0 +1,64 @@
+<div class="min-h-screen container mx-auto flex justify-center items-center">
+  <div class="border border-gray-200 shadow bg-gray-50 w-150 rounded p-10">
+    <form [formRoot]="registerForm" class="flex flex-col gap-y-5">
+      <app-form-title title="Inscription" />
+
+      <app-form-input-text
+        label="Email"
+        inputId="email"
+        type="email"
+        placeholder="Email"
+        [field]="registerForm.email"
+      >
+        <svg lucideMail inputIcon></svg>
+      </app-form-input-text>
+
+      <app-form-input-text
+        label="Nom d'utilisateur"
+        inputId="username"
+        placeholder="Nom d'utilisateur"
+        [field]="registerForm.username"
+      >
+        <svg lucideUser inputIcon></svg>
+      </app-form-input-text>
+
+      <app-form-input-text
+        label="Mot de passe"
+        inputId="password"
+        type="password"
+        placeholder="Mot de passe"
+        [field]="registerForm.password"
+      >
+        <svg lucideKeyRound inputIcon></svg>
+      </app-form-input-text>
+
+      <a routerLink="/" pButton variant="outlined" severity="secondary">J'ai déjà un compte</a>
+
+      <!-- TODO: use a component -->
+      @for (error of registerForm().errors(); track error.kind) {
+        <p class="text-red-600 text-sm" role="alert">{{ error.message }}</p>
+      }
+
+      <div class="flex justify-center gap-x-10">
+        <button
+          pButton
+          type="button"
+          severity="warn"
+          [disabled]="registerForm().submitting()"
+          (click)="resetForm()"
+        >
+          Vider
+        </button>
+
+        <!-- TODO: use a component -->
+        <button pButton type="submit" [disabled]="registerForm().submitting()">
+          @if (registerForm().submitting()) {
+            ... Inscription en cours
+          } @else {
+            Inscription
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

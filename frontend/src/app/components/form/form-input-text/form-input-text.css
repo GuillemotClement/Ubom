@@ -1,0 +1,5 @@
+/* Tant que le champ n'a pas été touché, l'état invalide reste silencieux */
+:host(:not(.show-errors)) {
+  --p-inputtext-invalid-border-color: var(--p-inputtext-border-color);
+  --p-inputtext-invalid-placeholder-color: var(--p-inputtext-placeholder-color);
+}

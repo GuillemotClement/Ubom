@@ -1,0 +1,54 @@
+# Lance les tests unitaires des seuls projets modifiés par les commits poussés.
+# Git écrit sur stdin une ligne par ref poussée :
+#   <ref locale> <sha local> <ref distante> <sha distant>
+# (voir `man githooks`, section pre-push)
+
+base_branch="origin/dev" # référence pour une branche qui n'existe pas encore sur le remote
+run_api=0
+run_front=0
+
+# Un sha "nul" (que des 0) signifie : branche supprimée, ou absente côté remote
+is_zero() {
+  case "$1" in
+    *[!0]*) return 1 ;;
+    *) return 0 ;;
+  esac
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # Suppression d'une branche distante (git push origin --delete x) : rien à tester
+  if is_zero "$local_sha"; then
+    continue
+  fi
+
+  if is_zero "$remote_sha"; then
+    # Nouvelle branche : on compare à son point de départ depuis dev
+    range_base=$(git merge-base "$base_branch" "$local_sha" 2>/dev/null) || {
+      run_api=1; run_front=1; continue # pas de base connue : on teste tout
+    }
+  else
+    range_base="$remote_sha"
+  fi
+
+  # Fichiers modifiés par les commits poussés (et seulement eux)
+  changed=$(git diff --name-only "$range_base" "$local_sha" 2>/dev/null) || {
+    run_api=1; run_front=1; continue # sha distant inconnu en local (force push…) : on teste tout
+  }
+
+  printf '%s\n' "$changed" | grep -q '^api/' && run_api=1
+  printf '%s\n' "$changed" | grep -q '^frontend/' && run_front=1
+done
+
+# Les tests tournent APRÈS la boucle : lancés dedans, ils pourraient lire
+# le stdin et « manger » les lignes suivantes.
+if [ "$run_api" -eq 1 ]; then
+  echo "▶ pre-push : tests unitaires api/"
+  pnpm --dir api test || exit 1
+fi
+
+if [ "$run_front" -eq 1 ]; then
+  echo "▶ pre-push : tests unitaires frontend/"
+  pnpm --dir frontend test || exit 1
+fi
+
+exit 0

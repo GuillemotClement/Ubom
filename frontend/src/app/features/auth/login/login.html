@@ -1,0 +1,55 @@
+<div class="min-h-screen container mx-auto flex justify-center items-center">
+  <div class="border border-gray-200 shadow bg-gray-50 w-150 rounded p-10">
+    <form [formRoot]="loginForm" class="flex flex-col gap-y-5">
+      <app-form-title title="Connexion" />
+
+      <app-form-input-text
+        label="Email"
+        inputId="email"
+        type="email"
+        placeholder="Email"
+        [field]="loginForm.email"
+      >
+        <svg lucideMail inputIcon></svg>
+      </app-form-input-text>
+
+      <app-form-input-text
+        label="Mot de passe"
+        inputId="password"
+        type="password"
+        placeholder="Mot de passe"
+        [field]="loginForm.password"
+      >
+        <svg lucideKeyRound inputIcon></svg>
+      </app-form-input-text>
+
+      <a routerLink="/register" pButton variant="outlined" severity="secondary">Créer un compte</a>
+
+      <!-- TODO: use a component -->
+      @for (error of loginForm().errors(); track error.kind) {
+        <p class="text-red-600 text-sm" role="alert">{{ error.message }}</p>
+      }
+
+      <div class="flex justify-center gap-x-10">
+        <button
+          pButton
+          type="button"
+          severity="warn"
+          [disabled]="loginForm().submitting()"
+          (click)="resetForm()"
+        >
+          Vider
+        </button>
+
+        <!-- TODO: use a component -->
+        <button pButton type="submit" [disabled]="loginForm().submitting()">
+          @if (loginForm().submitting()) {
+            ... Connexion en cours
+          } @else {
+            Connexion
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

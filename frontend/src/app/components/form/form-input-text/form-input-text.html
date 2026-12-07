@@ -1,0 +1,19 @@
+<div class="flex flex-col gap-1">
+  <label pLabel [for]="inputId()">{{ label() }}</label>
+  <input
+    pInputText
+    [type]="type()"
+    [id]="inputId()"
+    [placeholder]="placeholder()"
+    [formField]="field()"
+    [attr.aria-describedby]="showErrors() ? errorId() : null"
+  />
+
+  @if (showErrors()) {
+    <div [id]="errorId()">
+      @for (error of field()().errors(); track error.kind) {
+        <p-message severity="error" size="small" variant="simple">{{ error.message }}</p-message>
+      }
+    </div>
+  }
+</div>
