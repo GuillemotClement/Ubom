@@ -1,26 +1,21 @@
-# Korrweb Dashboard
+# Ubom
 
-Application de gestion de l'entreprise Korrweb : un tableau de bord personnel, exposé sur Internet, pour piloter l'activité au quotidien.
+Application de gestion de foyer
 
 ## Fonctionnalités
 
-| Fonctionnalité               | Description                                                                                                                  | État                             |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| Authentification             | Connexion par cookies HTTP-only (access token JWT + refresh token en base), guard global, limitation du nombre de tentatives | ✅ En place (finitions en cours) |
-| Projets & tâches             | Gérer ses projets (nom, description, statut, échéance) et leurs tâches, en vue tableau ou liste                              | 🚧 Prévu                         |
-| Console d'admin de l'emailer | Piloter le service d'envoi d'emails partagé entre mes projets : clés API, historique et statuts des emails, logs             | 🚧 Prévu                         |
-
-L'application a un seul utilisateur : l'inscription publique sera fermée avant la mise en ligne.
+| Fonctionnalité | Description | État |
+| -------------- | ----------- | ---- |
 
 ## Stack technique
 
-| Partie   | Technologies                                                         |
-| -------- | -------------------------------------------------------------------- |
-| Frontend | Angular 22 (composants standalone, signals), PrimeNG, Tailwind CSS 4 |
-| Backend  | NestJS 12, Drizzle ORM, PostgreSQL 18, Passport (JWT)                |
-| Tests    | Vitest (unitaires, intégration et E2E), développement en TDD         |
-| Qualité  | Prettier, oxlint (API), angular-eslint (front), Husky + lint-staged  |
-| CI       | GitHub Actions (un workflow par projet)                              |
+| Partie   | Technologies                                                                                  |
+| -------- | --------------------------------------------------------------------------------------------- |
+| Frontend | Angular 22 (composants standalone, signals), PrimeNG, Tailwind CSS 4 -> a changerr pour React |
+| Backend  | NestJS 12, Drizzle ORM, PostgreSQL 18, Passport (JWT)                                         |
+| Tests    | Vitest (unitaires, intégration et E2E), développement en TDD                                  |
+| Qualité  | Prettier, oxlint (API), angular-eslint (front), Husky + lint-staged                           |
+| CI       | GitHub Actions (un workflow par projet)                                                       |
 
 ## Structure du dépôt
 
@@ -28,12 +23,15 @@ Le dépôt contient deux projets pnpm indépendants (chacun a son propre `packag
 
 - `api/` : backend NestJS
 - `frontend/` : application Angular
+<!-- TODO: modifier la structure -->
 
 Le `package.json` à la racine ne sert qu'à l'outillage Git (Husky, lint-staged et commitlint).
 
 ## Installation sur une nouvelle machine
 
 Prérequis : Node.js (version indiquée dans `api/.nvmrc` et `frontend/.nvmrc`) et pnpm.
+
+<!-- TODO: mettre à jour -->
 
 ```bash
 git clone https://github.com/GuillemotClement/Korrweb-Dashboard

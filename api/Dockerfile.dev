@@ -1,0 +1,21 @@
+FROM node:26-alpine 
+
+# install corepack 
+RUN npm install -g corepack && corepack enable 
+ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+
+WORKDIR /app 
+RUN chown node:node /app 
+USER node 
+
+COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./ 
+RUN pnpm install --frozen-lockfile 
+
+COPY --chown=node:node . . 
+
+EXPOSE 3000 9229 
+
+CMD ["pnpm", "exec", "nest", "start", "--debug", "0.0.0.0:9229", "--watch"]
+
+
+
