@@ -1,5 +1,5 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { Env } from './config/config.js';
+import { Env } from './config.js';
 import { ConfigService } from '@nestjs/config';
 import cookieParser from 'cookie-parser';
 
@@ -19,6 +19,5 @@ export function configureApp(app: INestApplication): void {
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true,
   });
-  // app.use(cookieParser(config.get('JWT_SECRET', { infer: true })));
   app.use(cookieParser());
 }

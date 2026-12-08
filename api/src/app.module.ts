@@ -2,11 +2,12 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { DrizzleModule } from '@nestjs/drizzle';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import { Env, envSchema } from './config/config.js';
+import { Env, envSchema } from './config.js';
 import { AuthModule } from './core/auth/auth.module.js';
 import { minutes, ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AuthenticationModule } from '@nestjs/authentication';
 
 @Module({
   imports: [
@@ -31,6 +32,12 @@ import { AppService } from './app.service.js';
           limit: 5,
         },
       ],
+    }),
+    AuthenticationModule.forRoot({
+      session: {
+        absoluteTtl: '14d', //signed ou after 14 days
+        idleTtl: '3d', // or after 3 days without request
+      },
     }),
   ],
   // permet d'associer le controller au module

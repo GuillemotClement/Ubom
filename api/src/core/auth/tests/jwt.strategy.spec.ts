@@ -1,6 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { JwtStrategy, extractAccessToken } from '../strategy/jwt.strategy.js';
-import { Env } from '../../../config/config.js';
+import { Env } from '../../../config.js';
 
 describe('JwtStrategy', () => {
   let strategy: JwtStrategy;

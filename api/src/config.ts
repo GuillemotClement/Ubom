@@ -6,7 +6,6 @@ export const envSchema = z.object({
   DATABASE_URL: z.url(),
   JWT_SECRET: z.string().min(32),
   FRONTEND_ORIGIN: z.string(),
-  // COOKIE_SECRET: z.string().min(32),
 });
 
 export type Env = z.infer<typeof envSchema>;

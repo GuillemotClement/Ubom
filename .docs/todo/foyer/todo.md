@@ -1,0 +1,4 @@
+- A la creation du foyer, l'user qui creer est automatiquement 'isOwner' true et role proprietaire
+- Si je suis proprietaire, je dois definir un descendant pour donner le role prop a cet user. Je ne peux pas supprimer le foyer si le descendant n'est pas definis -> uniquement si plusieurs membre dans le foyer
+- seul le proprietaire peut supprimer le foyer
+- si un seul membre, alors la suppression est valide
