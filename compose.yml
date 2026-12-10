@@ -39,7 +39,7 @@ services:
       - NODE_ENV=dev
       - PORT=${API_PORT:-3000}
       - DATABASE_URL=${DATABASE_URL:-db:db@db:4321/ubom}
-      - JWT_SECRET=${JWT_SECRET:-IoTgN-vSRmzGPcWpGZ3jjID5_2jzMLBldHgL_e5qkoU}
+      - JWT_SECRET=${JWT_SECRET:-8jAU97JD7DXi6RU1XKZRE090vE9jQLcVc9wrMWLS15Y=}
       - FRONTEND_ORIGIN=${FRONTEND_ORIGIN:-http://localhost:4751}
     depends_on:
       db:

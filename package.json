@@ -18,5 +18,8 @@
     "@commitlint/config-conventional": "^21.3.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3"
+  },
+  "dependencies": {
+    "@nestjs/observe": "^0.3.30"
   }
 }

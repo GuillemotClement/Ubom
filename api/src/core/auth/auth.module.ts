@@ -13,6 +13,8 @@ import { AUTH_CONSTANTS } from './auth.constants.js';
 import { JwtAuthGuard } from './jwt-auth.guard.js';
 import { SessionAuth } from './session-auth.provider.js';
 import { CredentialsService } from './credentials.service.js';
+import { JwtAuth } from './jwt-auth.provider.js';
+import { DrizzleRefreshTokenStore } from './drizzle-refresh-token.store.js';
 
 @Module({
   imports: [
@@ -31,8 +33,10 @@ import { CredentialsService } from './credentials.service.js';
   controllers: [AuthController],
   providers: [
     // AuthService,
-    SessionAuth,
+    // SessionAuth,
+    JwtAuth,
     CredentialsService,
+    DrizzleRefreshTokenStore,
     // {
     //   provide: APP_GUARD,
     //   useClass: JwtAuthGuard,

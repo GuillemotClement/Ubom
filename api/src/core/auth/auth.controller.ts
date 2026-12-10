@@ -17,12 +17,22 @@ import { Public } from './metadata.js';
 import { SignUpDto } from './dto/sign-up.dto.js';
 import { UserResponseDto } from '../../features/users/dto/user-response.dto.js';
 import { HttpAdapterHost } from '@nestjs/core';
-import { TokenService } from '../token/token.service.js';
+// import { TokenService } from '../token/token.service.js';
 import { AUTH_CONSTANTS } from './auth.constants.js';
 import { minutes, Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { CredentialsService } from './credentials.service.js';
-import { SignInOptions, SignInService } from '@nestjs/authentication';
-import { signInSchema, signUpSchema } from './auth.schema.js';
+import {
+  SignInOptions,
+  SignInService,
+  TokenService,
+} from '@nestjs/authentication';
+import {
+  type RefreshTokenDto,
+  refreshTokenSchema,
+  signInSchema,
+  signUpSchema,
+} from './auth.schema.js';
+import { userInfo } from 'os';
 
 export interface Cookies {
   access_token: string;
@@ -30,10 +40,12 @@ export interface Cookies {
 }
 
 @Controller('auth')
+@Public() // les routes sont accessible sans auth
 export class AuthController {
   constructor(
     private readonly credentialsService: CredentialsService,
-    private readonly signInService: SignInService,
+    private readonly tokenService: TokenService,
+    // private readonly signInService: SignInService,
     // private readonly authService: AuthService,
     // private readonly adapterHost: HttpAdapterHost,
     // private readonly tokenService: TokenService,
@@ -43,16 +55,18 @@ export class AuthController {
   async signUp(@Body({ schema: signUpSchema }) body: SignUpDto) {
     const user = await this.credentialsService.register(
       body.email,
-      body.username,
       body.password,
     );
-    await this.signInService.signIn(user.id, { method: 'password' });
-    return user;
+    return this.tokenService.issue(user.id, {
+      method: 'password',
+      claims: { amr: ['pwd'] },
+    });
+    // return this.tokenService.issue(userInfo.i)
   }
 
-  @Post('sign-in')
-  @HttpCode(HttpStatus.ACCEPTED)
-  async signIn(@Body({ schema: signInSchema }) body: SignInDto) {
+  @Post('token')
+  @HttpCode(200)
+  async token(@Body({ schema: signInSchema }) body: SignInDto) {
     const user = await this.credentialsService.verify(
       body.email,
       body.password,
@@ -60,11 +74,52 @@ export class AuthController {
     if (!user) {
       throw new UnauthorizedException('Invalid email or password');
     }
-    const { session } = await this.signInService.signIn(user.id, {
+    return this.tokenService.issue(user.id, {
       method: 'password',
+      claims: { amr: ['pwd'] },
     });
-    return { mfaRequired: session.mfa === 'pending' };
   }
+
+  // And unknown, expired or reused refresh token gets a 401
+  @Post('token/refresh')
+  @HttpCode(200)
+  refresh(@Body({ schema: refreshTokenSchema }) body: RefreshTokenDto) {
+    return this.tokenService.refresh(body.refreshToken);
+  }
+
+  // signs the device out. Unknown tokens get the same answer, as in RFC 7009
+  @Post('token/revoke')
+  @HttpCode(204)
+  async revoke(@Body({ schema: refreshTokenSchema }) body: RefreshTokenDto) {
+    await this.tokenService.revoke(body.refreshToken);
+  }
+
+  // @Post('sign-up')
+  // async signUp(@Body({ schema: signUpSchema }) body: SignUpDto) {
+  //   const user = await this.credentialsService.register(
+  //     body.email,
+  //     body.username,
+  //     body.password,
+  //   );
+  //   await this.signInService.signIn(user.id, { method: 'password' });
+  //   return user;
+  // }
+
+  // @Post('sign-in')
+  // @HttpCode(HttpStatus.ACCEPTED)
+  // async signIn(@Body({ schema: signInSchema }) body: SignInDto) {
+  //   const user = await this.credentialsService.verify(
+  //     body.email,
+  //     body.password,
+  //   );
+  //   if (!user) {
+  //     throw new UnauthorizedException('Invalid email or password');
+  //   }
+  //   const { session } = await this.signInService.signIn(user.id, {
+  //     method: 'password',
+  //   });
+  //   return { mfaRequired: session.mfa === 'pending' };
+  // }
 
   // @HttpCode(HttpStatus.OK)
   // @Post('login')

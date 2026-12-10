@@ -8,6 +8,7 @@ import { minutes, ThrottlerModule } from '@nestjs/throttler';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthenticationModule } from '@nestjs/authentication';
+import { createObserveModule } from '@nestjs/observe';
 
 @Module({
   imports: [

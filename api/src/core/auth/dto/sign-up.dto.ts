@@ -12,10 +12,10 @@ export class SignUpDto {
   @IsNotEmpty()
   email: string;
 
-  @IsString()
-  @MaxLength(100)
-  @IsNotEmpty()
-  username: string;
+  // @IsString()
+  // @MaxLength(100)
+  // @IsNotEmpty()
+  // username: string;
 
   @IsString()
   @MinLength(8)

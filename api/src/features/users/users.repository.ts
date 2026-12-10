@@ -1,8 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import type { DrizzleDB } from '../../database/database.js';
-import { user, UserSelect } from '../../database/schema/users.js';
+import { users } from '../../database/schema/users.js';
 import { eq } from 'drizzle-orm';
+import { User } from './users.model..js';
+
+const columns = {
+  id: users.id,
+  email: users.email,
+  createdAt: users.createdAt,
+};
 
 @Injectable()
 export class UsersRepository {
@@ -12,42 +19,93 @@ export class UsersRepository {
     private readonly db: DrizzleDB,
   ) {}
 
-  async create(
-    email: string,
-    hashedPassword: string,
-    username: string,
-  ): Promise<UserSelect | undefined> {
-    const [row] = await this.db
-      .insert(user)
+  /**
+   * The new user or null when email is taken
+   * @param email
+   * @param passwordHash
+   */
+  async create(email: string, passwordHash: string): Promise<User | null> {
+    const [user] = await this.db
+      .insert(users)
       .values({
-        email,
-        password: hashedPassword,
-        username,
+        email: this.normalize(email),
+        passwordHash,
       })
-      .returning();
-    return row;
+      .onConflictDoNothing({ target: users.email })
+      .returning(columns);
+
+    return user || null;
   }
 
-  async findOneByEmail(email: string): Promise<UserSelect | undefined> {
+  async findById(id: string): Promise<User | null> {
+    const [user] = await this.db
+      .select(columns)
+      .from(users)
+      .where(eq(users.id, id));
+    return user || null;
+  }
+
+  /**
+   * For password signIn only
+   * @param email
+   * @returns
+   */
+  async findCredentials(
+    email: string,
+  ): Promise<{ user: User; passwordHash: string } | null> {
     const [row] = await this.db
       .select()
-      .from(user)
-      .where(eq(user.email, email))
-      .limit(1);
-    return row;
+      .from(users)
+      .where(eq(users.email, this.normalize(email)));
+
+    if (!row) {
+      return null;
+    }
+    const { passwordHash, ...user } = row;
+    return { user, passwordHash };
   }
 
-  async updatePasswordHash(
-    userId: number,
-    passwordHash: string,
-  ): Promise<UserSelect> {
-    const [row] = await this.db
-      .update(user)
-      .set({ password: passwordHash })
-      .where(eq(user.id, userId))
-      .returning();
-    return row;
+  async updatePasswordHash(id: string, passwordHash: string): Promise<void> {
+    await this.db.update(users).set({ passwordHash }).where(eq(users.id, id));
   }
+
+  normalize = (email: string) => email.trim().normalize('NFC').toLowerCase();
+  // async create(
+  //   email: string,
+  //   hashedPassword: string,
+  //   username: string,
+  // ): Promise<UserSelect | undefined> {
+  //   const [row] = await this.db
+  //     .insert(user)
+  //     .values({
+  //       email,
+  //       password: hashedPassword,
+  //       username,
+  //     })
+  //     .returning();
+  //   return row;
+  // }
+
+  // async findOneByEmail(email: string): Promise<UserSelect | undefined> {
+  //   const [row] = await this.db
+  //     .select()
+  //     .from(user)
+  //     .where(eq(user.email, email))
+  //     .limit(1);
+  //   return row;
+  // }
+
+  // async updatePasswordHash(
+  //   userId: number,
+  //   passwordHash: string,
+  // ): Promise<UserSelect> {
+  //   const [row] = await this.db
+  //     .update(user)
+  //     .set({ password: passwordHash })
+  //     .where(eq(user.id, userId))
+  //     .returning();
+  //   return row;
+  // }
 
   // async findOneByEmail(email: string): Promise<UserResponse | undefined> {
   //   const [user] = await this.db
