@@ -27,7 +27,7 @@ export const refreshTokens = pgTable(
     familyId: text('family_id').notNull(),
     userId: text('user_id').notNull(),
     createdAt: at('created_at').notNull(),
-    expiredAt: at('expired_at').notNull(),
+    expiresAt: at('expired_at').notNull(),
     familyExpiresAt: at('family_expires_at').notNull(),
     usedAt: at('used_at'),
     // a family is revoked when any of its tokens is.

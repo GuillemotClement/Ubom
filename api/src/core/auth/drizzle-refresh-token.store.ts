@@ -7,12 +7,12 @@ import {
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, inArray, isNull, lte, type SQL } from 'drizzle-orm';
 import { refreshTokens } from '../../database/schema/users.js';
-import type { DrizzleDB } from '../../database/database.js';
+import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 
 @Injectable()
 export class DrizzleRefreshTokenStore implements RefreshTokenStore {
   constructor(
-    @InjectDrizzle() private readonly db: DrizzleDB,
+    @InjectDrizzle() private readonly db: NodePgDatabase,
     storage: AuthenticationStorage,
   ) {
     storage.registerSource({ refreshTokens: this });
@@ -27,18 +27,18 @@ export class DrizzleRefreshTokenStore implements RefreshTokenStore {
       return undefined;
     }
 
-    const { revoked: _, usedAt, expiredAt, claims, ...token } = row;
+    const { revoked: _, usedAt, expiresAt, claims, ...token } = row;
 
     return {
       ...token,
       usedAt: usedAt ?? undefined,
-      expiresAt: expiredAt ?? undefined,
+      expiresAt: expiresAt ?? undefined,
       claims: claims ?? undefined,
     };
   }
 
   async saveRefreshToken(record: RefreshTokenRecord): Promise<void> {
-    await this.db.insert(refreshTokens).values(record); //TODO: corriger cette merde
+    await this.db.insert(refreshTokens).values(record);
     // Families past their absolute lifetime can go.
     // Locked in id order, like the revocations: otherwise revoking an expired family, which
     // this deletes, can deadlock with it.

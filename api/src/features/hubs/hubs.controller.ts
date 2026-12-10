@@ -11,15 +11,15 @@ export class HubsController {
   @Post('create')
   async create(
     @Body({ schema: createHubSchema }) body: CreateHubDto,
-    @CurrentUser() user: UserSelect,
+    @CurrentUser('id') userId: string,
   ) {
-    const hubs = await this.hubsService.create(body, user.id);
+    const hubs = await this.hubsService.create(body, userId);
     return hubs;
   }
 
   @Get('')
-  async get(@CurrentUser() user: UserSelect) {
-    const hubs = await this.hubsService.getHubs(user.id);
+  async get(@CurrentUser('id') userId: UserSelect) {
+    const hubs = await this.hubsService.getHubs(userId);
     return hubs;
   }
 }

@@ -1,6 +1,12 @@
 import { varchar } from 'drizzle-orm/cockroach-core';
-import { boolean, integer, pgTable, timestamp } from 'drizzle-orm/pg-core';
-import { user } from './users.js';
+import {
+  boolean,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+} from 'drizzle-orm/pg-core';
+import { users } from './users.js';
 
 export const hub = pgTable('hub', {
   id: integer().primaryKey().generatedAlwaysAsIdentity(),
@@ -47,9 +53,9 @@ export const hubUser = pgTable('hub_user', {
     .notNull()
     .references(() => hub.id, { onDelete: 'restrict' }),
   // si je supprime mon compte, ma ligne dans le foyer est supprimer
-  userId: integer('user_id')
+  userId: text('user_id')
     .notNull()
-    .references(() => user.id, { onDelete: 'cascade' }),
+    .references(() => users.id, { onDelete: 'cascade' }),
   hubRoleId: integer('hub_role_id')
     .notNull()
     .references(() => hubRole.id, { onDelete: 'restrict' }),

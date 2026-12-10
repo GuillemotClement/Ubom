@@ -1,6 +1,5 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import type { DrizzleDB } from '../../database/database.js';
 import {
   hub,
   hubRole,
@@ -15,19 +14,20 @@ import {
   HubStatusSelect,
 } from './hubs.model.js';
 import { HubRole, HubStatus } from './hubs.enum.js';
+import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 
 @Injectable()
 export class HubsRepository {
   constructor(
     @InjectDrizzle()
-    private readonly db: DrizzleDB,
+    private readonly db: NodePgDatabase,
   ) {}
 
   async create(
     data: HubInsert,
     roleId: number,
     statusId: number,
-    userId: number,
+    userId: string,
   ): Promise<HubSelect> {
     return this.db.transaction(async (tx) => {
       // creation du hub
@@ -49,7 +49,7 @@ export class HubsRepository {
     });
   }
 
-  async findHubsByUserId(userId: number) {
+  async findHubsByUserId(userId: string) {
     return this.db
       .select({
         hubId: hub.id,

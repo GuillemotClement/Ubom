@@ -1,14 +1,20 @@
-import { Module } from '@nestjs/common';
+import { Module, StandardSchemaValidationPipe } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { DrizzleModule } from '@nestjs/drizzle';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Env, envSchema } from './config.js';
 import { AuthModule } from './core/auth/auth.module.js';
-import { minutes, ThrottlerModule } from '@nestjs/throttler';
+import {
+  minutes,
+  normalizeIp,
+  ThrottlerGuard,
+  ThrottlerModule,
+} from '@nestjs/throttler';
 import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
 import { AuthenticationModule } from '@nestjs/authentication';
-import { createObserveModule } from '@nestjs/observe';
+import { UsersModule } from './features/users/users.module.js';
+import { APP_GUARD, APP_PIPE } from '@nestjs/core';
+import { accountEmail } from './core/auth/account-email.js';
 
 @Module({
   imports: [
@@ -24,7 +30,19 @@ import { createObserveModule } from '@nestjs/observe';
         connection: config.get('DATABASE_URL', { infer: true }),
       }),
     }),
-    AuthModule,
+    // AuthModule,
+    AuthenticationModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService<Env, true>) => ({
+        accessToken: {
+          key: config.get('JWT_SECRET', { infer: true }),
+          issuer: 'ubom-api',
+          audience: 'ubom-api',
+          ttl: '15m',
+        },
+        refreshToken: { ttl: '30d', absoluteTtl: '90d' },
+      }),
+    }),
     ThrottlerModule.forRoot({
       throttlers: [
         {
@@ -40,10 +58,26 @@ import { createObserveModule } from '@nestjs/observe';
         idleTtl: '3d', // or after 3 days without request
       },
     }),
+    UsersModule,
+    AuthModule,
+    ThrottlerModule.forRoot([
+      { name: 'default', ttl: minutes(1), limit: 100 },
+      {
+        name: 'account',
+        ttl: minutes(15),
+        limit: 5,
+        skipIf: (context) => !accountEmail(context.switchToHttp().getRequest()),
+        getTracker: (req) => `${accountEmail(req)} | ${normalizeIp(req.ip)}`,
+      },
+    ]),
   ],
   // permet d'associer le controller au module
   controllers: [AppController],
   // permet de rendre le service injectable -> utiliser dans le constructor du controller
-  providers: [AppService],
+  providers: [
+    { provide: APP_PIPE, useClass: StandardSchemaValidationPipe },
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    // AppService,
+  ],
 })
 export class AppModule {}

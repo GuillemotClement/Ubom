@@ -7,7 +7,7 @@ import { HubRole, HubStatus } from './hubs.enum.js';
 export class HubsService {
   constructor(private readonly hubsRepository: HubsRepository) {}
 
-  async create(data: HubInsert, userId: number) {
+  async create(data: HubInsert, userId: string): Promise<HubInsert> {
     // on vient chercher les valeurs avant de faire la transaction
     const [role, status] = await Promise.all([
       this.hubsRepository.findRoleByName(HubRole.ADMIN),
@@ -29,7 +29,7 @@ export class HubsService {
     return result;
   }
 
-  async getHubs(userId: number) {
+  async getHubs(userId: string) {
     return await this.hubsRepository.findHubsByUserId(userId);
   }
 }
