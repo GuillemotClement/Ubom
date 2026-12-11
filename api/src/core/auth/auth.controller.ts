@@ -3,6 +3,7 @@ import {
   Controller,
   Cookies,
   HttpCode,
+  Logger,
   Post,
   UnauthorizedException,
 } from '@nestjs/common';
@@ -20,15 +21,17 @@ import {
 import { ApiSecurity } from '@nestjs/swagger';
 import { SignInDto, SignUpDto } from './auth.dto.js';
 
-export interface Cookies {
-  access_token: string;
-  refresh_token: string;
-}
+// export interface Cookies {
+//   access_token: string;
+//   refresh_token: string;
+// }
 
 @Controller('auth')
 @Public() // les routes sont accessible sans auth
 @ApiSecurity({})
 export class AuthController {
+  private readonly logger = new Logger(AuthController.name);
+
   constructor(
     private readonly credentialsService: CredentialsService,
     private readonly tokenService: TokenService,
@@ -60,6 +63,7 @@ export class AuthController {
       body.password,
     );
     if (!user) {
+      this.logger.warn('Sign-in failed', { email: body.email });
       throw new UnauthorizedException('Invalid email or password');
     }
     return this.tokenService.issue(user.id, {
