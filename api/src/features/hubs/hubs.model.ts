@@ -5,7 +5,7 @@ import {
   hubUser,
 } from '../../database/schema/hubs.js';
 
-export type HubSelect = typeof hub.$inferSelect;
+export type Hub = typeof hub.$inferSelect;
 
 export type HubInsert = typeof hub.$inferInsert;
 

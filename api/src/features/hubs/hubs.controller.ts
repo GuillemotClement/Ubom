@@ -1,25 +1,63 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { HubsService } from './hubs.service.js';
 import { CurrentUser } from '@nestjs/authentication';
-import { type CreateHubDto, createHubSchema } from './hubs.schema.js';
-import type { UserSelect } from '../users/users.model..js';
+import {
+  type CreateHubDto,
+  createHubSchema,
+  type listHubsQuery,
+  listHubsQuerySchema,
+  type UpdateHubDto,
+  updateHubSchema,
+} from './hubs.schema.js';
 
 @Controller('hubs')
 export class HubsController {
   constructor(private readonly hubsService: HubsService) {}
 
-  @Post('create')
-  async create(
-    @Body({ schema: createHubSchema }) body: CreateHubDto,
+  @Get()
+  findAllByUserId(
     @CurrentUser('id') userId: string,
+    @Query({ schema: listHubsQuerySchema }) query: listHubsQuery,
   ) {
-    const hubs = await this.hubsService.create(body, userId);
-    return hubs;
+    return this.hubsService.findAllByUserId(userId, query);
   }
 
-  @Get('')
-  async get(@CurrentUser('id') userId: UserSelect) {
-    const hubs = await this.hubsService.getHubs(userId);
-    return hubs;
+  @Get(':id')
+  findOne(@CurrentUser('id') userId: string, @Param('id', hubId) id: string) {
+    return this.hubsService.findOneById(userId, id);
+  }
+
+  @Post()
+  create(
+    @CurrentUser('id') userId: string,
+    @Body({ schema: createHubSchema }) dto: CreateHubDto,
+  ) {
+    return this.hubsService.create(userId, dto);
+  }
+
+  @Patch(':id')
+  update(
+    @CurrentUser('id') userId: string,
+    @Param('id', hubId) id: string,
+    @Body({ schema: updateHubSchema }) dto: UpdateHubDto,
+  ) {
+    return this.hubsService.update(userId, id, dto);
+  }
+
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  remove(@CurrentUser('id') userId: string, @Param('id', hubId) id: string) {
+    return this.hubsService.remove(userId, id);
   }
 }
