@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import {
   hub,
@@ -15,7 +15,7 @@ import {
 } from './hubs.model.js';
 import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { listHubsQuery } from './hubs.schema.js';
+import { listHubsQuery, UpdateHubDto } from './hubs.schema.js';
 
 const hubColumns = {
   id: hub.id,
@@ -92,11 +92,11 @@ export class HubsRepository {
   /**
    * A la creation, l'user est automatiquement admin et proprietaire du foyer
    * Il obtient également le statut valider.
-   * @param data 
-   * @param roleId 
-   * @param statusId 
-   * @param userId 
-   * @returns 
+   * @param data
+   * @param roleId
+   * @param statusId
+   * @param userId
+   * @returns
    */
   async create(
     data: HubInsert,
@@ -122,6 +122,25 @@ export class HubsRepository {
 
       return created;
     });
+  }
+
+  async update(userId: string, hubId: string, dto: UpdateHubDto): Promise<Hub> {
+    const [update] = await this.db
+      .update(hub)
+      .set({ ...dto })
+      .where(and(eq(hub.id, hubId), eq(hubUser.userId, userId)))
+      .returning(hubColumns);
+    return update;
+  }
+
+  async remove(userId: string, hubId: string): Promise<void> {
+    const deleted = await this.db
+      .delete(hub)
+      .where(and(eq(hub.id, hubId), eq(hubUser.userId, userId)))
+      .returning();
+    if (deleted.length === 0) {
+      throw new NotFoundException();
+    }
   }
 
   // ROLE HUB ===================================================================

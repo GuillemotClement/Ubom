@@ -3,10 +3,10 @@ import {
   InternalServerErrorException,
   NotFoundException,
 } from '@nestjs/common';
-import { Hub, HubInsert } from './hubs.model.js';
+import { Hub } from './hubs.model.js';
 import { HubsRepository } from './hubs.repository.js';
-import { HUB_ROLE, HUB_STATUS, HubRole, HubStatus } from './hubs.enum.js';
-import { CreateHubDto, listHubsQuery } from './hubs.schema.js';
+import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
+import { CreateHubDto, listHubsQuery, UpdateHubDto } from './hubs.schema.js';
 
 @Injectable()
 export class HubsService {
@@ -38,29 +38,15 @@ export class HubsService {
     return await this.hubsRepository.create(dto, role.id, status.id, userId);
   }
 
-  // async create(data: HubInsert, userId: string): Promise<HubInsert> {
-  //   // on vient chercher les valeurs avant de faire la transaction
-  //   const [role, status] = await Promise.all([
-  //     this.hubsRepository.findRoleByName(HubRole.ADMIN),
-  //     this.hubsRepository.findStatusByName(HubStatus.VALIDER),
-  //   ]);
+  async update(userId: string, hubId: string, dto: UpdateHubDto): Promise<Hub> {
+    // TODO: user doit aussi être admin du foyer
 
-  //   if (!role || !status) {
-  //     // this.logger.error('Hub reference data missing (role or status)');
-  //     throw new InternalServerErrorException();
-  //   }
+    return this.hubsRepository.update(userId, hubId, dto);
+  }
 
-  //   const result = await this.hubsRepository.create(
-  //     data,
-  //     role.id,
-  //     status.id,
-  //     userId,
-  //   );
+  async remove(userId: string, hubId: string): Promise<void> {
+    // TODO: user doit etre proprietaire et avoir definis un successeur si plusieurs membres
 
-  //   return result;
-  // }
-
-  // async getHubs(userId: string) {
-  //   return await this.hubsRepository.findHubsByUserId(userId);
-  // }
+    return this.hubsRepository.remove(userId, hubId);
+  }
 }
