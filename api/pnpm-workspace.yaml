@@ -4,3 +4,13 @@ allowBuilds:
   cpu-features: true
   protobufjs: true
   ssh2: true
+permissions:
+  drizzle-kit:
+    skills: true
+skills:
+  dirs:
+    - .agent/skills
+    - .claude/skills
+    - .cursor/skills
+    - .gemini/skills
+    - .github/skills

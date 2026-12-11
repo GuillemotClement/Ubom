@@ -15,6 +15,7 @@ import { AuthenticationModule } from '@nestjs/authentication';
 import { UsersModule } from './features/users/users.module.js';
 import { APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { accountEmail } from './core/auth/account-email.js';
+import { HealthModule } from './health/health.module.js';
 
 @Module({
   imports: [
@@ -70,6 +71,7 @@ import { accountEmail } from './core/auth/account-email.js';
         getTracker: (req) => `${accountEmail(req)} | ${normalizeIp(req.ip)}`,
       },
     ]),
+    HealthModule,
   ],
   // permet d'associer le controller au module
   controllers: [AppController],
