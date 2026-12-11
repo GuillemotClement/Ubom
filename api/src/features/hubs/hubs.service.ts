@@ -1,8 +1,12 @@
-import { Injectable, InternalServerErrorException } from '@nestjs/common';
+import {
+  Injectable,
+  InternalServerErrorException,
+  NotFoundException,
+} from '@nestjs/common';
 import { Hub, HubInsert } from './hubs.model.js';
 import { HubsRepository } from './hubs.repository.js';
-import { HubRole, HubStatus } from './hubs.enum.js';
-import { listHubsQuery } from './hubs.schema.js';
+import { HUB_ROLE, HUB_STATUS, HubRole, HubStatus } from './hubs.enum.js';
+import { CreateHubDto, listHubsQuery } from './hubs.schema.js';
 
 @Injectable()
 export class HubsService {
@@ -10,6 +14,28 @@ export class HubsService {
 
   async findAllByUserId(userId: string, query: listHubsQuery): Promise<Hub[]> {
     return this.hubsRepository.findAllByUserId(userId, query);
+  }
+
+  async findOneById(userId: string, hubId: string): Promise<Hub> {
+    const hub = await this.hubsRepository.findOneById(userId, hubId);
+
+    if (!hub) {
+      throw new NotFoundException('not found');
+    }
+    return hub;
+  }
+
+  async create(userId: string, dto: CreateHubDto): Promise<Hub> {
+    const [role, status] = await Promise.all([
+      this.hubsRepository.findRoleByName(HUB_ROLE.ADMIN),
+      this.hubsRepository.findStatusByName(HUB_STATUS.VALIDER),
+    ]);
+
+    if (!role || !status) {
+      throw new InternalServerErrorException();
+    }
+
+    return await this.hubsRepository.create(dto, role.id, status.id, userId);
   }
 
   // async create(data: HubInsert, userId: string): Promise<HubInsert> {

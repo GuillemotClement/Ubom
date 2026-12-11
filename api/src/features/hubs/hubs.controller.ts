@@ -20,6 +20,10 @@ import {
   type UpdateHubDto,
   updateHubSchema,
 } from './hubs.schema.js';
+import z from 'zod';
+
+// permet d'utiliser directement l'id dans le @Param
+const hubId = { schema: z.uuid() };
 
 @Controller('hubs')
 export class HubsController {

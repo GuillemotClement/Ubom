@@ -1,11 +1,31 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { hub, hubStatus, hubUser } from '../../database/schema/hubs.js';
+import {
+  hub,
+  hubRole,
+  hubStatus,
+  hubUser,
+} from '../../database/schema/hubs.js';
 import { and, eq } from 'drizzle-orm';
-import { Hub } from './hubs.model.js';
-import { HUB_STATUS } from './hubs.enum.js';
+import {
+  Hub,
+  HubInsert,
+  HubRoleSelect,
+  HubStatusSelect,
+} from './hubs.model.js';
+import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { listHubsQuery } from './hubs.schema.js';
+
+const hubColumns = {
+  id: hub.id,
+  name: hub.name,
+  street: hub.street,
+  city: hub.city,
+  country: hub.country,
+  createdAt: hub.createdAt,
+  updatedAt: hub.updatedAt,
+};
 
 @Injectable()
 export class HubsRepository {
@@ -25,13 +45,7 @@ export class HubsRepository {
     return (
       this.db
         .select({
-          id: hub.id,
-          name: hub.name,
-          street: hub.street,
-          city: hub.city,
-          country: hub.country,
-          createdAt: hub.createdAt,
-          updatedAt: hub.updatedAt,
+          hubColumns,
         })
         .from(hubUser)
         // on retourne que les lignes qui sont lier user -> hub
@@ -52,63 +66,84 @@ export class HubsRepository {
     );
   }
 
-  // async create(
-  //   data: HubInsert,
-  //   roleId: number,
-  //   statusId: number,
-  //   userId: string,
-  // ): Promise<HubSelect> {
-  //   return this.db.transaction(async (tx) => {
-  //     // creation du hub
-  //     const [created] = await tx.insert(hub).values(data).returning();
+  /**
+   * L'utilisateur doit être associer à l'user et valider
+   * @param userId
+   * @param hubId
+   * @returns
+   */
+  async findOneById(userId: string, hubId: string): Promise<Hub> {
+    const [result] = await this.db
+      .select(hubColumns)
+      .from(hubUser)
+      .innerJoin(hub, eq(hubUser.hubId, hub.id))
+      .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
+      .where(
+        and(
+          eq(hubUser.userId, userId),
+          eq(hubStatus.name, HUB_STATUS.VALIDER),
+          eq(hub.id, hubId),
+        ),
+      )
+      .limit(1);
+    return result;
+  }
 
-  //     if (!created) {
-  //       throw new Error('failed to inserted new Hub');
-  //     }
+  /**
+   * A la creation, l'user est automatiquement admin et proprietaire du foyer
+   * Il obtient également le statut valider.
+   * @param data 
+   * @param roleId 
+   * @param statusId 
+   * @param userId 
+   * @returns 
+   */
+  async create(
+    data: HubInsert,
+    roleId: string,
+    statusId: string,
+    userId: string,
+  ): Promise<Hub> {
+    return this.db.transaction(async (tx) => {
+      // creation du hub
+      const [created] = await tx.insert(hub).values(data).returning();
 
-  //     await tx.insert(hubUser).values({
-  //       hubId: created.id,
-  //       hubRoleId: roleId,
-  //       hubStatusId: statusId,
-  //       userId,
-  //       isOwner: true,
-  //     });
+      if (!created) {
+        throw new Error('failed to inserted new Hub');
+      }
 
-  //     return created;
-  //   });
-  // }
+      await tx.insert(hubUser).values({
+        hubId: created.id,
+        hubRoleId: roleId,
+        hubStatusId: statusId,
+        userId,
+        isOwner: true,
+      });
 
-  // async findHubsByUserId(userId: string) {
-  //   return this.db
-  //     .select({
-  //       hubId: hub.id,
-  //       hubName: hub.name,
-  //     })
-  //     .from(hubUser)
-  //     .leftJoin(hub, eq(hubUser.hubId, hub.id))
-  //     .where(eq(hubUser.userId, userId))
-  //     .orderBy(hub.createdAt);
-  // }
-  // // ROLE HUB
-  // async findRoleByName(role: HubRole): Promise<HubRoleSelect | undefined> {
-  //   const [row] = await this.db
-  //     .select()
-  //     .from(hubRole)
-  //     .where(eq(hubRole.name, role))
-  //     .limit(1);
+      return created;
+    });
+  }
 
-  //   return row;
-  // }
+  // ROLE HUB ===================================================================
+  async findRoleByName(role: HUB_ROLE): Promise<HubRoleSelect | undefined> {
+    const [row] = await this.db
+      .select()
+      .from(hubRole)
+      .where(eq(hubRole.name, role))
+      .limit(1);
 
-  // // STATUS HUB
-  // async findStatusByName(
-  //   status: HubStatus,
-  // ): Promise<HubStatusSelect | undefined> {
-  //   const [row] = await this.db
-  //     .select()
-  //     .from(hubStatus)
-  //     .where(eq(hubStatus.name, status))
-  //     .limit(1);
-  //   return row;
-  // }
+    return row;
+  }
+
+  // STATUS HUB ===============================================================
+  async findStatusByName(
+    status: HUB_STATUS,
+  ): Promise<HubStatusSelect | undefined> {
+    const [row] = await this.db
+      .select()
+      .from(hubStatus)
+      .where(eq(hubStatus.name, status))
+      .limit(1);
+    return row;
+  }
 }

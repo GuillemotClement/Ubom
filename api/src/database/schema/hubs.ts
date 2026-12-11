@@ -38,7 +38,7 @@ export const hubUser = pgTable('hub_user', {
   hubRoleId: text('hub_role_id')
     .notNull()
     .references(() => hubRole.id, { onDelete: 'restrict' }),
-  hubStatusId: integer('hub_status_id')
+  hubStatusId: text('hub_status_id')
     .notNull()
     .references(() => hubStatus.id, { onDelete: 'restrict' }),
   isPrincipal: boolean('is_principal').default(false).notNull(),
