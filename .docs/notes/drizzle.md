@@ -1,5 +1,7 @@
 # Drizzle
 
+Méthodes de repository (requêtes, types de retour, rôle du service) : voir [drizzle-repository.md](drizzle-repository.md).
+
 ## FK : `onDelete` / `onUpdate`
 
 Règle appliquée **par PostgreSQL** sur les lignes enfants quand la ligne parente référencée est supprimée (`onDelete`) ou que sa clé change (`onUpdate`).
