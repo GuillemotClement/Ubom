@@ -2,6 +2,7 @@ import {
   Injectable,
   InternalServerErrorException,
   NotFoundException,
+  UnauthorizedException,
 } from '@nestjs/common';
 import { Hub } from './hubs.model.js';
 import { HubsRepository } from './hubs.repository.js';
@@ -39,13 +40,45 @@ export class HubsService {
   }
 
   async update(userId: string, hubId: string, dto: UpdateHubDto): Promise<Hub> {
-    // TODO: user doit aussi être admin du foyer
+    const hub = await this.hubsRepository.findOneById(userId, hubId);
+    if (!hub) {
+      throw new NotFoundException();
+    }
+
+    const status = await this.hubsRepository.findUserStatusForHub(
+      userId,
+      hubId,
+    );
+
+    const role = await this.hubsRepository.findUserRoleForHub(userId, hubId);
+    if (role !== HUB_ROLE.ADMIN && status !== HUB_STATUS.VALIDER) {
+      throw new UnauthorizedException(
+        "Vous n'avez pas les droits pour modifier le foyer",
+      );
+    }
 
     return this.hubsRepository.update(userId, hubId, dto);
   }
 
   async remove(userId: string, hubId: string): Promise<void> {
-    // TODO: user doit etre proprietaire et avoir definis un successeur si plusieurs membres
+    // on vérifie si user est bien membre du foyer
+    const hub = await this.hubsRepository.findOneById(userId, hubId);
+    if (!hub) {
+      throw new NotFoundException();
+    }
+
+    // user doit être propriétaire et avoir designer un successeur si plusieurs membres font partis du foyer
+    let canDelete = false;
+    // on compte le nombre de membre
+    const countMembers = await this.hubsRepository.getNumberOfMember(hubId);
+    // on verifie si il est propriétaire
+    const isOwner = await this.hubsRepository.userIsOwner(userId, hubId);
+
+    if (countMembers == 1 && !isOwner) {
+      throw new UnauthorizedException(
+        'un successeur doit être désigner avant de pouvoir supprimer le foyer',
+      );
+    }
 
     return this.hubsRepository.remove(userId, hubId);
   }

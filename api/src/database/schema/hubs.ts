@@ -1,6 +1,7 @@
 import { boolean, integer, pgTable, text } from 'drizzle-orm/pg-core';
 import { users } from './users.js';
 import { createdAt, primaryId, updatedAt } from '../drizzle-utils.js';
+import { HUB_ROLE, HUB_STATUS } from '../../features/hubs/hubs.enum.js';
 
 export const hub = pgTable('hub', {
   id: primaryId(),
@@ -14,14 +15,15 @@ export const hub = pgTable('hub', {
 
 export const hubRole = pgTable('hub_role', {
   id: primaryId(),
-  name: text('name').notNull().unique(),
+  // on utilise l'enum pour définir les valeurs possible
+  name: text('name').$type<HUB_ROLE>().notNull().unique(),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });
 
 export const hubStatus = pgTable('hub_status', {
   id: primaryId(),
-  name: text('name').unique(),
+  name: text('name').$type<HUB_STATUS>().notNull().unique(),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });

@@ -6,7 +6,7 @@ import {
   hubStatus,
   hubUser,
 } from '../../database/schema/hubs.js';
-import { and, eq } from 'drizzle-orm';
+import { and, count, eq } from 'drizzle-orm';
 import {
   Hub,
   HubInsert,
@@ -44,9 +44,7 @@ export class HubsRepository {
     // TODO: add status for distinct validate, waiting or refused
     return (
       this.db
-        .select({
-          hubColumns,
-        })
+        .select(hubColumns)
         .from(hubUser)
         // on retourne que les lignes qui sont lier user -> hub
         .innerJoin(hub, eq(hubUser.hubId, hub.id))
@@ -143,6 +141,36 @@ export class HubsRepository {
     }
   }
 
+  async getNumberOfMember(hubId: string): Promise<number> {
+    const [row] = await this.db
+      .select({
+        count: count(),
+      })
+      .from(hubUser)
+      .innerJoin(hubStatus, eq(hubStatus.id, hubUser.hubStatusId))
+      .where(
+        and(eq(hubUser.hubId, hubId), eq(hubStatus.name, HUB_STATUS.VALIDER)),
+      );
+
+    return row?.count ?? 0;
+  }
+
+  async userIsOwner(userId: string, hubId: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: hubUser.id })
+      .from(hubUser)
+      .where(
+        and(
+          eq(hubUser.userId, userId),
+          eq(hubUser.hubId, hubId),
+          eq(hubUser.isOwner, true),
+        ),
+      )
+      .limit(1);
+
+    return row !== undefined;
+  }
+
   // ROLE HUB ===================================================================
   async findRoleByName(role: HUB_ROLE): Promise<HubRoleSelect | undefined> {
     const [row] = await this.db
@@ -152,6 +180,20 @@ export class HubsRepository {
       .limit(1);
 
     return row;
+  }
+
+  async findUserRoleForHub(
+    userId: string,
+    hubId: string,
+  ): Promise<HUB_ROLE | undefined> {
+    const [row] = await this.db
+      .select({ role: hubRole.name })
+      .from(hubUser)
+      .innerJoin(hubRole, eq(hubUser.hubRoleId, hubRole.id))
+      .where(and(eq(hubUser.hubId, hubId), eq(hubUser.userId, userId)))
+      .limit(1);
+
+    return row?.role;
   }
 
   // STATUS HUB ===============================================================
@@ -164,5 +206,19 @@ export class HubsRepository {
       .where(eq(hubStatus.name, status))
       .limit(1);
     return row;
+  }
+
+  async findUserStatusForHub(
+    userId: string,
+    hubId: string,
+  ): Promise<HUB_STATUS | undefined> {
+    const [row] = await this.db
+      .select({ status: hubStatus.name })
+      .from(hubUser)
+      .innerJoin(hubStatus, eq(hubStatus.id, hubUser.hubStatusId))
+      .where(and(eq(hubUser.hubId, hubId), eq(hubUser.userId, userId)))
+      .limit(1);
+
+    return row?.status;
   }
 }
