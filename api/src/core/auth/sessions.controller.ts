@@ -16,7 +16,6 @@ import {
   Post,
   UnauthorizedException,
 } from '@nestjs/common';
-import { id } from 'zod/v4/locales';
 
 @Controller('auth')
 export class SessionsController {

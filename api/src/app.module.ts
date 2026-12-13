@@ -16,13 +16,6 @@ import { UsersModule } from './features/users/users.module.js';
 import { APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { accountEmail } from './core/auth/account-email.js';
 import { HealthModule } from './health/health.module.js';
-import {
-  FileTemplateEngine,
-  LogMailTransport,
-  MailModule,
-  SmtpTransport,
-} from '@nestjs/mail';
-import { join } from 'node:path';
 
 @Module({
   imports: [
@@ -38,25 +31,21 @@ import { join } from 'node:path';
         connection: config.get('DATABASE_URL', { infer: true }),
       }),
     }),
-    // AuthModule,
-    // AuthenticationModule.forRootAsync({
-    //   inject: [ConfigService],
-    //   useFactory: (config: ConfigService<Env, true>) => ({
-    //     accessToken: {
-    //       key: config.get('JWT_SECRET', { infer: true }),
-    //       issuer: 'ubom-api',
-    //       audience: 'ubom-api',
-    //       ttl: '15m',
-    //     },
-    //     refreshToken: { ttl: '30d', absoluteTtl: '90d' },
-    //   }),
-    // }),
-    AuthenticationModule.forRoot({
-      session: {
-        absoluteTtl: '14d',
-        idleTtl: '3d',
-        metadata: (request) => ({ userAgent: request.headers['user-agent'] }),
-      },
+    // Auth navigateur par session serveur : cookie httpOnly __Host-sid,
+    // sessions stockées en base (DrizzleSessionStore).
+    AuthenticationModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService<Env, true>) => ({
+        session: {
+          absoluteTtl: '14d', // déconnecté après 14 jours, même actif
+          idleTtl: '3d', // ou après 3 jours sans requête
+          metadata: (request) => ({
+            userAgent: request.headers['user-agent'],
+          }),
+          // le front React tourne sur une autre origine que l'API
+          trustedOrigins: config.get('FRONTEND_ORIGIN', { infer: true }),
+        },
+      }),
     }),
     UsersModule,
     AuthModule,
@@ -71,6 +60,7 @@ import { join } from 'node:path';
       },
     ]),
     HealthModule,
+    // TODO: MailModule (@nestjs/mail) pour la vérification d'email et le mot de passe oublié.
     // MailModule.forRootAsync({
     //   useFactory: () => ({
     //     // Your provider in production. In development, each email (links
@@ -92,7 +82,6 @@ import { join } from 'node:path';
   providers: [
     { provide: APP_PIPE, useClass: StandardSchemaValidationPipe },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
-    // AppService,
   ],
 })
 export class AppModule {}

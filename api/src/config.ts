@@ -4,7 +4,6 @@ export const envSchema = z.object({
   NODE_ENV: z.enum(['dev', 'test', 'production']).default('dev'),
   PORT: z.coerce.number().int().default(3000),
   DATABASE_URL: z.url(),
-  JWT_SECRET: z.string().min(32),
   FRONTEND_ORIGIN: z
     .string()
     .default('')

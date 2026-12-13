@@ -5,9 +5,10 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['test/**/*.e2e-spec.ts'],
-    env: {
-      DATABASE_URL: 'postgres://unused-in-tests',
-      JWT_SECRET: 'test-only-jwt-secret-of-at-least-32-bytes',
-    },
+    // une vraie base PostgreSQL (Testcontainers), migrations appliquées
+    globalSetup: ['./test/setup/global-setup.ts'],
+    setupFiles: ['./test/setup/env.setup.ts'],
+    fileParallelism: false,
+    hookTimeout: 60_000,
   },
 });

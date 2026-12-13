@@ -1,108 +1,56 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { users } from '../../database/schema/users.js';
-import { eq } from 'drizzle-orm';
-import { User } from './users.model..js';
+import { and, eq } from 'drizzle-orm';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { ApiTooManyRequestsResponse } from '@nestjs/swagger';
-import { normalize } from 'path';
+import { users } from '../../database/schema/users.js';
 import { normalizeEmail } from '../../core/tools/tool.js';
+import { User } from './users.model.js';
 
-const columns = {
+// Tout sauf le hash : il ne sort du repository que par findCredentials().
+const userColumns = {
   id: users.id,
   email: users.email,
   createdAt: users.createdAt,
+  updatedAt: users.updatedAt,
+  emailVerified: users.emailVerified,
+  role: users.role,
 };
-
-interface UserRow extends User {
-  passwordHash: string | null;
-}
-
-// const normalize = (email: string) =>
-//   email.trim().normalize('NFC').toLocaleLowerCase();
-// const toUser = ({ id, email, emailVerified, roles }: UserRow): User => ({
-//   id,
-//   email,
-//   emailVerified,
-//   roles: [...roles],
-// });
 
 @Injectable()
 export class UsersRepository {
-  // injection de l'instance Drizzle pour faire les requetes
   constructor(
     @InjectDrizzle()
     private readonly db: NodePgDatabase,
   ) {}
 
-  private normalizeEmail(email: string) {
-    return email.trim().normalize('NFC').toLocaleLowerCase();
-  }
-
-  async findByEmail(email: string): Promise<User> {
-    const normalizeEmail = this.normalizeEmail(email);
-    const [row] = await this.db
-      .select()
+  async findById(id: string): Promise<User | null> {
+    const [user] = await this.db
+      .select(userColumns)
       .from(users)
-      .where(eq(users.email, normalizeEmail));
-    return row;
+      .where(eq(users.id, id));
+    return user ?? null;
   }
 
-  async findById(userId: string): Promise<User> {
-    const [row] = await this.db
-      .select()
-      .from(users)
-      .where(eq(users.id, userId));
-    return row;
-  }
-
-  async create(email: string, passwordHash: string): Promise<User> {
-    const [row] = await this.db
+  /** Le nouvel utilisateur, ou null quand l'email est déjà pris. */
+  async create(email: string, passwordHash: string): Promise<User | null> {
+    // Insertion directe + contrainte unique : une lecture avant l'insertion
+    // laisserait passer deux inscriptions simultanées avec le même email.
+    const [user] = await this.db
       .insert(users)
-      .values({ email, passwordHash })
-      .returning();
-    return row;
+      .values({ email: normalizeEmail(email), passwordHash })
+      .onConflictDoNothing({ target: users.email })
+      .returning(userColumns);
+    return user ?? null;
   }
 
-  // /**
-  //  * The new user or null when email is taken
-  //  * @param email
-  //  * @param passwordHash
-  //  */
-  // async create(email: string, passwordHash: string): Promise<User | null> {
-  //   const [user] = await this.db
-  //     .insert(users)
-  //     .values({
-  //       email: this.normalize(email),
-  //       passwordHash,
-  //     })
-  //     .onConflictDoNothing({ target: users.email })
-  //     .returning(columns);
-
-  //   return user || null;
-  // }
-
-  // async findById(id: string): Promise<User | null> {
-  //   const [user] = await this.db
-  //     .select(columns)
-  //     .from(users)
-  //     .where(eq(users.id, id));
-  //   return user || null;
-  // }
-
-  // /**
-  //  * For password signIn only
-  //  * @param email
-  //  * @returns
-  //  */
+  /** Pour la connexion par mot de passe uniquement. */
   async findCredentials(
     email: string,
   ): Promise<{ user: User; passwordHash: string } | null> {
     const [row] = await this.db
-      .select()
+      .select({ ...userColumns, passwordHash: users.passwordHash })
       .from(users)
-      .where(eq(users.email, this.normalizeEmail(email)));
-
+      .where(eq(users.email, normalizeEmail(email)));
     if (!row) {
       return null;
     }
@@ -114,5 +62,13 @@ export class UsersRepository {
     await this.db.update(users).set({ passwordHash }).where(eq(users.id, id));
   }
 
-  // normalize = (email: string) => email.trim().normalize('NFC').toLowerCase();
+  /** Utilisé par la vérification d'email (pas encore branchée). */
+  async markEmailVerified(id: string, email: string): Promise<boolean> {
+    const updated = await this.db
+      .update(users)
+      .set({ emailVerified: true })
+      .where(and(eq(users.id, id), eq(users.email, normalizeEmail(email))))
+      .returning({ id: users.id });
+    return updated.length === 1;
+  }
 }

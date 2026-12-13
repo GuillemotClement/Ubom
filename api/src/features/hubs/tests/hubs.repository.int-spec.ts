@@ -18,7 +18,7 @@ describe('HubsRepository (integration', () => {
 
   beforeEach(async () => {
     await db.execute(
-      sql`TRUNCATE user_session, users RESTART IDENTITY CASCADE`,
+      sql`TRUNCATE sessions, users RESTART IDENTITY CASCADE`,
     );
   });
 
