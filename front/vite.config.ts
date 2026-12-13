@@ -15,4 +15,12 @@ export default defineConfig({
       "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
+  server: {
+    watch: {
+      usePolling: true,
+    },
+    host: true, // need for Docker container map
+    strictPort: true,
+    port: 5173,
+  },
 });
