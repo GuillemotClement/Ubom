@@ -5,7 +5,7 @@ import {
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 
 export default function Header() {
   return (
@@ -22,6 +22,17 @@ export default function Header() {
           </li>
         </ul>
       </nav>
+
+      {/* TODO: add if for display one when user is logout */}
+      <div className="">
+        <Button>
+          <Link to="/auth/register">Inscription</Link>
+        </Button>
+
+        <Button>
+          <Link to="/auth/login">Connexion</Link>
+        </Button>
+      </div>
 
       <DropdownMenu>
         <DropdownMenuTrigger render={<Button>Profil</Button>} />

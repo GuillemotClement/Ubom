@@ -3,15 +3,15 @@ import {
   Controller,
   Cookies,
   HttpCode,
+  HttpStatus,
   Logger,
   Post,
   UnauthorizedException,
 } from '@nestjs/common';
-import { Public } from './metadata.js';
 
 import { hours, minutes, SkipThrottle, Throttle } from '@nestjs/throttler';
 import { CredentialsService } from './credentials.service.js';
-import { TokenService } from '@nestjs/authentication';
+import { Public, SignInService, TokenService } from '@nestjs/authentication';
 import {
   type RefreshTokenDto,
   refreshTokenSchema,
@@ -21,11 +21,6 @@ import {
 import { ApiSecurity } from '@nestjs/swagger';
 import { SignInDto, SignUpDto } from './auth.dto.js';
 
-// export interface Cookies {
-//   access_token: string;
-//   refresh_token: string;
-// }
-
 @Controller('auth')
 @Public() // les routes sont accessible sans auth
 @ApiSecurity({})
@@ -34,9 +29,10 @@ export class AuthController {
 
   constructor(
     private readonly credentialsService: CredentialsService,
-    private readonly tokenService: TokenService,
+    private readonly signInService: SignInService,
+    // private readonly tokenService: TokenService,
   ) {}
-
+  // TODO: use httpOnly for send token
   @Post('sign-up')
   @SkipThrottle({ account: true })
   @Throttle({ default: { limit: 10, ttl: hours(1) } })
@@ -45,10 +41,36 @@ export class AuthController {
       body.email,
       body.password,
     );
-    return this.tokenService.issue(user.id, {
+
+    await this.signInService.signIn(user.id, { method: 'password' });
+    return user;
+    // const tokens = this.tokenService.issue(user.id, {
+    //   method: 'password',
+    //   claims: { amr: ['pwd'] },
+    // });
+
+    // return { user, tokens };
+
+    // return this.tokenService.issue(user.id, {
+    //   method: 'password',
+    //   claims: { amr: ['pwd'] },
+    // });
+  }
+
+  @Post('sign-in')
+  @HttpCode(HttpStatus.OK)
+  async signIn(@Body({ schema: signUpSchema }) body: SignInDto) {
+    const user = await this.credentialsService.verify(
+      body.email,
+      body.password,
+    );
+    if (!user) {
+      throw new UnauthorizedException('Invalid email or password');
+    }
+    const { session } = await this.signInService.signIn(user.id, {
       method: 'password',
-      claims: { amr: ['pwd'] },
     });
+    return { mfaRequired: session.mfa === 'pending' };
   }
 
   @Throttle({

@@ -34,6 +34,13 @@ Ordre d'implémentation. Une sous-tâche = une issue = une PR vers `dev`. Termin
 - Décidé (2026-12-05) : **pas de relational queries Drizzle** (`db.query.*`, `with: {…}`) ; toutes les requêtes passent par le query builder. Une clé étrangère reste une contrainte **PostgreSQL**, indépendante des relations Drizzle.
 - Décidé (2026-12-05) : on se concentre sur le **signIn** ; ce qui touche register est reporté à [register-api](04-register-api.md).
 - Dans authService.signIn, les deux logger pour 
+- Décidé (2026-12-13) : l'auth navigateur passe par un **cookie `httpOnly`** posé par l'API ; aucun jeton dans le corps des réponses ni dans le JavaScript du front React. Sign-up, sign-in (et `/me`) renvoient **les infos de l'utilisateur** (`id`, `email`, `createdAt`), jamais de jeton ni de hash. Contexte : depuis le passage à `@nestjs/authentication`, `JwtBearerProvider` renvoyait les jetons en JSON (retour en arrière involontaire sur la décision du 2026-12-02).
+
+### Décisions à prendre
+
+- [ ] Mécanisme du cookie : **sessions serveur** de `@nestjs/authentication` (`SessionCookieProvider` + `SignInService`, cookie opaque `__Host-sid`, révocation immédiate, CSRF géré par `SameSite=Lax` + `session.trustedOrigins`, plus de refresh token côté navigateur) **ou** JWT + refresh token transportés en cookies (code maison : `JwtBearerProvider` ne lit que l'en-tête `Authorization`). Recommandé : sessions serveur.
+- [ ] Le Bearer JWT reste-t-il proposé en parallèle (client non navigateur) ? Sinon : retirer `accessToken`/`refreshToken` de la config, `JwtAuth`, `DrizzleRefreshTokenStore` et la table `refresh_tokens`.
+- [ ] Les sous-tâches 01 à 07 décrivent l'ancienne implémentation (passport, `TokenService` maison, front Angular) : les réécrire pour `@nestjs/authentication` + React, ou créer une sous-tâche « migration vers les sessions cookie » ?
 
 ## Conventions de test
 

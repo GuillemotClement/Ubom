@@ -16,6 +16,13 @@ import { UsersModule } from './features/users/users.module.js';
 import { APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { accountEmail } from './core/auth/account-email.js';
 import { HealthModule } from './health/health.module.js';
+import {
+  FileTemplateEngine,
+  LogMailTransport,
+  MailModule,
+  SmtpTransport,
+} from '@nestjs/mail';
+import { join } from 'node:path';
 
 @Module({
   imports: [
@@ -32,31 +39,23 @@ import { HealthModule } from './health/health.module.js';
       }),
     }),
     // AuthModule,
-    AuthenticationModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService<Env, true>) => ({
-        accessToken: {
-          key: config.get('JWT_SECRET', { infer: true }),
-          issuer: 'ubom-api',
-          audience: 'ubom-api',
-          ttl: '15m',
-        },
-        refreshToken: { ttl: '30d', absoluteTtl: '90d' },
-      }),
-    }),
-    ThrottlerModule.forRoot({
-      throttlers: [
-        {
-          name: 'default',
-          ttl: minutes(1),
-          limit: 5,
-        },
-      ],
-    }),
+    // AuthenticationModule.forRootAsync({
+    //   inject: [ConfigService],
+    //   useFactory: (config: ConfigService<Env, true>) => ({
+    //     accessToken: {
+    //       key: config.get('JWT_SECRET', { infer: true }),
+    //       issuer: 'ubom-api',
+    //       audience: 'ubom-api',
+    //       ttl: '15m',
+    //     },
+    //     refreshToken: { ttl: '30d', absoluteTtl: '90d' },
+    //   }),
+    // }),
     AuthenticationModule.forRoot({
       session: {
-        absoluteTtl: '14d', //signed ou after 14 days
-        idleTtl: '3d', // or after 3 days without request
+        absoluteTtl: '14d',
+        idleTtl: '3d',
+        metadata: (request) => ({ userAgent: request.headers['user-agent'] }),
       },
     }),
     UsersModule,
@@ -72,6 +71,20 @@ import { HealthModule } from './health/health.module.js';
       },
     ]),
     HealthModule,
+    // MailModule.forRootAsync({
+    //   useFactory: () => ({
+    //     // Your provider in production. In development, each email (links
+    //     // included) is printed to the log.
+    //     transport: process.env.SMTP_URL
+    //       ? new SmtpTransport({ url: process.env.SMTP_URL })
+    //       : new LogMailTransport(),
+    //     // The emails' HTML: the templates in mail/templates, next to this file
+    //     templates: new FileTemplateEngine({
+    //       dir: join(import.meta.dirname, 'mail/templates'),
+    //     }),
+    //     from: 'Accounts <accounts@example.com>',
+    //   }),
+    // }),
   ],
   // permet d'associer le controller au module
   controllers: [AppController],

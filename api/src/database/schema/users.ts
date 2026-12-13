@@ -4,8 +4,11 @@ import {
   boolean,
   jsonb,
   index,
+  pgEnum,
 } from 'drizzle-orm/pg-core';
 import { at, createdAt, primaryId, updatedAt } from '../drizzle-utils.js';
+
+export const roleEnum = pgEnum('role', ['user', 'admin']);
 
 export const users = pgTable('users', {
   id: primaryId(),
@@ -13,6 +16,8 @@ export const users = pgTable('users', {
   passwordHash: text('password_hash').notNull(),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
+  emailVerified: boolean('email_verified').default(false).notNull(),
+  role: roleEnum('role').notNull().default('user'),
 });
 
 export const refreshTokens = pgTable(
