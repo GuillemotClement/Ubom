@@ -1,24 +1,14 @@
-import { integer, pgTable, timestamp, varchar } from 'drizzle-orm/pg-core';
+import { boolean, pgEnum, pgTable, text } from 'drizzle-orm/pg-core';
+import { createdAt, primaryId, updatedAt } from '../drizzle-utils.js';
 
-export const usersTable = pgTable('users', {
-  id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  username: varchar({ length: 100 }).unique().notNull(),
-  email: varchar({ length: 200 }).unique().notNull(),
-  password: varchar().notNull(),
-  createdAt: timestamp('created_at', { withTimezone: true })
-    .notNull()
-    .defaultNow(),
+export const roleEnum = pgEnum('role', ['user', 'admin']);
+
+export const users = pgTable('users', {
+  id: primaryId(),
+  email: text('email').notNull().unique(),
+  passwordHash: text('password_hash').notNull(),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+  emailVerified: boolean('email_verified').default(false).notNull(),
+  role: roleEnum('role').notNull().default('user'),
 });
-
-export const userSessionTable = pgTable('user_session', {
-  id: integer().primaryKey().generatedAlwaysAsIdentity(),
-  userId: integer('user_id').notNull(),
-  hashedToken: varchar('hashed_token').notNull(),
-  createdAt: timestamp('created_at', { withTimezone: true })
-    .defaultNow()
-    .notNull(),
-  expiredAt: timestamp('expired_at', { withTimezone: true }).notNull(),
-});
-
-export type UserSessionSelect = typeof userSessionTable.$inferSelect;
-export type UserSessionInsert = typeof userSessionTable.$inferInsert;

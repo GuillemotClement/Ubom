@@ -34,6 +34,25 @@ Ordre d'implémentation. Une sous-tâche = une issue = une PR vers `dev`. Termin
 - Décidé (2026-12-05) : **pas de relational queries Drizzle** (`db.query.*`, `with: {…}`) ; toutes les requêtes passent par le query builder. Une clé étrangère reste une contrainte **PostgreSQL**, indépendante des relations Drizzle.
 - Décidé (2026-12-05) : on se concentre sur le **signIn** ; ce qui touche register est reporté à [register-api](04-register-api.md).
 - Dans authService.signIn, les deux logger pour 
+- Décidé (2026-12-13) : l'auth navigateur passe par un **cookie `httpOnly`** posé par l'API ; aucun jeton dans le corps des réponses ni dans le JavaScript du front React. Sign-up, sign-in (et `/me`) renvoient **les infos de l'utilisateur** (`id`, `email`, `createdAt`), jamais de jeton ni de hash. Contexte : depuis le passage à `@nestjs/authentication`, `JwtBearerProvider` renvoyait les jetons en JSON (retour en arrière involontaire sur la décision du 2026-12-02).
+
+- Décidé (2026-12-13) : **sessions serveur** de `@nestjs/authentication` (`SessionAuth extends SessionCookieProvider`, `SignInService`, `DrizzleSessionStore`, table `sessions`). Cookie opaque `__Host-sid` (`HttpOnly`, `Secure`, `SameSite=Lax`), révocation immédiate, plus de refresh token côté navigateur. CSRF : `session.trustedOrigins` + `app.enableCsrfProtection()` avec `FRONTEND_ORIGIN` ; CORS `credentials: true`, axios `withCredentials: true` (non commité).
+- Décidé (2026-12-13) : **pas de Bearer JWT** tant qu'aucun client non navigateur n'existe. Retirés : `accessToken` de la config, `JwtAuth`, `TokenController`, `DrizzleRefreshTokenStore`, table `refresh_tokens`, `JWT_SECRET`, `cookie-parser` (non commité).
+- Décidé (2026-12-13) : **un seul rôle global** par utilisateur (`users.role`, `pgEnum('role', ['user', 'admin'])`, défaut `user`), distinct des rôles par foyer (`hub_user.hub_role_id`). Type `Role` déduit de `roleEnum.enumValues`.
+- Décidé (2026-12-13) : `sessions.user_id` en `text` sans clé étrangère (ids en string dans la bibliothèque, son test de contrat utilise des ids non-uuid) ; la suppression d'un compte devra appeler `SessionService.revokeAll()`.
+
+### Décisions à prendre
+
+- [ ] Les sous-tâches 01 à 07 décrivent l'ancienne implémentation (passport, `TokenService` maison, front Angular) : les réécrire pour `@nestjs/authentication` + React, ou les archiver et repartir de l'état actuel ?
+- [ ] Vérification d'email et mot de passe oublié : `email-verification.controller.ts`, `email-verification.mailer.ts`, `password-reset.mailer.ts` existent mais ne sont pas branchés (il faut `MailModule`, l'option `emailVerification` et un store `emailTokens`). Sous-tâche à créer ?
+
+### Réalisé (2026-12-13, non commité)
+
+- [x] Auth par cookie de session : `POST /api/auth/sign-up` (201, utilisateur), `POST /api/auth/sign-in` (200, utilisateur ; 401 identique pour mauvais mot de passe et email inconnu), `POST /api/auth/sign-out` (204), `GET /api/me`, `GET`/`DELETE /api/auth/sessions`, `POST /api/auth/sign-out-everywhere`.
+- [x] Inscription sans lecture préalable : `INSERT … ON CONFLICT DO NOTHING` → 409 ; email normalisé (`normalizeEmail`) à l'écriture comme à la lecture.
+- [x] Le hash du mot de passe ne sort jamais du repository (`User = Omit<UserSelect, 'passwordHash'>`, colonnes explicites).
+- [x] Migrations régénérées : `drizzle/…_init` + `drizzle/…_seed_hub_reference` (rôles et statuts des foyers).
+- [x] Tests : `test/auth.e2e-spec.ts` (12 cas : cookie httpOnly, 409, 400, 401, origine de confiance / autre site 403, `/me`, sign-out) et `test/session.store.e2e-spec.ts` (contrat officiel `sessions`, 7 cas, concurrent). `vitest.config.e2e.ts` branché sur Testcontainers.
 
 ## Conventions de test
 

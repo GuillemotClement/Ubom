@@ -1,188 +1,185 @@
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { ThrottlerStorage, ThrottlerStorageService } from '@nestjs/throttler';
-import { Client } from 'pg';
+import { PasswordHasher } from '@nestjs/authentication';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
+import { Pool } from 'pg';
+import { NodeAdapter } from '@nestjs/platform-node';
 import { AppModule } from '../src/app.module.js';
 import { configureApp } from '../src/configure-app.js';
 
-// Set-Cookie → { access_token: 'access_token=...; Path=/; HttpOnly; ...' }
-function getCookies(res: request.Response): Record<string, string> {
-  const raw = res.headers['set-cookie'] as unknown as string[] | undefined;
-  return Object.fromEntries((raw ?? []).map((c) => [c.split('=')[0], c]));
+const FRONT = 'http://localhost:5173';
+const PASSWORD = 'Motdepasse123!';
+
+/** Le cookie de session posé par la réponse, prêt à renvoyer (`__Host-sid=…`). */
+function sessionCookie(res: request.Response): string | undefined {
+  const cookies = ([] as string[]).concat(res.headers['set-cookie'] ?? []);
+  return cookies
+    .find((cookie) => cookie.startsWith('__Host-sid='))
+    ?.split(';')[0];
 }
 
-describe('Auth (e2e)', () => {
+describe('Auth par cookie de session (e2e)', () => {
   let app: INestApplication<App>;
-  let db: Client;
-
-  const newUser = {
-    email: 'test@mail.com',
-    username: 'test',
-    password: 'password123',
-  };
-
-  const baseUrl = '/api/auth';
-  const urls = {
-    loginUrl: `${baseUrl}/login`,
-    registerUrl: `${baseUrl}/register`,
-  };
+  let pool: Pool;
+  let n = 0;
+  const email = () => `user${++n}@ubom.dev`;
 
   beforeAll(async () => {
-    const moduleRef = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-    app = moduleRef.createNestApplication();
+    const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+      // le coût par défaut du hash (~0,3 s, 128 Mio) ralentirait la suite
+      .overrideProvider(PasswordHasher)
+      .useValue(new PasswordHasher({ logN: 10 }))
+      .compile();
+    // même adaptateur HTTP que main.ts
+    app = moduleRef.createNestApplication(new NodeAdapter());
     configureApp(app);
     await app.init();
-
-    db = new Client({ connectionString: process.env.DATABASE_URL });
-    await db.connect();
-  });
-
-  beforeEach(async () => {
-    // chaque test part d'une base vide et d'un compteur de throttling à zéro
-    await db.query('TRUNCATE user_session, users RESTART IDENTITY CASCADE');
-    app.get<ThrottlerStorageService>(ThrottlerStorage).onApplicationShutdown();
+    pool = new Pool({ connectionString: process.env.DATABASE_URL });
   });
 
   afterAll(async () => {
-    await db.end();
-    await app.close();
+    await pool?.end();
+    await app?.close();
   });
 
-  describe('POST /api/auth/register', () => {
-    it('should create the user, set auth cookies and hide the password', async () => {
-      const res = await request(app.getHttpServer())
-        .post('/api/auth/register')
-        .send(newUser)
-        .expect(201);
+  const signUp = (address: string, password = PASSWORD) =>
+    request(app.getHttpServer())
+      .post('/api/auth/sign-up')
+      .send({ email: address, password });
 
-      // Body : l'utilisateur, sans secret
-      expect(res.body).toMatchObject({
-        email: newUser.email,
-        username: newUser.username,
+  const signIn = (address: string, password = PASSWORD) =>
+    request(app.getHttpServer())
+      .post('/api/auth/sign-in')
+      .send({ email: address, password });
+
+  const me = (cookie?: string) => {
+    const req = request(app.getHttpServer()).get('/api/me');
+    return cookie ? req.set('Cookie', cookie) : req;
+  };
+
+  describe('POST /api/auth/sign-up', () => {
+    it("crée le compte, pose un cookie httpOnly et renvoie l'utilisateur sans jeton ni hash", async () => {
+      const address = email();
+      const res = await signUp(address).expect(201);
+
+      const setCookie = ([] as string[]).concat(res.headers['set-cookie']);
+      const cookie = setCookie.find((c) => c.startsWith('__Host-sid='));
+      expect(cookie).toMatch(/HttpOnly/i);
+      expect(cookie).toMatch(/Secure/i);
+      expect(cookie).toMatch(/SameSite=Lax/i);
+
+      expect(res.body).toEqual({
+        id: expect.any(String),
+        email: address,
+        createdAt: expect.any(String),
+        updatedAt: expect.any(String),
+        emailVerified: false,
+        role: 'user',
       });
-      expect(res.body).not.toHaveProperty('password');
-      expect(res.body).not.toHaveProperty('accessToken');
 
-      // Cookies : les deux, avec les bons attributs de sécurité
-      const cookies = getCookies(res);
-      expect(cookies.access_token).toMatch(/HttpOnly/);
-      expect(cookies.access_token).toMatch(/Secure/);
-      expect(cookies.access_token).toMatch(/SameSite=Lax/i);
-      expect(cookies.refresh_token).toMatch(/Path=\/api\/auth/);
-
-      // Base : la session existe vraiment
-      const { rowCount } = await db.query('SELECT 1 FROM user_session');
-      expect(rowCount).toBe(1);
+      // la session est en base, sous le hash du jeton, jamais le jeton brut
+      const token = sessionCookie(res)!.split('=')[1];
+      const { rows } = await pool.query(
+        'SELECT id FROM sessions WHERE user_id = $1',
+        [res.body.id],
+      );
+      expect(rows).toHaveLength(1);
+      expect(rows[0].id).not.toBe(token);
     });
 
-    it('should reject an unknown field with 400', async () => {
-      await request(app.getHttpServer())
-        .post('/api/auth/register')
-        .send({ ...newUser, isAdmin: true })
-        .expect(400);
+    it('refuse un email déjà inscrit (409), quelle que soit la casse', async () => {
+      const address = email();
+      await signUp(address).expect(201);
+      await signUp(address.toUpperCase()).expect(409);
+    });
+
+    it('refuse un corps invalide (400) sans poser de cookie', async () => {
+      const res = await signUp('pas-un-email', 'court').expect(400);
+      expect(res.headers['set-cookie']).toBeUndefined();
     });
   });
 
-  describe('POST /api/auth/login', () => {
-    beforeEach(async () => {
-      // on vient créer un user avant chaque test
-      await request(app.getHttpServer())
-        .post(urls.registerUrl)
-        .send(newUser)
-        .expect(201);
+  describe('POST /api/auth/sign-in', () => {
+    it("ouvre une session et renvoie l'utilisateur", async () => {
+      const address = email();
+      await signUp(address).expect(201);
+
+      const res = await signIn(address).expect(200);
+      expect(sessionCookie(res)).toBeDefined();
+      expect(res.body).toMatchObject({ email: address, role: 'user' });
+      expect(res.body).not.toHaveProperty('passwordHash');
     });
 
-    const wrongCredentials = { email: newUser.email, password: 'bad-password' };
+    it('répond pareil (401) pour un mauvais mot de passe et un email inconnu', async () => {
+      const address = email();
+      await signUp(address).expect(201);
 
-    it('should return 200, and the auth cookies', async () => {
+      const wrongPassword = await signIn(address, 'mauvais-mot-de-passe');
+      const unknown = await signIn(email());
+
+      expect(wrongPassword.status).toBe(401);
+      expect(unknown.status).toBe(401);
+      expect(wrongPassword.body).toEqual(unknown.body);
+      expect(wrongPassword.headers['set-cookie']).toBeUndefined();
+    });
+
+    it("accepte une connexion depuis l'origine du front", async () => {
+      const address = email();
+      await signUp(address).expect(201);
+      await signIn(address).set('Origin', FRONT).expect(200);
+    });
+
+    it('refuse une connexion envoyée depuis un autre site (403)', async () => {
+      const address = email();
+      await signUp(address).expect(201);
+      await signIn(address)
+        .set('Origin', 'https://evil.example')
+        .set('Sec-Fetch-Site', 'cross-site')
+        .expect(403);
+    });
+  });
+
+  describe('GET /api/me', () => {
+    it('répond 401 sans cookie', async () => {
+      await me().expect(401);
+    });
+
+    it("renvoie l'utilisateur du cookie", async () => {
+      const address = email();
+      const cookie = sessionCookie(await signUp(address).expect(201));
+
+      const res = await me(cookie).expect(200);
+      expect(res.body).toMatchObject({ email: address, role: 'user' });
+      expect(res.body).not.toHaveProperty('passwordHash');
+    });
+
+    it('répond 401 avec un cookie inconnu', async () => {
+      await me('__Host-sid=inconnu').expect(401);
+    });
+  });
+
+  describe('POST /api/auth/sign-out', () => {
+    it('termine la session : le cookie ne permet plus rien', async () => {
+      const cookie = sessionCookie(await signUp(email()).expect(201));
+      await me(cookie).expect(200);
+
       const res = await request(app.getHttpServer())
-        .post(urls.loginUrl)
-        .send({ email: newUser.email, password: newUser.password })
-        .expect(200);
-
-      expect(Object.keys(getCookies(res))).toEqual(
-        expect.arrayContaining(['access_token', 'refresh_token']),
+        .post('/api/auth/sign-out')
+        .set('Cookie', cookie!)
+        .expect(204);
+      // le navigateur reçoit l'ordre d'effacer le cookie
+      expect(([] as string[]).concat(res.headers['set-cookie'])).toEqual(
+        expect.arrayContaining([expect.stringMatching(/^__Host-sid=;/)]),
       );
+
+      await me(cookie).expect(401);
     });
 
-    it('accessToken should allow to request protected endpoint', async () => {
-      const res = await request(app.getHttpServer())
-        .post(urls.loginUrl)
-        .send({ email: newUser.email, password: newUser.password })
-        .expect(200);
-
-      const cookies = getCookies(res);
-      const accessCookie = cookies.access_token.split(';')[0];
-
+    it('répond 401 sans session', async () => {
       await request(app.getHttpServer())
-        .get('/api/check-protected')
-        .set('Cookie', accessCookie)
-        .expect(200);
-    });
-
-    it('should return the same user as the one registered', async () => {
-      // ARANGE: on garde la response du register
-      const registered = await request(app.getHttpServer())
-        .post(urls.registerUrl)
-        .send({ ...newUser, email: 'other@mail.com', username: 'other' })
-        .expect(201);
-
-      const res = await request(app.getHttpServer())
-        .post(urls.loginUrl)
-        .send({ email: registered.body.email, password: newUser.password })
-        .expect(200);
-
-      expect(res.body).toEqual(registered.body);
-    });
-
-    it('should return 401 without any cookie on wrong password', async () => {
-      // ACT: méme email, mais mauvais mot de passe
-      const res = await request(app.getHttpServer())
-        .post(urls.loginUrl)
-        .send(wrongCredentials)
+        .post('/api/auth/sign-out')
         .expect(401);
-
-      // ASSERT: on vérifie qu'aucune session n'est ouverte
-      expect(res.headers['set-cookie']).toBeUndefined();
-    });
-
-    it('should return 429 on the 6th attempt with a minute', async () => {
-      // envoie les 5 requete pour epuiser le nombres de tentative
-      for (let attempt = 1; attempt <= 5; attempt++) {
-        await request(app.getHttpServer())
-          .post(urls.loginUrl)
-          .send(wrongCredentials)
-          .expect(401);
-      }
-
-      // 6eme tentative qui declenche l'erreur
-      // on utilise le bon password pour verifier si c'est refusé quand meme
-      const res = await request(app.getHttpServer())
-        .post(urls.loginUrl)
-        .send({ email: newUser.email, password: newUser.password })
-        .expect(429);
-
-      expect(res.headers['set-cookie']).toBeUndefined();
-    });
-
-    it('should return 401 with same message for credentials invalid', async () => {
-      const unknowEmail = await request(app.getHttpServer())
-        .post(urls.loginUrl)
-        .send({ email: 'invalid@mail.com', password: newUser.password })
-        .expect(401);
-
-      const wrongPassword = await request(app.getHttpServer())
-        .post(urls.loginUrl)
-        .send({ email: newUser.email, password: 'wrong-password' })
-        .expect(401);
-
-      expect(unknowEmail.body).toEqual(wrongPassword.body);
-      expect(unknowEmail.body.message).toEqual('invalid credentials');
-      expect(unknowEmail.headers['set-cookie']).toBeUndefined();
     });
   });
 });

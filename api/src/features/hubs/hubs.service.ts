@@ -1,0 +1,85 @@
+import {
+  Injectable,
+  InternalServerErrorException,
+  NotFoundException,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { Hub } from './hubs.model.js';
+import { HubsRepository } from './hubs.repository.js';
+import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
+import { CreateHubDto, listHubsQuery, UpdateHubDto } from './hubs.schema.js';
+
+@Injectable()
+export class HubsService {
+  constructor(private readonly hubsRepository: HubsRepository) {}
+
+  async findAllByUserId(userId: string, query: listHubsQuery): Promise<Hub[]> {
+    return this.hubsRepository.findAllByUserId(userId, query);
+  }
+
+  async findOneById(userId: string, hubId: string): Promise<Hub> {
+    const hub = await this.hubsRepository.findOneById(userId, hubId);
+
+    if (!hub) {
+      throw new NotFoundException('not found');
+    }
+    return hub;
+  }
+
+  async create(userId: string, dto: CreateHubDto): Promise<Hub> {
+    const [role, status] = await Promise.all([
+      this.hubsRepository.findRoleByName(HUB_ROLE.ADMIN),
+      this.hubsRepository.findStatusByName(HUB_STATUS.VALIDER),
+    ]);
+
+    if (!role || !status) {
+      throw new InternalServerErrorException();
+    }
+
+    return await this.hubsRepository.create(dto, role.id, status.id, userId);
+  }
+
+  async update(userId: string, hubId: string, dto: UpdateHubDto): Promise<Hub> {
+    const hub = await this.hubsRepository.findOneById(userId, hubId);
+    if (!hub) {
+      throw new NotFoundException();
+    }
+
+    const status = await this.hubsRepository.findUserStatusForHub(
+      userId,
+      hubId,
+    );
+
+    const role = await this.hubsRepository.findUserRoleForHub(userId, hubId);
+    if (role !== HUB_ROLE.ADMIN && status !== HUB_STATUS.VALIDER) {
+      throw new UnauthorizedException(
+        "Vous n'avez pas les droits pour modifier le foyer",
+      );
+    }
+
+    return this.hubsRepository.update(userId, hubId, dto);
+  }
+
+  async remove(userId: string, hubId: string): Promise<void> {
+    // on vérifie si user est bien membre du foyer
+    const hub = await this.hubsRepository.findOneById(userId, hubId);
+    if (!hub) {
+      throw new NotFoundException();
+    }
+
+    // user doit être propriétaire et avoir designer un successeur si plusieurs membres font partis du foyer
+    let canDelete = false;
+    // on compte le nombre de membre
+    const countMembers = await this.hubsRepository.getNumberOfMember(hubId);
+    // on verifie si il est propriétaire
+    const isOwner = await this.hubsRepository.userIsOwner(userId, hubId);
+
+    if (countMembers == 1 && !isOwner) {
+      throw new UnauthorizedException(
+        'un successeur doit être désigner avant de pouvoir supprimer le foyer',
+      );
+    }
+
+    return this.hubsRepository.remove(userId, hubId);
+  }
+}
