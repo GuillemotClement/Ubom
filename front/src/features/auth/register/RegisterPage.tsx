@@ -47,7 +47,7 @@ export default function RegisterPage() {
         message:
           status === 400
             ? "Les informations envoyées sont invalides"
-            : "Le serveur ne répond pas, réeassayer plus tard",
+            : "Le serveur ne répond pas, réessayer plus tard",
       });
     },
   });

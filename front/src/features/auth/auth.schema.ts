@@ -15,11 +15,12 @@ export const userSchema = z.object({
 });
 export type User = z.infer<typeof userSchema>;
 
-// export const loginSchema = z.object({
-//   email: z.string().min(1),
-//   password: z.string().min(8),
-// });
-// export type LoginDto = z.infer<typeof loginSchema>;
+// LOGIN ============================================
+export const loginSchema = z.object({
+  email: z.email("Une email valide est requis"),
+  password: z.string("Un mot de passe est requis"),
+});
+export type LoginDto = z.infer<typeof loginSchema>;
 
 // REGISTER ======================================================================
 export const registerSchema = z.object({

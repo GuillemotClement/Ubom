@@ -1,5 +1,10 @@
 import { api } from "@/lib/api";
-import { userSchema, type RegisterDto, type User } from "./auth.schema";
+import {
+  userSchema,
+  type LoginDto,
+  type RegisterDto,
+  type User,
+} from "./auth.schema";
 import { httpStatus } from "@/helpers/axiosError";
 
 export const authService = {
@@ -21,5 +26,10 @@ export const authService = {
 
   async logout(): Promise<void> {
     await api.post("/auth/sign-out");
+  },
+
+  async login(dto: LoginDto): Promise<User> {
+    const { data } = await api.post("/auth/sign-in", dto);
+    return userSchema.parse(data);
   },
 };
