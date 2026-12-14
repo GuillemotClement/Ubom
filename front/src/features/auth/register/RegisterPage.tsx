@@ -3,58 +3,57 @@ import { FieldGroup } from "@/components/ui/field";
 import FormTitle from "@/components/form/FormTitle";
 import FormButtons from "@/components/form/FormButtons";
 import { FormInputFieldText } from "@/components/form/FormInputFieldText";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authService } from "../auth.service";
 import { useNavigate } from "react-router";
-import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { registerSchema } from "../auth.schema";
+import { registerSchema, type RegisterDto } from "../auth.schema";
+import { httpStatus } from "@/helpers/axiosError";
+import { meKey } from "../auth.queries";
 
-type RegisterValue = {
-  email: string;
-  password: string;
-};
-
-const defaultValues = {
-  email: "",
-  password: "",
-};
+const defaultValues: RegisterDto = { email: "", password: "" };
 
 export default function RegisterPage() {
   const navigate = useNavigate();
-  const [isSending, setIsSending] = useState<boolean>(false);
-  const [globalError, setGlobalError] = useState<string | null>(null);
-
-  const registerMutation = useMutation({
-    mutationFn: authService.register,
-    onSuccess: (data) => {
-      console.log("data fron page", data);
-      // TODO: add to store the user data,
-      // navigate("/");
-    },
-    onError: (err: Error) => {
-      setGlobalError(err.message);
-    },
-    onMutate: (ctx) => {
-      setIsSending(true);
-    },
-  });
-
-  const onSubmit: SubmitHandler<RegisterValue> = (value: RegisterDto) => {
-    console.log("value send to bakcend:", value);
-    registerMutation.mutate(value);
-  };
+  const queryClient = useQueryClient();
 
   const {
     register,
     handleSubmit,
     reset,
-
+    setError,
     formState: { errors },
-  } = useForm<RegisterValue>({
+  } = useForm<RegisterDto>({
     defaultValues,
     resolver: zodResolver(registerSchema),
   });
+
+  const mutation = useMutation({
+    mutationFn: authService.register,
+    onSuccess: (user) => {
+      // api a posé le cookie et retourne l'user: le header se met a jour sans rapeller /me
+      // permet d'écrire directement dans le cache de reactQuery
+      // la cle de la query que l'on veut set et les valeurs
+      queryClient.setQueryData(meKey, user);
+      navigate("/");
+    },
+    onError: (error) => {
+      const status = httpStatus(error);
+      if (status === 409) {
+        setError("email", { message: "Un compte existe déjà avec cet email" });
+        return;
+      }
+      setError("root.server", {
+        message:
+          status === 400
+            ? "Les informations envoyées sont invalides"
+            : "Le serveur ne répond pas, réeassayer plus tard",
+      });
+    },
+  });
+
+  const onSubmit: SubmitHandler<RegisterDto> = (values) =>
+    mutation.mutate(values);
 
   return (
     <div className="flex justify-center flex-col items-center py-10">
@@ -68,7 +67,7 @@ export default function RegisterPage() {
             isRequired="true"
             type="email"
             error={errors.email}
-            register={register("email", { required: "Un email est requis" })}
+            register={register("email")}
           />
 
           <FormInputFieldText
@@ -78,20 +77,19 @@ export default function RegisterPage() {
             type="password"
             error={errors.password}
             placeholder="Un mot de passe de 8 caractères minimum"
-            register={register("password", {
-              required: "Un mot de passe est requis",
-            })}
+            register={register("password")}
           />
 
-          <div className="">
-            {globalError && (
-              <p className="font-3xl text-red-500 text-center font-bold">
-                {globalError}
-              </p>
-            )}
-          </div>
+          {errors.root?.server && (
+            <p role="alert" className="text-red-500 text-center font-bold">
+              {errors.root.server.message}
+            </p>
+          )}
 
-          <FormButtons onClickReset={reset} disabled={isSending} />
+          <FormButtons
+            onClickReset={() => reset()}
+            isDisabled={mutation.isPending}
+          />
         </FieldGroup>
       </form>
     </div>

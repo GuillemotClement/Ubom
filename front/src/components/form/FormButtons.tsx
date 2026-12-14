@@ -12,11 +12,16 @@ export default function FormButtons({
 }: FormButttons) {
   return (
     <Field orientation="horizontal">
-      <Button type="reset" variant="outline" disabled={isDisabled}>
-        Reset
+      <Button
+        type="button"
+        variant="outline"
+        onClick={onClickReset}
+        disabled={isDisabled}
+      >
+        Réinitialisation
       </Button>
-      <Button type="submit" onClick={onClickReset}>
-        Submit
+      <Button type="submit" disabled={isDisabled}>
+        {isDisabled ? "Envoi..." : "Valider"}
       </Button>
     </Field>
   );

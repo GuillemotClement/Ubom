@@ -1,10 +1,25 @@
 import { api } from "@/lib/api";
-import { registerSchema, type RegisterDto, type User } from "./auth.schema";
+import { userSchema, type RegisterDto, type User } from "./auth.schema";
+import { httpStatus } from "@/helpers/axiosError";
 
 export const authService = {
-  async register(dto: RegisterDto) {
+  // POST /auth/sign-up: l'api pose le coikie de session et renvoie l'user
+  async register(dto: RegisterDto): Promise<User> {
     const { data } = await api.post("/auth/sign-up", dto);
-    console.log("data from service", data);
-    return data;
+    return userSchema.parse(data);
+  },
+
+  async me(): Promise<User | null> {
+    try {
+      const { data } = await api.get("/me");
+      return userSchema.parse(data);
+    } catch (error) {
+      if (httpStatus(error) === 401) return null;
+      throw error;
+    }
+  },
+
+  async logout(): Promise<void> {
+    await api.post("/auth/sign-out");
   },
 };

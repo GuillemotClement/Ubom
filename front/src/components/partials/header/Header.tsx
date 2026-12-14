@@ -5,9 +5,24 @@ import {
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
+import { meKey, useMe } from "@/features/auth/auth.queries";
+import { getFirstLetter } from "@/helpers/utils";
+import { useMutation } from "@tanstack/react-query";
+import { authService } from "@/features/auth/auth.service";
+import { queryClient } from "@/lib/query-client";
 
 export default function Header() {
+  const { data: user } = useMe();
+  const navigate = useNavigate();
+  const logout = useMutation({
+    mutationFn: authService.logout,
+    onSettled: () => {
+      queryClient.setQueryData(meKey, null);
+      navigate("/");
+    },
+  });
+
   return (
     <header className="flex justify-between shadow px-10 py-5 items-center">
       <div className="">Ubom</div>
@@ -17,42 +32,55 @@ export default function Header() {
           <li>
             <NavLink to="/">Accueil</NavLink>
           </li>
-          <li>
-            <NavLink to="/hubs">Foyer</NavLink>
-          </li>
+          {user && (
+            <li>
+              <NavLink to="/hubs">Foyer</NavLink>
+            </li>
+          )}
         </ul>
       </nav>
 
-      {/* TODO: add if for display one when user is logout */}
-      <div className="">
-        <Button>
-          <Link to="/auth/register">Inscription</Link>
-        </Button>
-
-        <Button>
-          <Link to="/auth/login">Connexion</Link>
-        </Button>
-      </div>
-
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<Button>Profil</Button>} />
-        <DropdownMenuContent>
-          {/* <DropdownMenuGroup>
+      {user ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button>{getFirstLetter(user?.email).toUpperCase()}</Button>
+            }
+          />
+          <DropdownMenuContent>
+            {/* <DropdownMenuGroup>
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Billing</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
           </DropdownMenuGroup> */}
-          {/* <DropdownMenuSeparator />
+            {/* <DropdownMenuSeparator />
           <DropdownMenuItem>GitHub</DropdownMenuItem>
           <DropdownMenuItem>Support</DropdownMenuItem>
           <DropdownMenuItem disabled>API</DropdownMenuItem>
           <DropdownMenuSeparator /> */}
-          <DropdownMenuItem>
-            <Button variant={"destructive"}>Déconnexion</Button>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+            <DropdownMenuItem>
+              <Button
+                variant={"destructive"}
+                onClick={() => logout.mutate()}
+                disabled={logout.isPending}
+              >
+                Déconnexion
+              </Button>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        <div className="">
+          <Button>
+            <Link to="/auth/register">Inscription</Link>
+          </Button>
+
+          <Button>
+            <Link to="/auth/login">Connexion</Link>
+          </Button>
+        </div>
+      )}
     </header>
   );
 }
