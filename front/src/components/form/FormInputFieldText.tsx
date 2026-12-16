@@ -7,9 +7,10 @@ type InputFieldText = {
   label: string;
   isRequired: string;
   placeholder?: string;
-  type: "email" | "text" | "password";
+  type?: "email" | "text" | "password";
   error?: FieldError;
   register: UseFormRegisterReturn;
+  description?: string;
 };
 
 export function FormInputFieldText({
@@ -20,6 +21,7 @@ export function FormInputFieldText({
   type = "text",
   error,
   register,
+  description,
 }: InputFieldText) {
   return (
     <Field>
@@ -34,6 +36,7 @@ export function FormInputFieldText({
         aria-invalid={error ? "true" : "false"}
         {...register}
       />
+      {description && <FieldDescription>{description}</FieldDescription>}
       {error && (
         <FieldDescription className="text-red-500 italic">
           {error.message}

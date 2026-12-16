@@ -11,7 +11,7 @@ export default function FormButtons({
   isDisabled,
 }: FormButttons) {
   return (
-    <Field orientation="horizontal">
+    <Field orientation="horizontal" className="flex justify-end">
       <Button
         type="button"
         variant="outline"
