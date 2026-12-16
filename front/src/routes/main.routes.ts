@@ -5,6 +5,7 @@ import LoginPage from "@/features/auth/login/LoginPage";
 import RegisterPage from "@/features/auth/register/RegisterPage";
 import HubPage from "@/features/hubs/pages/HubPage";
 import HubCreatePage from "@/features/hubs/pages/HubCreatePage";
+import HubDetailPage from "@/features/hubs/pages/HubDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -35,6 +36,10 @@ const router = createBrowserRouter([
       {
         path: "hubs/new",
         Component: HubCreatePage,
+      },
+      {
+        path: "hubs/:id",
+        Component: HubDetailPage,
       },
     ],
   },

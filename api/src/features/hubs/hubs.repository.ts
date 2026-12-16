@@ -9,13 +9,16 @@ import {
 import { and, count, eq } from 'drizzle-orm';
 import {
   Hub,
+  HubDetailByUser,
   HubInsert,
+  HubMember,
   HubRoleSelect,
   HubStatusSelect,
 } from './hubs.model.js';
 import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { listHubsQuery, UpdateHubDto } from './hubs.schema.js';
+import { users } from '../../database/schema/users.js';
 
 const hubColumns = {
   id: hub.id,
@@ -25,6 +28,20 @@ const hubColumns = {
   country: hub.country,
   createdAt: hub.createdAt,
   updatedAt: hub.updatedAt,
+};
+
+const hubDetailCols = {
+  ...hubColumns,
+  role: hubRole.name,
+  status: hubStatus.name,
+  isOwner: hubUser.isOwner,
+  isPrincipal: hubUser.isPrincipal,
+};
+
+const hubMembersCols = {
+  email: users.email,
+  addedAt: hubUser.addedAt,
+  updatedAt: hubUser.updatedAt,
 };
 
 @Injectable()
@@ -70,12 +87,16 @@ export class HubsRepository {
    * @param hubId
    * @returns
    */
-  async findOneById(userId: string, hubId: string): Promise<Hub> {
+  async findOneById(
+    userId: string,
+    hubId: string,
+  ): Promise<HubDetailByUser | undefined> {
     const [result] = await this.db
-      .select(hubColumns)
+      .select(hubDetailCols)
       .from(hubUser)
       .innerJoin(hub, eq(hubUser.hubId, hub.id))
       .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
+      .innerJoin(hubRole, eq(hubUser.hubRoleId, hubRole.id))
       .where(
         and(
           eq(hubUser.userId, userId),
@@ -85,6 +106,14 @@ export class HubsRepository {
       )
       .limit(1);
     return result;
+  }
+
+  async getMemberForHub(hubId: string): Promise<HubMember[]> {
+    return this.db
+      .select(hubMembersCols)
+      .from(hubUser)
+      .innerJoin(users, eq(hubUser.userId, users.id))
+      .where(eq(hubUser.hubId, hubId));
   }
 
   /**

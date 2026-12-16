@@ -4,7 +4,7 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
-import { Hub } from './hubs.model.js';
+import { Hub, HubDetail } from './hubs.model.js';
 import { HubsRepository } from './hubs.repository.js';
 import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
 import { CreateHubDto, listHubsQuery, UpdateHubDto } from './hubs.schema.js';
@@ -17,13 +17,19 @@ export class HubsService {
     return this.hubsRepository.findAllByUserId(userId, query);
   }
 
-  async findOneById(userId: string, hubId: string): Promise<Hub> {
+  async findOneById(userId: string, hubId: string): Promise<HubDetail> {
     const hub = await this.hubsRepository.findOneById(userId, hubId);
 
     if (!hub) {
       throw new NotFoundException('not found');
     }
-    return hub;
+
+    const members = await this.hubsRepository.getMemberForHub(hubId);
+
+    return {
+      ...hub,
+      members,
+    };
   }
 
   async create(userId: string, dto: CreateHubDto): Promise<Hub> {

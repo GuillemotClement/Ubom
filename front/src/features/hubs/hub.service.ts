@@ -1,5 +1,6 @@
 import { api } from "@/lib/api";
 import { hubSchema, type CreateHubDto, type Hub } from "./hub.schema";
+import type { HubDetail } from "./hub.model";
 
 export const hubService = {
   async create(dto: CreateHubDto): Promise<Hub> {
@@ -11,6 +12,11 @@ export const hubService = {
 
   async list(): Promise<Hub[]> {
     const { data } = await api.get("/hubs");
+    return data;
+  },
+
+  async details(hubId: string): Promise<HubDetail> {
+    const { data } = await api.get(`/hubs/${hubId}`);
     return data;
   },
 };

@@ -1,13 +1,5 @@
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { useHubs } from "../hub.queries";
+import HubCard from "./HubCard";
 
 export default function HubList() {
   const { data: hubs, isPending, isError } = useHubs();
@@ -30,26 +22,10 @@ export default function HubList() {
   }
 
   return (
-    <Table>
-      <TableCaption>Ma liste des foyer</TableCaption>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Nom</TableHead>
-          <TableHead>Rue</TableHead>
-          <TableHead>Ville</TableHead>
-          <TableHead>Pays</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {hubs.map((hub) => (
-          <TableRow key={hub.id}>
-            <TableCell>{hub.name}</TableCell>
-            <TableCell>{hub.street}</TableCell>
-            <TableCell>{hub.city}</TableCell>
-            <TableCell>{hub.country}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+    <div className="grid grid-cols-3 gap-4">
+      {hubs.map((hub) => (
+        <HubCard key={hub.id} hub={hub} />
+      ))}
+    </div>
   );
 }
