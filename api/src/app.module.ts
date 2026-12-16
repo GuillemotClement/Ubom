@@ -16,6 +16,7 @@ import { UsersModule } from './features/users/users.module.js';
 import { APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { accountEmail } from './core/auth/account-email.js';
 import { HealthModule } from './health/health.module.js';
+import { HubsModule } from './features/hubs/hubs.module.js';
 
 @Module({
   imports: [
@@ -60,6 +61,7 @@ import { HealthModule } from './health/health.module.js';
       },
     ]),
     HealthModule,
+    HubsModule,
     // TODO: MailModule (@nestjs/mail) pour la vérification d'email et le mot de passe oublié.
     // MailModule.forRootAsync({
     //   useFactory: () => ({

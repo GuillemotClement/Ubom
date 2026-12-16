@@ -3,7 +3,8 @@ import MainLayout from "../layouts/MainLayout";
 import Homepage from "../features/homepage/Homepage";
 import LoginPage from "@/features/auth/login/LoginPage";
 import RegisterPage from "@/features/auth/register/RegisterPage";
-import HubPage from "@/features/hubs/HubPage";
+import HubPage from "@/features/hubs/pages/HubPage";
+import HubCreatePage from "@/features/hubs/pages/HubCreatePage";
 
 const router = createBrowserRouter([
   {
@@ -30,6 +31,10 @@ const router = createBrowserRouter([
       {
         path: "hubs",
         Component: HubPage,
+      },
+      {
+        path: "hubs/new",
+        Component: HubCreatePage,
       },
     ],
   },
