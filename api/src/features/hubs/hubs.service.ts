@@ -8,6 +8,7 @@ import { Hub, HubDetail } from './hubs.model.js';
 import { HubsRepository } from './hubs.repository.js';
 import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
 import { CreateHubDto, listHubsQuery, UpdateHubDto } from './hubs.schema.js';
+import { randomInt } from 'crypto';
 
 @Injectable()
 export class HubsService {
@@ -32,6 +33,26 @@ export class HubsService {
     };
   }
 
+  private generateInvitationKey(): string {
+    const INVITATION_KEY_LENGTH = 10;
+    const INVITATION_KEY_ALPHABET =
+      'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+
+    return Array.from(
+      { length: INVITATION_KEY_LENGTH },
+      () => INVITATION_KEY_ALPHABET[randomInt(INVITATION_KEY_ALPHABET.length)],
+    ).join('');
+  }
+
+  /**
+   * Vérifie si la clé d'invitation est déjà utiliser
+   * @param key
+   * @returns
+   */
+  private async checkValideInvalideKey(key: string): Promise<boolean> {
+    return await this.hubsRepository.checkGenerateInvitationKey(key);
+  }
+
   async create(userId: string, dto: CreateHubDto): Promise<Hub> {
     const [role, status] = await Promise.all([
       this.hubsRepository.findRoleByName(HUB_ROLE.ADMIN),
@@ -42,7 +63,20 @@ export class HubsService {
       throw new InternalServerErrorException();
     }
 
-    return await this.hubsRepository.create(dto, role.id, status.id, userId);
+    // TODO: generate key
+    let isValidKey = false;
+    let invitationKey = '';
+    do {
+      invitationKey = this.generateInvitationKey();
+      isValidKey = await this.checkValideInvalideKey(invitationKey);
+    } while (isValidKey);
+
+    const values = {
+      ...dto,
+      invitationKey,
+    };
+
+    return await this.hubsRepository.create(values, role.id, status.id, userId);
   }
 
   async update(userId: string, hubId: string, dto: UpdateHubDto): Promise<Hub> {

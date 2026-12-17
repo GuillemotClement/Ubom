@@ -4,6 +4,24 @@ import Badge from "@/components/shared/Badge";
 import { Button } from "@/components/ui/button";
 import { Pencil } from "lucide-react";
 import { firstLetterUppercase } from "@/helpers/utils";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import AdressRow from "../components/AdressRow";
+import StatusCell from "../components/StatusCell";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export default function HubDetailPage() {
   const { id } = useParams();
@@ -25,9 +43,9 @@ export default function HubDetailPage() {
 
   console.log(hub);
   return (
-    <div className="">
+    <div className=" bg-red-400">
       {/* HEADER */}
-      <div className="flex justify-between border bg-white p-5 items-center">
+      <div className="flex justify-between border bg-white items-center p-5">
         <div className="flex items-center">
           {/* TODO: corriger la fonction pour passer la premiere lettre en majuscule */}
           <Badge text={firstLetterUppercase(hub.name)} />
@@ -48,19 +66,64 @@ export default function HubDetailPage() {
       </div>
 
       {/* MAIN body */}
-      <div className="border border-red flex gap-x-10">
+      <div className="border border-red flex gap-x-10 p-3">
         {/* ADRESSE */}
-        <div className="border border-gray-500 bg-white w-70">
-          <h2>Adresse</h2>
-          <div className="flex justify-between">
-            <p>Rue</p>
-            <p>{hub.street}</p>
-          </div>
+        <div className="border border-gray-500 bg-white w-70 px-3 py-4">
+          <h2 className="text-2xl font-bold mb-1">Adresse</h2>
+          <AdressRow label="Rue" value={hub.street} />
+          <AdressRow label="Ville" value={hub.city} />
+          <AdressRow label="Pays" value={hub.country} />
         </div>
 
         {/* MEMBER */}
-        <div className="flex-1 border border-blue-200 bg-white">
-          <h2>Membres</h2>
+        <div className="flex-1 border border-blue-200 bg-white px-3 py-4">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="font-bold text-2xl">Membres</h2>
+
+            <Dialog>
+              <DialogTrigger render={<Button>Inviter un membre</Button>} />
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Code d'invitation</DialogTitle>
+                  <DialogDescription>
+                    Ce code permet à un un utilisateur de rejoindre votre foyer
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="">
+                  <p>{hub.invitationKey}</p>
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
+
+          <Table className="border">
+            <TableHeader>
+              <TableRow>
+                <TableHead>Email</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Droit</TableHead>
+                <TableHead>Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {hub.members.map((member) => (
+                <TableRow key={member.email}>
+                  <TableCell>{member.email}</TableCell>
+                  {/* TODO: ajouter le status */}
+                  <StatusCell value={member.status} />
+                  {/* TODO: ajouter le droit */}
+                  <TableCell>{member.role}</TableCell>
+                  <TableCell>
+                    <Button>Supprimer</Button>
+                    <Button>Désigner successeur</Button>
+                    <Button>Modifier le rôle</Button>
+                    <Button>Accepter</Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
       </div>
 

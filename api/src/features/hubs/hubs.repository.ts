@@ -28,6 +28,7 @@ const hubColumns = {
   country: hub.country,
   createdAt: hub.createdAt,
   updatedAt: hub.updatedAt,
+  invitationKey: hub.invitationKey,
 };
 
 const hubDetailCols = {
@@ -36,12 +37,15 @@ const hubDetailCols = {
   status: hubStatus.name,
   isOwner: hubUser.isOwner,
   isPrincipal: hubUser.isPrincipal,
+  invitationKey: hub.invitationKey,
 };
 
 const hubMembersCols = {
   email: users.email,
   addedAt: hubUser.addedAt,
   updatedAt: hubUser.updatedAt,
+  role: hubRole.name,
+  status: hubStatus.name,
 };
 
 @Injectable()
@@ -113,6 +117,8 @@ export class HubsRepository {
       .select(hubMembersCols)
       .from(hubUser)
       .innerJoin(users, eq(hubUser.userId, users.id))
+      .innerJoin(hubRole, eq(hubUser.hubRoleId, hubRole.id))
+      .innerJoin(hubStatus, eq(hubStatus.id, hubUser.hubStatusId))
       .where(eq(hubUser.hubId, hubId));
   }
 
@@ -249,5 +255,15 @@ export class HubsRepository {
       .limit(1);
 
     return row?.status;
+  }
+
+  async checkGenerateInvitationKey(key: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: hub.id })
+      .from(hub)
+      .where(eq(hub.invitationKey, key))
+      .limit(1);
+
+    return row !== undefined;
   }
 }

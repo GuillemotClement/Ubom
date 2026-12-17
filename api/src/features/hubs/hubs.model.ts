@@ -26,6 +26,8 @@ export interface HubMember {
   email: string;
   addedAt: Date;
   updatedAt: Date;
+  status: string;
+  role: string;
 }
 
 export interface HubDetailByUser extends Hub {

@@ -4,6 +4,8 @@ interface HubMember {
   email: string;
   addedAt: Date;
   updatedAt: Date;
+  status: string;
+  role: string;
 }
 
 export interface HubDetail extends Hub {
@@ -12,4 +14,5 @@ export interface HubDetail extends Hub {
   isOwner: boolean;
   isPrincipal: boolean;
   members: HubMember[];
+  invitationKey: string;
 }
