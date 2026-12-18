@@ -29,6 +29,10 @@ const hubColumns = {
   createdAt: hub.createdAt,
   updatedAt: hub.updatedAt,
   invitationKey: hub.invitationKey,
+  status: hubStatus.name,
+  isPrincipal: hubUser.isPrincipal,
+  role: hubRole.name,
+  isOwner: hubUser.isOwner,
 };
 
 const hubDetailCols = {
@@ -62,7 +66,6 @@ export class HubsRepository {
     // sans resultat drizzle retourne un []
     // pas besoin de gerer ce cas, on retourne directment le resultat
     // TODO: add count nomber of membres in the foyer
-    // TODO: add status for distinct validate, waiting or refused
     return (
       this.db
         .select(hubColumns)
@@ -70,6 +73,7 @@ export class HubsRepository {
         // on retourne que les lignes qui sont lier user -> hub
         .innerJoin(hub, eq(hubUser.hubId, hub.id))
         .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
+        .innerJoin(hubRole, eq(hubRole.id, hubUser.hubRoleId))
         .where(
           and(
             eq(hubUser.userId, userId),

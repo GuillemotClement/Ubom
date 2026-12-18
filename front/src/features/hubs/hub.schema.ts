@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+export const hubStatusSchema = z.enum(["En attente", "Valider", "Refuser"]);
+
+export const hubRoleSchema = z.enum(["Membre", "Administrateur"]);
+
 export const hubSchema = z.object({
   id: z.uuid(),
   name: z.string(),
@@ -8,8 +12,11 @@ export const hubSchema = z.object({
   country: z.string(),
   createdAt: z.coerce.date(),
   updatedAt: z.coerce.date(),
+  isPrincipal: z.boolean(),
+  role: hubRoleSchema,
+  status: hubStatusSchema,
+  isOwner: z.boolean(),
 });
-
 
 export const createHubSchema = z.object({
   name: z
@@ -29,3 +36,23 @@ export const createHubSchema = z.object({
     .min(1, { error: "Deux caractères minimum" })
     .max(100, { error: "100 caractères maximum" }),
 });
+
+// TODO: change HubDetail and HubMember with zod schema
+export type Hub = z.infer<typeof hubSchema>;
+export type CreateHubDto = z.infer<typeof createHubSchema>;
+
+interface HubMember {
+  email: string;
+  addedAt: Date;
+  updatedAt: Date;
+  status: HubStatus;
+  role: HubRole;
+}
+
+export interface HubDetail extends Hub {
+  members: HubMember[];
+  invitationKey: string;
+}
+
+export type HubStatus = z.infer<typeof hubStatusSchema>;
+export type HubRole = z.infer<typeof hubRoleSchema>;

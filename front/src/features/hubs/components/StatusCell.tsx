@@ -24,5 +24,6 @@ export default function StatusCell({ value }: StatusCellProps) {
     <TableCell>
       <Badge variant={variant}>{value}</Badge>
     </TableCell>
+    
   );
 }

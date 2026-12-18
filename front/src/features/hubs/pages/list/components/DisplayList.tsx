@@ -1,4 +1,4 @@
-import type { Hub } from "@/features/hubs/hub.model";
+import type { Hub } from "@/features/hubs/hub.schema";
 import HubCard from "./HubCard";
 
 type DisplayListProps = {

@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router";
 import { useHubDetail } from "../../hub.queries";
-import Badge from "@/components/shared/Badge";
+import Badge from "@/components/shared/BadgeIcon";
 import { Button } from "@/components/ui/button";
 import { Pencil } from "lucide-react";
 import { firstLetterUppercase } from "@/helpers/utils";

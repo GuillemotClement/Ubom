@@ -1,6 +1,10 @@
 import { api } from "@/lib/api";
-import { hubSchema, type CreateHubDto, type Hub } from "./hub.schema";
-import type { HubDetail } from "./hub.model";
+import {
+  hubSchema,
+  type CreateHubDto,
+  type Hub,
+  type HubDetail,
+} from "./hub.schema";
 
 export const hubService = {
   async create(dto: CreateHubDto): Promise<Hub> {
