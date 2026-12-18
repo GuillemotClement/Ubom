@@ -1,4 +1,8 @@
-import type { Hub } from "./hub.schema";
+import type z from "zod";
+import type { createHubSchema, hubSchema } from "./hub.schema";
+
+export type Hub = z.infer<typeof hubSchema>;
+export type CreateHubDto = z.infer<typeof createHubSchema>;
 
 interface HubMember {
   email: string;

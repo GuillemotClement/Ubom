@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router";
-import { useHubDetail } from "../hub.queries";
+import { useHubDetail } from "../../hub.queries";
 import Badge from "@/components/shared/Badge";
 import { Button } from "@/components/ui/button";
 import { Pencil } from "lucide-react";
@@ -12,8 +12,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import AdressRow from "../components/AdressRow";
-import StatusCell from "../components/StatusCell";
+import AdressRow from "../../components/AdressRow";
+import StatusCell from "../../components/StatusCell";
 import {
   Dialog,
   DialogContent,

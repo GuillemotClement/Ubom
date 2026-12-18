@@ -1,6 +1,5 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { FieldGroup } from "@/components/ui/field";
-import FormTitle from "@/components/form/FormTitle";
 import FormButtons from "@/components/form/FormButtons";
 import { FormInputFieldText } from "@/components/form/FormInputFieldText";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -10,6 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema, type RegisterDto } from "../auth.schema";
 import { httpStatus } from "@/helpers/axiosError";
 import { meKey } from "../auth.queries";
+import Form from "@/components/form/Form";
 
 const defaultValues: RegisterDto = { email: "", password: "" };
 
@@ -56,42 +56,38 @@ export default function RegisterPage() {
     mutation.mutate(values);
 
   return (
-    <div className="flex justify-center flex-col items-center py-10">
-      <form onSubmit={handleSubmit(onSubmit)} className="w-200">
-        <FormTitle title="Inscription" />
+    <Form onSubmit={handleSubmit(onSubmit)} title="Inscription">
+      <FieldGroup className="">
+        <FormInputFieldText
+          id="email"
+          label="Email"
+          isRequired="true"
+          type="email"
+          error={errors.email}
+          register={register("email")}
+        />
 
-        <FieldGroup className="">
-          <FormInputFieldText
-            id="email"
-            label="Email"
-            isRequired="true"
-            type="email"
-            error={errors.email}
-            register={register("email")}
-          />
+        <FormInputFieldText
+          id="password"
+          label="Mot de passe"
+          isRequired="true"
+          type="password"
+          error={errors.password}
+          placeholder="Un mot de passe de 8 caractères minimum"
+          register={register("password")}
+        />
 
-          <FormInputFieldText
-            id="password"
-            label="Mot de passe"
-            isRequired="true"
-            type="password"
-            error={errors.password}
-            placeholder="Un mot de passe de 8 caractères minimum"
-            register={register("password")}
-          />
+        {errors.root?.server && (
+          <p role="alert" className="text-red-500 text-center font-bold">
+            {errors.root.server.message}
+          </p>
+        )}
 
-          {errors.root?.server && (
-            <p role="alert" className="text-red-500 text-center font-bold">
-              {errors.root.server.message}
-            </p>
-          )}
-
-          <FormButtons
-            onClickReset={() => reset()}
-            isDisabled={mutation.isPending}
-          />
-        </FieldGroup>
-      </form>
-    </div>
+        <FormButtons
+          onClickReset={() => reset()}
+          isDisabled={mutation.isPending}
+        />
+      </FieldGroup>
+    </Form>
   );
 }

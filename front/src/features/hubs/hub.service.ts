@@ -19,4 +19,9 @@ export const hubService = {
     const { data } = await api.get(`/hubs/${hubId}`);
     return data;
   },
+
+  async findWithInvitationKey(key: string): Promise<Hub> {
+    const { data } = await api.get(`/hubs/${key}`);
+    return data;
+  },
 };

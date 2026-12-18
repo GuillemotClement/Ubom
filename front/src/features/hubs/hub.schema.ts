@@ -10,7 +10,6 @@ export const hubSchema = z.object({
   updatedAt: z.coerce.date(),
 });
 
-export type Hub = z.infer<typeof hubSchema>;
 
 export const createHubSchema = z.object({
   name: z
@@ -30,4 +29,3 @@ export const createHubSchema = z.object({
     .min(1, { error: "Deux caractères minimum" })
     .max(100, { error: "100 caractères maximum" }),
 });
-export type CreateHubDto = z.infer<typeof createHubSchema>;

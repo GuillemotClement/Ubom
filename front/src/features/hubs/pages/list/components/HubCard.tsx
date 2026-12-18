@@ -5,9 +5,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type { Hub } from "../hub.schema";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router";
+import type { Hub } from "@/features/hubs/hub.model";
 
 type HubCardProps = {
   hub: Hub;
@@ -22,7 +22,7 @@ export default function HubCard({ hub }: HubCardProps) {
         </CardDescription>
         <CardAction>
           <Button>
-            <Link to={`/hubs/${hub.id}`}>Détails</Link>
+            <Link to={`/hubs/detail/${hub.id}`}>Détails</Link>
           </Button>
         </CardAction>
       </CardHeader>
