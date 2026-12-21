@@ -13,7 +13,6 @@ import type { Hub } from "@/features/hubs/hub.schema";
 import HubBadgeStatus from "./HubBadgeStatus";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router";
-import { Separator } from "@/components/ui/separator";
 
 type HubCardProps = {
   hub: Hub;
@@ -24,7 +23,7 @@ export default function HubCard({ hub }: HubCardProps) {
   return (
     <Card>
       <CardHeader>
-        <div className="flex gap-x-3 items-center">
+        <div className="flex gap-x-3 items-center mb-4">
           <BadgeIcon text={firstLetterUppercase(hub.name)} />
           <div className="">
             <CardTitle>{hub.name}</CardTitle>
@@ -35,13 +34,17 @@ export default function HubCard({ hub }: HubCardProps) {
           {hub.isPrincipal && <Badge>{hub.isPrincipal}</Badge>}
         </div>
 
-        <div className="flex gap-x-3">
+        <div className="flex gap-x-3 mb-5">
           <HubBadgeRole role={hub.role} />
           {hub.isOwner && <Badge>Propriétaire</Badge>}
           <HubBadgeStatus status={hub.status} />
         </div>
-        <Separator className="mt-5 mb-3" />
-        <div className="flex justify-end">
+        <div className="flex justify-end gap-x-4">
+          {/* TODO: add submit to set isPrincipal */}
+          {!hub.isPrincipal && (
+            <Button variant={"secondary"}>Définir comme principal</Button>
+          )}
+
           {/* TODO: ajouter le nombres de membres dans le foyer */}
           <Button>
             <Link to={`/hubs/detail/${hub.id}`}>Détails</Link>
