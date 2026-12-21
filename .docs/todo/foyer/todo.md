@@ -26,3 +26,35 @@
 - [ ] Vérifier côté API : `details(id)` et `findWithInvitationKey(key)` appellent la même URL `/hubs/:param`
 - [ ] Test : après une création, la liste affiche le nouveau foyer sans rechargement
 - [ ] Test : ouvrir le foyer A puis le foyer B n'affiche jamais les données de A
+
+## Retrouver un foyer par sa clé d'invitation
+
+Un utilisateur saisit la clé d'un foyer, le voit, puis pourra demander à le rejoindre.
+
+À décider :
+
+- [ ] Montrer l'e-mail du propriétaire à un non-membre (fait aujourd'hui), ou un nom affiché ?
+
+### API
+
+- [ ] `findHubOwner` : filtrer sur `isOwner` (aujourd'hui renvoie un membre quelconque) et gérer l'absence de propriétaire
+- [ ] Test : clé existante, utilisateur non membre → foyer trouvé, sans `invitationKey` ni membres
+- [ ] Test : clé inconnue → 404 ; clé mal formée → 400
+
+### Front
+
+- [ ] Type de retour de `hubService.findWithInvitationKey` : `{ name, owner, members }`, pas `Hub`
+- [ ] `DialogInvitationKey` : `TableHead` au lieu de `TableHeader` pour les colonnes
+- [ ] Valider le format de la clé dans le formulaire
+- [ ] Afficher « aucun foyer trouvé » sur un 404 (`handleError` répond aujourd'hui « Serveur indisponible »)
+- [ ] Test : la soumission affiche le foyer ; clé inconnue → message d'erreur
+
+### Réalisé
+
+- [x] Décidé : `useQuery` déclenchée à la soumission, la clé validée est gardée dans un state (non commité)
+- [x] `hubKeys.byInvitationKey(key)` et hook `useFindHubWithInvitationKey` (non commité)
+- [x] Décidé : route `GET /hubs/invitation/:key`, la clé dans l'URL car c'est une lecture et qu'elle sert seulement à demander à rejoindre (non commité)
+- [x] URL de `hubService.findWithInvitationKey` (non commité)
+- [x] `enabled: key !== ""` et formulaire de `DialogInvitationKey` branché : aucune requête avant la soumission (non commité)
+- [x] `GET /hubs/invitation/:key` : format de la clé validé, 404 si la clé est inconnue (non commité)
+- [x] La réponse ne contient que `name`, `owner` et `members` (nombre de membres validés), filtrée dans le service (non commité)

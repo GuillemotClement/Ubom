@@ -59,6 +59,7 @@ export class HubsRepository {
     private readonly db: NodePgDatabase,
   ) {}
 
+  // FIND ======================================================================================
   findAllByUserId(
     userId: string,
     { limit, offset }: listHubsQuery,
@@ -114,6 +115,34 @@ export class HubsRepository {
       )
       .limit(1);
     return result;
+  }
+
+  async findById(hubId: string): Promise<Hub | undefined> {
+    const [result] = await this.db
+      .select()
+      .from(hub)
+      .where(eq(hub.id, hubId))
+      .limit(1);
+    return result;
+  }
+
+  async findByInvitationKey(key: string): Promise<Hub> {
+    const [row] = await this.db
+      .select()
+      .from(hub)
+      .where(eq(hub.invitationKey, key))
+      .limit(1);
+    return row;
+  }
+
+  async findHubOwner(hubId: string): Promise<{ owner: string }> {
+    const [row] = await this.db
+      .select({ owner: users.email })
+      .from(hubUser)
+      .innerJoin(users, eq(hubUser.userId, users.id))
+      .where(and(eq(hubUser.isOwner, true), eq(hubUser.hubId, hubId)))
+      .limit(1);
+    return row;
   }
 
   async getMemberForHub(hubId: string): Promise<HubMember[]> {
@@ -269,5 +298,20 @@ export class HubsRepository {
       .limit(1);
 
     return row !== undefined;
+  }
+
+  async requestToJoin(hubId: string, userId: string) {
+    const [result] = await this.db
+      .insert(hubUser)
+      .values({
+        hubId,
+        hubRoleId: HUB_ROLE.MEMBER,
+        hubStatusId: HUB_STATUS.EN_ATTENTE,
+        userId,
+        isOwner: false,
+      })
+      .returning();
+
+    return result;
   }
 }

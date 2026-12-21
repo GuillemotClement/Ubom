@@ -122,4 +122,37 @@ export class HubsService {
 
     return this.hubsRepository.remove(userId, hubId);
   }
+
+  async findByInvitationKey(key: string) {
+    const hub = await this.hubsRepository.findByInvitationKey(key);
+
+    if (!hub) {
+      throw new NotFoundException('Foyer introuvable');
+    }
+
+    const numberOfMembers = await this.hubsRepository.getNumberOfMember(hub.id);
+
+    const owner = await this.hubsRepository.findHubOwner(hub.id);
+
+    const response = {
+      id: hub.id,
+      name: hub.name,
+      owner: owner.owner,
+      members: numberOfMembers,
+    };
+
+    return response;
+  }
+
+  async requestToJoin(userId: string, hubId: string) {
+    const hub = await this.hubsRepository.findById(hubId);
+
+    if (!hub) {
+      throw new NotFoundException('Foyer introuvable');
+    }
+
+    const request = await this.hubsRepository.requestToJoin(hub.id, userId);
+
+    return request;
+  }
 }

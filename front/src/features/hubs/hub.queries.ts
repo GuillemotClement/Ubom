@@ -5,7 +5,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { hubService } from "./hub.service";
-import type { CreateHubDto } from "./hub.model";
+import type { CreateHubDto } from "./hub.schema";
 
 /* -------------------------------------------------------------------------
  * 1. LES CLÉS DE CACHE
@@ -45,6 +45,8 @@ export const hubKeys = {
   // L'id fait partie de la clé : le hub A et le hub B ont chacun leur
   // propre entrée dans le cache (c'était le bug de l'ancienne clé ["hub"]).
   detail: (id: string) => [...hubKeys.details(), id] as const,
+  byInvitationKey: (key: string) =>
+    [...hubKeys.all, "invitation", key] as const,
 };
 
 /* -------------------------------------------------------------------------
@@ -75,6 +77,14 @@ export const hubQueries = {
       // fléchée (sinon on appellerait details(id) immédiatement).
       queryFn: () => hubService.details(id),
     }),
+  byInvitationKey: (key: string) =>
+    queryOptions({
+      queryKey: hubKeys.byInvitationKey(key),
+      queryFn: () => hubService.findWithInvitationKey(key),
+      // au lieu de declencher la requete a l'affichage du composant, celle ci est declencher a la soumission du formulaire
+      // ici, lorsque la key est definis
+      enabled: key !== "",
+    }),
 };
 
 /* -------------------------------------------------------------------------
@@ -86,6 +96,8 @@ export const hubQueries = {
  * ---------------------------------------------------------------------- */
 export const useHubs = () => useQuery(hubQueries.list());
 export const useHubDetail = (id: string) => useQuery(hubQueries.detail(id));
+export const useFindHubWithInvitationKey = (key: string) =>
+  useQuery(hubQueries.byInvitationKey(key));
 
 /* -------------------------------------------------------------------------
  * 3. LES ÉCRITURES (mutations)

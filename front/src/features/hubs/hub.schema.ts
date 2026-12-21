@@ -56,3 +56,11 @@ export interface HubDetail extends Hub {
 
 export type HubStatus = z.infer<typeof hubStatusSchema>;
 export type HubRole = z.infer<typeof hubRoleSchema>;
+
+export const hubPreviousSchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  owner: z.string(),
+  members: z.number(),
+});
+export type HubPrevious = z.infer<typeof hubPreviousSchema>;

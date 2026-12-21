@@ -1,9 +1,11 @@
 import { api } from "@/lib/api";
 import {
+  hubPreviousSchema,
   hubSchema,
   type CreateHubDto,
   type Hub,
   type HubDetail,
+  type HubPrevious,
 } from "./hub.schema";
 
 export const hubService = {
@@ -24,8 +26,12 @@ export const hubService = {
     return data;
   },
 
-  async findWithInvitationKey(key: string): Promise<Hub> {
-    const { data } = await api.get(`/hubs/${key}`);
-    return data;
+  async findWithInvitationKey(key: string): Promise<HubPrevious> {
+    const { data } = await api.get(`/hubs/invitation/${key}`);
+    return hubPreviousSchema.parse(data);
   },
+
+  async sendInvitation(hubId: string): Promise<void> {
+    const { data } = await api.patch('')
+  }
 };

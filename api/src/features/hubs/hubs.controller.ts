@@ -15,8 +15,10 @@ import { CurrentUser } from '@nestjs/authentication';
 import {
   type CreateHubDto,
   createHubSchema,
+  invitationKeySchema,
   type listHubsQuery,
   listHubsQuerySchema,
+  requestToJoinSchema,
   type UpdateHubDto,
   updateHubSchema,
 } from './hubs.schema.js';
@@ -24,6 +26,8 @@ import z from 'zod';
 
 // permet d'utiliser directement l'id dans le @Param
 const hubId = { schema: z.uuid() };
+const invitationKey = { schema: invitationKeySchema };
+const requestToJoin = { schema: requestToJoinSchema };
 
 @Controller('hubs')
 export class HubsController {
@@ -63,5 +67,18 @@ export class HubsController {
   @HttpCode(HttpStatus.NO_CONTENT)
   remove(@CurrentUser('id') userId: string, @Param('id', hubId) id: string) {
     return this.hubsService.remove(userId, id);
+  }
+
+  @Get('invitation/:key')
+  findByInvitationKey(@Param('key', invitationKey) key: string) {
+    return this.hubsService.findByInvitationKey(key);
+  }
+
+  @Patch('invitation/:hubId')
+  requestForJoinHub(
+    @Param('hubId', requestToJoin) hubId: string,
+    @CurrentUser('id') userId: string,
+  ) {
+    return this.hubsService.requestToJoin(userId, hubId);
   }
 }
