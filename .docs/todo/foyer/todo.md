@@ -58,3 +58,12 @@ Un utilisateur saisit la clé d'un foyer, le voit, puis pourra demander à le re
 - [x] `enabled: key !== ""` et formulaire de `DialogInvitationKey` branché : aucune requête avant la soumission (non commité)
 - [x] `GET /hubs/invitation/:key` : format de la clé validé, 404 si la clé est inconnue (non commité)
 - [x] La réponse ne contient que `name`, `owner` et `members` (nombre de membres validés), filtrée dans le service (non commité)
+
+## Demander à rejoindre un foyer
+
+### API
+
+- [ ] `HubsRepository.requestToJoin` : l'insert échoue (`22P02`), il écrit les libellés des enums dans les colonnes uuid au lieu des identifiants reçus
+- [ ] Empêcher deux lignes `hub_user` pour le même couple utilisateur / foyer, et choisir la réponse HTTP à une demande en double
+- [ ] Test (intégration) : demande valide → ligne créée avec le rôle « Membre », le statut « En attente » et `isOwner` à `false`
+- [ ] Test : foyer inconnu → 404 ; demande en double ou utilisateur déjà membre → refusée
