@@ -31,7 +31,8 @@ export const hubService = {
     return hubPreviousSchema.parse(data);
   },
 
-  async sendInvitation(hubId: string): Promise<void> {
-    const { data } = await api.patch('')
+  async requestToJoinHub(hubId: string): Promise<void> {
+      const { data } = await api.post(`/hubs/invitation/${hubId}`);
+      return data;
   }
 };

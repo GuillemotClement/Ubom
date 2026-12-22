@@ -74,7 +74,7 @@ export class HubsController {
     return this.hubsService.findByInvitationKey(key);
   }
 
-  @Patch('invitation/:hubId')
+  @Post('invitation/:hubId')
   requestForJoinHub(
     @Param('hubId', requestToJoin) hubId: string,
     @CurrentUser('id') userId: string,

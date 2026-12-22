@@ -19,7 +19,6 @@ import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { listHubsQuery, UpdateHubDto } from './hubs.schema.js';
 import { users } from '../../database/schema/users.js';
-
 const hubColumns = {
   id: hub.id,
   name: hub.name,
@@ -300,13 +299,18 @@ export class HubsRepository {
     return row !== undefined;
   }
 
-  async requestToJoin(hubId: string, userId: string) {
+  async requestToJoin(
+    hubId: string,
+    userId: string,
+    roleId: string,
+    statusId: string,
+  ) {
     const [result] = await this.db
       .insert(hubUser)
       .values({
         hubId,
-        hubRoleId: HUB_ROLE.MEMBER,
-        hubStatusId: HUB_STATUS.EN_ATTENTE,
+        hubRoleId: roleId,
+        hubStatusId: statusId,
         userId,
         isOwner: false,
       })

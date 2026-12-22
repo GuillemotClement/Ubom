@@ -17,7 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useFindHubWithInvitationKey } from "@/features/hubs/hub.queries";
+import { useFindHubWithInvitationKey, useRequestToJoinHub } from "@/features/hubs/hub.queries";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
 import { useState } from "react";
@@ -41,8 +41,8 @@ export default function DialogInvitationKey() {
   const {
     register,
     handleSubmit,
-    reset,
-    setError,
+    // reset,
+    // setError,
     formState: { errors },
   } = useForm<FindHuhDto>({
     defaultValues,
@@ -51,18 +51,28 @@ export default function DialogInvitationKey() {
 
   const {
     data: hub,
-    isFetching,
-    isError,
+    // isFetching,
+    // isError,
     error,
   } = useFindHubWithInvitationKey(searchKey);
 
-  console.log(hub);
+  // console.log(hub);
 
   const onSubmit: SubmitHandler<FindHuhDto> = (values) => {
     console.log(values);
     // avec enabled, c'est lorsque la valeur est soumis que la requête est envoyer
     setSearchKey(values.invitationKey);
   };
+
+  const sendRequestToJoinHub = useRequestToJoinHub();
+
+  const handleRequestToJoin = (hubId: string) => {
+      console.log(hubId);
+      sendRequestToJoinHub.mutate(hubId, {
+          onSuccess: () => console.log('Request envouyer (component'),
+          onError: (error) => console.error(error)
+      })
+  }
 
   return (
     <Dialog>
@@ -114,7 +124,7 @@ export default function DialogInvitationKey() {
                 <TableCell>{hub.owner}</TableCell>
                 <TableCell>{hub.members}</TableCell>
                 <TableCell>
-                  <Button>Rejoindre</Button>
+                  <Button onClick={() => handleRequestToJoin(hub.id)}>Rejoindre</Button>
                 </TableCell>
               </TableRow>
             </TableBody>

@@ -151,7 +151,21 @@ export class HubsService {
       throw new NotFoundException('Foyer introuvable');
     }
 
-    const request = await this.hubsRepository.requestToJoin(hub.id, userId);
+    const [role, status] = await Promise.all([
+      this.hubsRepository.findRoleByName(HUB_ROLE.MEMBER),
+      this.hubsRepository.findStatusByName(HUB_STATUS.EN_ATTENTE),
+    ]);
+
+    if (!role || !status) {
+      throw new InternalServerErrorException();
+    }
+
+    const request = await this.hubsRepository.requestToJoin(
+      hub.id,
+      userId,
+      role.id,
+      status.id,
+    );
 
     return request;
   }

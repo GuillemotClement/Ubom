@@ -46,7 +46,8 @@ export const hubKeys = {
   // propre entrée dans le cache (c'était le bug de l'ancienne clé ["hub"]).
   detail: (id: string) => [...hubKeys.details(), id] as const,
   byInvitationKey: (key: string) =>
-    [...hubKeys.all, "invitation", key] as const,
+        [...hubKeys.all, "invitation", key] as const,
+  requestToJoinKey: (hubId: string) => [...hubKeys.all, "requestToJoin", hubId] as const
 };
 
 /* -------------------------------------------------------------------------
@@ -137,3 +138,15 @@ export const useCreateHub = () => {
       queryClient.invalidateQueries({ queryKey: hubKeys.lists() }),
   });
 };
+
+export const useRequestToJoinHub = () => {
+    // const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: (hubId: string) => hubService.requestToJoinHub(hubId),
+        onSuccess: () => {
+            console.log("request send for join hub");
+            return;
+        }
+    })
+}
