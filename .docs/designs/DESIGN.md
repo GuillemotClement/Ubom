@@ -1,30 +1,51 @@
-# Design du dashboard Korrweb
+# Design d'Ubom
 
-Référence visuelle : https://claude.ai/artifact/S8PFQfCMF5uKMusVQdMg4W (rangée « Direction retenue »).
-Tokens : `src/styles/global.css` (Tailwind v4 + shadcn, police Inter).
+Tokens : `front/src/index.css` (Tailwind v4 + shadcn, police Inter).
+
+## Style retenu : Sobre (2026-12-22)
 
 Maquettes de référence (cible visuelle, données fictives) :
-- `maquettes/01-accueil.png` : page d'accueil bento
-- `maquettes/02-clients.png` : listing clients (coque bento + liste Papier + fiche latérale)
-- `maquettes/03-taches-tableau.png` : tâches d'un projet, vue tableau
-- `maquettes/04-taches-liste.png` : tâches d'un projet, vue liste Papier
-- `maquettes/05-accueil-mobile.png` : accueil en largeur mobile
+- `maquettes/foyer-detail.png` et `maquettes/foyer-detail-mobile.png` : détail d'un foyer, vu par son propriétaire
+- `maquettes/foyer-creation.png` et `maquettes/foyer-creation-mobile.png` : création d'un foyer, avec un champ en erreur
 
-## Concept
+Propositions pour le détail d'un foyer, à départager (attendus : `.docs/specs/foyer/detail.md`), dans `maquettes/hubs/details/` :
+- `foyer-detail-sections.png` : une section par sujet, comme la maquette de référence
+- `foyer-detail-registre.png` : membres dans un tableau, avec des onglets par statut
+- `foyer-detail-porte.png` : demande en attente hors de la feuille, membres et informations sur deux colonnes. Autres vues : `foyer-detail-porte-membre.png`, `foyer-detail-porte-seul.png`, `foyer-detail-porte-mobile.png`
 
-- **Coque « Bento »** : fond `soft`, contenu centré `max-w-dashboard`, en-tête blanc en pilule avec la nav (item actif = fond `night`), puis une grille de tuiles de tailles variées (`rounded-tile`, `gap-4`).
-- **Données « Papier »** : listes et tableaux dans une grande tuile blanche, sans cadres ni zébrures. Gros titre `text-display`, étiquettes de colonnes `text-eyebrow`, filet fort `rule-strong` en tête, filets légers `rule-soft` entre les lignes, chiffres en `tabular-nums`, recherche avec seulement un trait souligné, filtres en liens texte.
+Anciennes maquettes, à refaire dans ce style. Elles restent valables pour le contenu, pas pour la mise en page :
+- `maquettes/01-foyers-liste.png` : liste des foyers, avec l'état vide
+- `maquettes/02-foyer-detail.png` : remplacée par `foyer-detail.png`
+- `maquettes/03-foyer-creation.png` : remplacée par `foyer-creation.png`
+- `maquettes/04-foyer-modification.png` : formulaire de modification, avec les états d'erreur
 
-## Tuiles
+Concepts non retenus : `maquettes/foyer-detail-concept-plaque.png`, `maquettes/foyer-detail-concept-boites.png`, `maquettes/foyer-detail-concept-facade.png`.
 
-- `bg-surface border-line` : par défaut.
-- `bg-night text-on-night` : la tuile vedette (CA, fiche, en-tête projet). Une ou deux par écran.
-- `bg-lime text-night` : **une seule** info clé par écran.
+## Principes
+
+- **Page** : en-tête blanc, fond `bg-slate-100`, contenu centré sur 1120px au maximum.
+- **Titre** : le lien de retour, le titre et une phrase de contexte sont posés sur le fond, hors de la feuille. Le titre est le seul grand texte de la page.
+- **Feuille** : une seule carte blanche à bordure fine par page. Un filet sépare les sections. Pas de carte dans une carte.
+- **Section** : titre et aide à gauche (300px), contenu à droite.
+- **Couleurs** : interface en noir, blanc et gris. La couleur est réservée aux statuts et aux erreurs.
+- **Boutons** : action principale en `primary` (fond noir, texte blanc), action secondaire en contour. Les actions rares d'une ligne vont dans un menu « … ».
+- **Statuts** : montrer seulement ce qui demande une action. Une demande en attente est sur fond orange clair, en haut de la liste, avec ses boutons. Un membre validé n'a pas de badge.
+- **Rouge** : réservé aux erreurs et aux actions destructives.
+- **Action bloquée** : expliquer la raison et proposer l'action qui débloque, au lieu d'un bouton grisé.
+
+## Mesures
+
+| Élément | Valeur |
+| ------- | ------ |
+| Titre de page | 44px, graisse 650 (34px sur mobile) |
+| Phrase de contexte | 17px, gris (16px sur mobile) |
+| Titre de section | 18px, graisse 650 |
+| Texte | 15px, interligne 1.5 |
+| Rayon | feuille 14px, bouton et champ 10px |
+| Marge d'une section | 36px × 40px (26px × 20px sur mobile) |
 
 ## Règles
 
-- Le citron est un accent, pas un fond général. Le rouge `danger` est réservé aux retards et à l'urgent.
-- Statuts : en cours → citron · retard/urgent → `danger-wash`/`danger-ink` · livré/payé → `success-wash` · brouillon/devis → `line-soft`.
-- Rayons : tuile 24px, en-tête 20px, carte dans une tuile 16px, bouton/champ 12px, badge en pilule.
-- Bouton principal : fond `lime`, texte `night`. Bouton secondaire : contour `line`.
-- Cibles cliquables ≥ 44px. Pages fluides : tout passe en une colonne sur mobile, les tableaux défilent horizontalement.
+- Cibles cliquables ≥ 44px.
+- Pages fluides : sous 760px, tout passe en une colonne et les boutons principaux prennent toute la largeur.
+- Champs : le libellé est au-dessus du champ, l'erreur en dessous dit comment corriger.
