@@ -22,6 +22,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import ButtonReturn from "./components/ButtonReturn";
+import PageTitle from "./components/PageTitle";
 
 export default function HubDetailPage() {
   const { id } = useParams();
@@ -43,30 +45,38 @@ export default function HubDetailPage() {
 
   console.log(hub);
   return (
-    <div className=" bg-red-400">
+    <div>
       {/* HEADER */}
-      <div className="flex justify-between border bg-white items-center p-5">
-        <div className="flex items-center">
-          {/* TODO: corriger la fonction pour passer la premiere lettre en majuscule */}
-          <Badge text={firstLetterUppercase(hub.name)} />
+      <div className="mb-10">
+        {/* ARIANE */}
+        <ButtonReturn link="/hubs" />
 
-          <div className="ms-5">
-            <h1 className="text-3xl font-bold mb-2">{hub.name}</h1>
-            <p>
-              {hub.role} - {hub.isOwner ? "Propriétaire" : ""}{" "}
-              {hub.isPrincipal ? " - Principale" : "- Secondaire"}
-            </p>
+        <div className="flex justify-between items-center">
+          <div className="flex gap-x-5 items-center">
+            <Badge text={firstLetterUppercase(hub.name)} />
+
+            <div className="">
+              <PageTitle title={hub.name} />
+              <div className="">
+                {/* TODO: modifier pour que ca soit plus sympa */}
+                {hub.role} - {hub.isOwner ? "Propriétaire" : ""}{" "}
+                {hub.isPrincipal ? " - Principale" : "- Secondaire"}
+              </div>
+            </div>
           </div>
-        </div>
 
-        <Button>
-          <Pencil />
-          <Link to="">Modifier</Link>
-        </Button>
+          <Button>
+            <Pencil />
+            <Link to="">Modifier</Link>
+          </Button>
+        </div>
       </div>
 
+      {/* TODO:" si un membre est en attente l'afficher " */}
+      <div className=""></div>
+
       {/* MAIN body */}
-      <div className="border border-red flex gap-x-10 p-3">
+      <div className=" flex gap-x-10 p-3">
         {/* ADRESSE */}
         <div className="border border-gray-500 bg-white w-70 px-3 py-4">
           <h2 className="text-2xl font-bold mb-1">Adresse</h2>
