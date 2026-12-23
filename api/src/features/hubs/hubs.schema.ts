@@ -30,11 +30,8 @@ export const listHubsQuerySchema = z.object({
 });
 export type listHubsQuery = z.infer<typeof listHubsQuerySchema>;
 
-// export const createHubSchema = z.object({
-//   name: z.string().max(100).min(2),
-//   street: z.string().max(255).min(2),
-//   city: z.string().min(2).max(100),
-//   country: z.string().min(2).max(100),
-// });
 
-// export type CreateHubDto = z.infer<typeof createHubSchema>;
+// FIND BY INVITATION KEY
+export const invitationKeySchema = z.string().regex(/^[A-Za-z0-9]{10}$/);
+
+export const requestToJoinSchema = z.string();
