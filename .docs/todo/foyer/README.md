@@ -1,0 +1,44 @@
+# Foyer
+
+- **Issue parente** : [#17](https://github.com/GuillemotClement/Ubom/issues/17) · **Voir aussi** : [#16](https://github.com/GuillemotClement/Ubom/issues/16) (rejoindre un foyer) · **Dépend de** : [Chore](../chore/README.md) (CI)
+- **But** : créer, rejoindre, gérer et supprimer un foyer.
+- **Spec** : [detail.md](../../specs/foyer/detail.md) · **Ancienne todo** : [todo.md](todo.md), à trier ; elle reste la référence pour le foyer principal
+
+## Sous-tâches
+
+| # | Sous-tâche | Côté | Issue | État | Dépend de |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [creation-api](01-creation-api.md) | API | [#28](https://github.com/GuillemotClement/Ubom/issues/28) | 📋 À faire | — |
+| 2 | [principal-api](todo.md#définir-le-foyer-principal) | API | [#19](https://github.com/GuillemotClement/Ubom/issues/19) | 🚧 En cours | — |
+| 3 | [principal-front](todo.md#définir-le-foyer-principal) | Front | [#19](https://github.com/GuillemotClement/Ubom/issues/19) | 📋 À faire | 2 |
+| 4 | [demande-api](04-demande-api.md) | API | [#29](https://github.com/GuillemotClement/Ubom/issues/29) | 📋 À faire | — |
+| 5 | [rejoindre-front](05-rejoindre-front.md) | Front | [#30](https://github.com/GuillemotClement/Ubom/issues/30) | 📋 À faire | 4 |
+| 6 | [demandesEnAttente-api](06-demandesEnAttente-api.md) | API | [#22](https://github.com/GuillemotClement/Ubom/issues/22) | 📋 À faire | 4 |
+| 7 | [detail-front](07-detail-front.md) | Front | [#32](https://github.com/GuillemotClement/Ubom/issues/32) | 📋 À faire | 6 |
+| 8 | [demandesEnAttente-front](08-demandesEnAttente-front.md) | Front | [#22](https://github.com/GuillemotClement/Ubom/issues/22) | 📋 À faire | 6, 7 |
+| 9 | [role-api](09-role-api.md) | API | [#20](https://github.com/GuillemotClement/Ubom/issues/20) | 📋 À faire | 6 |
+| 10 | [role-front](10-role-front.md) | Front | [#20](https://github.com/GuillemotClement/Ubom/issues/20) | 📋 À faire | 7, 8, 9 |
+| 11 | [departs-api](11-departs-api.md) | API | [#31](https://github.com/GuillemotClement/Ubom/issues/31) | 📋 À faire | 6 |
+| 12 | [departs-front](12-departs-front.md) | Front | [#31](https://github.com/GuillemotClement/Ubom/issues/31) | 📋 À faire | 8, 11 |
+| 13 | [filtres-front](13-filtres-front.md) | Front | [#23](https://github.com/GuillemotClement/Ubom/issues/23) | 📋 À faire | 7 |
+| 14 | [edition-api](14-edition-api.md) | API | [#21](https://github.com/GuillemotClement/Ubom/issues/21) | 📋 À faire | — |
+| 15 | [edition-front](15-edition-front.md) | Front | [#21](https://github.com/GuillemotClement/Ubom/issues/21) | 📋 À faire | 14 |
+| 16 | [suppression-api](16-suppression-api.md) | API | [#18](https://github.com/GuillemotClement/Ubom/issues/18) | 📋 À faire | — |
+| 17 | [suppression-front](17-suppression-front.md) | Front | [#18](https://github.com/GuillemotClement/Ubom/issues/18) | 📋 À faire | 16 |
+| 18 | [liste-api](18-liste-api.md) | API | [#33](https://github.com/GuillemotClement/Ubom/issues/33) | 📋 À faire | — |
+| 19 | [liste-front](19-liste-front.md) | Front | [#33](https://github.com/GuillemotClement/Ubom/issues/33) | 📋 À faire | 18 |
+
+États : 📋 À faire · 🚧 En cours · ✅ Terminée · ⏸️ En pause.
+
+## Décisions
+
+- Décidé (2026-12-23) : seul le propriétaire modifie ou supprime le foyer.
+- Décidé (2026-12-23) : « Supprimer » est possible seulement si le propriétaire est le seul membre validé. Sinon, il désigne un successeur, puis quitte le foyer (#31).
+- Décidé (2026-12-23) : une personne refusée peut redemander. La même ligne repasse à « En attente ».
+- Décidé (2026-12-23) : un non-membre ne voit pas l'e-mail du propriétaire.
+- Décidé (2026-12-23) : « Mes foyers » affiche les demandes en attente, avec un badge et sans accès au détail.
+- Décidé (2026-12-23) : la page détail suit la maquette « porte ».
+
+## À décider
+
+- [ ] Quelles données de l'ancien propriétaire faut-il effacer après son départ ?

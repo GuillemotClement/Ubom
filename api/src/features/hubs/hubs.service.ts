@@ -169,4 +169,22 @@ export class HubsService {
 
     return request;
   }
+
+  // NEW =========================================================
+  async setPrincipalHub(userId: string, hubId: string): Promise<void> {
+    // REGLES METIERS
+    // un seul foyer principal par user
+    // si user a deja un principal, on doit venir set l'ancien a false et le nouveau a true
+
+    const isValideMember = await this.hubsRepository.isValidateMember(
+      userId,
+      hubId,
+    );
+
+    if (!isValideMember) {
+      throw new NotFoundException();
+    }
+
+    await this.hubsRepository.setPrincipalHub(userId, hubId);
+  }
 }

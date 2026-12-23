@@ -19,6 +19,7 @@ import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { listHubsQuery, UpdateHubDto } from './hubs.schema.js';
 import { users } from '../../database/schema/users.js';
+
 const hubColumns = {
   id: hub.id,
   name: hub.name,
@@ -317,5 +318,48 @@ export class HubsRepository {
       .returning();
 
     return result;
+  }
+
+  // NEW ============================================================================
+  async isValidateMember(userId: string, hubId: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({
+        id: hubUser.id,
+      })
+      .from(hubUser)
+      .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
+      .where(
+        and(
+          eq(hubUser.userId, userId),
+          eq(hubUser.hubId, hubId),
+          eq(hubStatus.name, HUB_STATUS.VALIDER),
+        ),
+      )
+      .limit(1);
+
+    return row !== undefined;
+  }
+
+  async setPrincipalHub(userId: string, hubId: string): Promise<void> {
+    return this.db.transaction(async (tx) => {
+      // 1. on retire l'ancien foyer principal
+      await tx
+        .update(hubUser)
+        .set({ isPrincipal: false })
+        .where(and(eq(hubUser.userId, userId), eq(hubUser.isPrincipal, true)));
+      // }
+
+      // 2. on set le nouveau foyer principal -> erreur si aucune ligne trouver donc rollback
+      const [updated] = await tx
+        .update(hubUser)
+        .set({ isPrincipal: true })
+        .where(and(eq(hubUser.userId, userId), eq(hubUser.hubId, hubId)))
+        .returning({ id: hubUser.id });
+
+      // permet d'annuler la transaction si le la ligne n'est pas trouver
+      if (!updated) {
+        throw new Error('failed to set principal hub');
+      }
+    });
   }
 }

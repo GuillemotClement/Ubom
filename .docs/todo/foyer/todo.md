@@ -67,3 +67,39 @@ Un utilisateur saisit la clé d'un foyer, le voit, puis pourra demander à le re
 - [ ] Empêcher deux lignes `hub_user` pour le même couple utilisateur / foyer, et choisir la réponse HTTP à une demande en double
 - [ ] Test (intégration) : demande valide → ligne créée avec le rôle « Membre », le statut « En attente » et `isOwner` à `false`
 - [ ] Test : foyer inconnu → 404 ; demande en double ou utilisateur déjà membre → refusée
+
+## Définir le foyer principal
+
+Un utilisateur choisit son foyer principal parmi les foyers où il est validé. Un seul foyer principal par utilisateur. Développement en TDD, en commençant par le service.
+
+À décider :
+
+- [ ] Route et réponse HTTP (proposition : `PATCH /hubs/:id/principal`, 204 sans corps)
+- [ ] Unicité : transaction seule, ou transaction + index unique partiel sur `hub_user(user_id)` où `is_principal` est vrai (proposition) ?
+
+### API
+
+- [ ] Contrôleur : exposer la route
+- [ ] Test (intégration) : A principal, puis B choisi → B est principal, A ne l'est plus
+- [ ] Test (intégration) : le foyer principal des autres utilisateurs ne change pas
+- [ ] Test (intégration) : aucun foyer principal, puis A choisi → A est principal
+- [ ] Test (intégration) : A principal, puis A choisi de nouveau → A reste principal
+- [ ] Test (intégration) : foyer dont l'utilisateur n'est pas membre → erreur, et A reste principal (rollback)
+- [ ] Test (intégration) : `isOwner` ne change dans aucun foyer
+- [ ] Test (intégration) : `isValidateMember` → `true` si validé ; `false` si en attente, refusé, non membre ou foyer inconnu
+- [ ] `hubs.repository.int-spec.ts` : corriger les imports (`HubsRepository` absent, `database/database.js` inexistant)
+
+### Front
+
+- [ ] `HubCard` : brancher le bouton « Définir comme principal » et invalider la liste et le détail
+- [ ] `HubCard` : le badge affiche un booléen, donc aucun texte
+- [ ] Test : après le clic, le badge passe sur le nouveau foyer
+
+### Réalisé
+
+- [x] Décidé : l'utilisateur change de foyer principal librement ; choisir le foyer déjà principal est un succès (non commité)
+- [x] `hubs.service.spec.ts` : mock de `HubsRepository` (non commité)
+- [x] `HubsService.setPrincipalHub(userId, hubId)` : contrôle du membre validé avec `isValidateMember`, puis écriture (non commité)
+- [x] `HubsRepository.setPrincipalHub` : deux `UPDATE` dans une transaction, erreur si le nouveau foyer n'est pas trouvé (non commité, pas encore testé en base)
+- [x] Test (unitaire, service) : membre validé → le repository reçoit `userId` et `hubId` (non commité)
+- [x] Test (unitaire, service) : membre non validé → `NotFoundException`, aucune écriture (non commité)
