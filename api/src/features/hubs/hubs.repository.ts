@@ -9,14 +9,16 @@ import {
 import { and, count, eq } from 'drizzle-orm';
 import {
   Hub,
+  HubDetailByUser,
   HubInsert,
+  HubMember,
   HubRoleSelect,
   HubStatusSelect,
 } from './hubs.model.js';
 import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { listHubsQuery, UpdateHubDto } from './hubs.schema.js';
-
+import { users } from '../../database/schema/users.js';
 const hubColumns = {
   id: hub.id,
   name: hub.name,
@@ -25,6 +27,28 @@ const hubColumns = {
   country: hub.country,
   createdAt: hub.createdAt,
   updatedAt: hub.updatedAt,
+  invitationKey: hub.invitationKey,
+  status: hubStatus.name,
+  isPrincipal: hubUser.isPrincipal,
+  role: hubRole.name,
+  isOwner: hubUser.isOwner,
+};
+
+const hubDetailCols = {
+  ...hubColumns,
+  role: hubRole.name,
+  status: hubStatus.name,
+  isOwner: hubUser.isOwner,
+  isPrincipal: hubUser.isPrincipal,
+  invitationKey: hub.invitationKey,
+};
+
+const hubMembersCols = {
+  email: users.email,
+  addedAt: hubUser.addedAt,
+  updatedAt: hubUser.updatedAt,
+  role: hubRole.name,
+  status: hubStatus.name,
 };
 
 @Injectable()
@@ -34,6 +58,7 @@ export class HubsRepository {
     private readonly db: NodePgDatabase,
   ) {}
 
+  // FIND ======================================================================================
   findAllByUserId(
     userId: string,
     { limit, offset }: listHubsQuery,
@@ -41,7 +66,6 @@ export class HubsRepository {
     // sans resultat drizzle retourne un []
     // pas besoin de gerer ce cas, on retourne directment le resultat
     // TODO: add count nomber of membres in the foyer
-    // TODO: add status for distinct validate, waiting or refused
     return (
       this.db
         .select(hubColumns)
@@ -49,6 +73,7 @@ export class HubsRepository {
         // on retourne que les lignes qui sont lier user -> hub
         .innerJoin(hub, eq(hubUser.hubId, hub.id))
         .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
+        .innerJoin(hubRole, eq(hubRole.id, hubUser.hubRoleId))
         .where(
           and(
             eq(hubUser.userId, userId),
@@ -70,12 +95,16 @@ export class HubsRepository {
    * @param hubId
    * @returns
    */
-  async findOneById(userId: string, hubId: string): Promise<Hub> {
+  async findOneById(
+    userId: string,
+    hubId: string,
+  ): Promise<HubDetailByUser | undefined> {
     const [result] = await this.db
-      .select(hubColumns)
+      .select(hubDetailCols)
       .from(hubUser)
       .innerJoin(hub, eq(hubUser.hubId, hub.id))
       .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
+      .innerJoin(hubRole, eq(hubUser.hubRoleId, hubRole.id))
       .where(
         and(
           eq(hubUser.userId, userId),
@@ -85,6 +114,44 @@ export class HubsRepository {
       )
       .limit(1);
     return result;
+  }
+
+  async findById(hubId: string): Promise<Hub | undefined> {
+    const [result] = await this.db
+      .select()
+      .from(hub)
+      .where(eq(hub.id, hubId))
+      .limit(1);
+    return result;
+  }
+
+  async findByInvitationKey(key: string): Promise<Hub> {
+    const [row] = await this.db
+      .select()
+      .from(hub)
+      .where(eq(hub.invitationKey, key))
+      .limit(1);
+    return row;
+  }
+
+  async findHubOwner(hubId: string): Promise<{ owner: string }> {
+    const [row] = await this.db
+      .select({ owner: users.email })
+      .from(hubUser)
+      .innerJoin(users, eq(hubUser.userId, users.id))
+      .where(and(eq(hubUser.isOwner, true), eq(hubUser.hubId, hubId)))
+      .limit(1);
+    return row;
+  }
+
+  async getMemberForHub(hubId: string): Promise<HubMember[]> {
+    return this.db
+      .select(hubMembersCols)
+      .from(hubUser)
+      .innerJoin(users, eq(hubUser.userId, users.id))
+      .innerJoin(hubRole, eq(hubUser.hubRoleId, hubRole.id))
+      .innerJoin(hubStatus, eq(hubStatus.id, hubUser.hubStatusId))
+      .where(eq(hubUser.hubId, hubId));
   }
 
   /**
@@ -220,5 +287,35 @@ export class HubsRepository {
       .limit(1);
 
     return row?.status;
+  }
+
+  async checkGenerateInvitationKey(key: string): Promise<boolean> {
+    const [row] = await this.db
+      .select({ id: hub.id })
+      .from(hub)
+      .where(eq(hub.invitationKey, key))
+      .limit(1);
+
+    return row !== undefined;
+  }
+
+  async requestToJoin(
+    hubId: string,
+    userId: string,
+    roleId: string,
+    statusId: string,
+  ) {
+    const [result] = await this.db
+      .insert(hubUser)
+      .values({
+        hubId,
+        hubRoleId: roleId,
+        hubStatusId: statusId,
+        userId,
+        isOwner: false,
+      })
+      .returning();
+
+    return result;
   }
 }

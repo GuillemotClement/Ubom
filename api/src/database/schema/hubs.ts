@@ -11,6 +11,7 @@ export const hub = pgTable('hub', {
   country: text('country').notNull(),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
+  invitationKey: text('invitation_key').notNull(),
 });
 
 export const hubRole = pgTable('hub_role', {

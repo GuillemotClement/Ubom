@@ -1,14 +1,14 @@
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
-import { createHubSchema, type CreateHubDto } from "../hub.schema";
+import { createHubSchema } from "../hub.schema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
-import { hubService } from "../hub.service";
 import { handleError } from "@/helpers/axiosError";
 import { FieldGroup } from "@/components/ui/field";
 import { FormInputFieldText } from "@/components/form/FormInputFieldText";
 import FormButtons from "@/components/form/FormButtons";
 import FormGlobalError from "@/components/form/FormGlobalError";
+import { useCreateHub } from "../hub.queries";
+import type { CreateHubDto } from "../hub.model";
 
 const defaultValues: CreateHubDto = {
   city: "",
@@ -31,22 +31,15 @@ export default function FormHub() {
     resolver: zodResolver(createHubSchema),
   });
 
-  const mutation = useMutation({
-    mutationFn: hubService.create,
-    onSuccess: () => {
-      navigate("/hubs");
-    },
-    onError: (error) => {
-      const message = handleError(error);
-
-      setError("root.server", {
-        message,
-      });
-    },
-  });
+  // on viens récuperer le hook qui contient la query
+  const createHub = useCreateHub();
 
   const onSubmit: SubmitHandler<CreateHubDto> = (values) =>
-    mutation.mutate(values);
+    createHub.mutate(values, {
+      onSuccess: () => navigate("/hubs"),
+      onError: (error) =>
+        setError("root.server", { message: handleError(error) }),
+    });
 
   return (
     <div className="">
@@ -94,7 +87,7 @@ export default function FormHub() {
 
           <FormButtons
             onClickReset={() => reset()}
-            isDisabled={mutation.isPending}
+            isDisabled={createHub.isPending}
           />
         </FieldGroup>
       </form>

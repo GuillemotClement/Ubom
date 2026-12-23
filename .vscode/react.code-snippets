@@ -1,0 +1,17 @@
+{
+  "New React Component": {
+    "scope": "typescriptreact",
+    "prefix": "nrc",
+    "description": "Nouveau composant React typé, nommé d'après le fichier",
+    "body": [
+      "type ${TM_FILENAME_BASE}Props = {",
+      "  $1",
+      "};",
+      "",
+      "export default function ${TM_FILENAME_BASE}({$2}: ${TM_FILENAME_BASE}Props) {",
+      "  return <div className=\"$3\">${TM_FILENAME_BASE} Component</div>;",
+      "}",
+      "$0"
+    ]
+  }
+}
