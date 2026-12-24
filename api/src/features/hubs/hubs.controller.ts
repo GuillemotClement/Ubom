@@ -19,6 +19,7 @@ import {
   type listHubsQuery,
   listHubsQuerySchema,
   requestToJoinSchema,
+  setPrincipalHubSchema,
   type UpdateHubDto,
   updateHubSchema,
 } from './hubs.schema.js';
@@ -28,6 +29,7 @@ import z from 'zod';
 const hubId = { schema: z.uuid() };
 const invitationKey = { schema: invitationKeySchema };
 const requestToJoin = { schema: requestToJoinSchema };
+const setPrincipalHub = { schema: setPrincipalHubSchema };
 
 @Controller('hubs')
 export class HubsController {
@@ -80,5 +82,14 @@ export class HubsController {
     @CurrentUser('id') userId: string,
   ) {
     return this.hubsService.requestToJoin(userId, hubId);
+  }
+
+  @Patch('/:id/principal')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  setPrincipalHub(
+    @CurrentUser('id') userId: string,
+    @Param('id', setPrincipalHub) hubId: string,
+  ) {
+    return this.hubsService.setPrincipalHub(userId, hubId);
   }
 }

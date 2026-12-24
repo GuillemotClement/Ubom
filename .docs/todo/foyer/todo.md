@@ -74,20 +74,16 @@ Un utilisateur choisit son foyer principal parmi les foyers où il est validé. 
 
 À décider :
 
-- [ ] Route et réponse HTTP (proposition : `PATCH /hubs/:id/principal`, 204 sans corps)
 - [ ] Unicité : transaction seule, ou transaction + index unique partiel sur `hub_user(user_id)` où `is_principal` est vrai (proposition) ?
 
 ### API
 
-- [ ] Contrôleur : exposer la route
-- [ ] Test (intégration) : A principal, puis B choisi → B est principal, A ne l'est plus
-- [ ] Test (intégration) : le foyer principal des autres utilisateurs ne change pas
-- [ ] Test (intégration) : aucun foyer principal, puis A choisi → A est principal
-- [ ] Test (intégration) : A principal, puis A choisi de nouveau → A reste principal
-- [ ] Test (intégration) : foyer dont l'utilisateur n'est pas membre → erreur, et A reste principal (rollback)
-- [ ] Test (intégration) : `isOwner` ne change dans aucun foyer
-- [ ] Test (intégration) : `isValidateMember` → `true` si validé ; `false` si en attente, refusé, non membre ou foyer inconnu
-- [ ] `hubs.repository.int-spec.ts` : corriger les imports (`HubsRepository` absent, `database/database.js` inexistant)
+- [ ] Contrôleur : valider l'`id` avec `z.uuid()` (constante `hubId`) et supprimer `setPrincipalHubSchema`
+- [ ] Test (e2e) : id mal formé → 400
+- [ ] Test (e2e) : utilisateur non connecté → 401
+- [ ] `app.e2e-spec.ts` : le fichier ne contient aucun test actif, donc `test:e2e` échoue (`No test found in suite`) ; le supprimer ou y remettre un test
+- [ ] 🔴 Test (e2e) : membre « En attente » → 404 (la règle « validé » est dans le SQL)
+- [ ] 🔴 Test (e2e) : un autre utilisateur change de foyer principal → le mien ne change pas
 
 ### Front
 
@@ -97,9 +93,16 @@ Un utilisateur choisit son foyer principal parmi les foyers où il est validé. 
 
 ### Réalisé
 
-- [x] Décidé : l'utilisateur change de foyer principal librement ; choisir le foyer déjà principal est un succès (non commité)
-- [x] `hubs.service.spec.ts` : mock de `HubsRepository` (non commité)
-- [x] `HubsService.setPrincipalHub(userId, hubId)` : contrôle du membre validé avec `isValidateMember`, puis écriture (non commité)
-- [x] `HubsRepository.setPrincipalHub` : deux `UPDATE` dans une transaction, erreur si le nouveau foyer n'est pas trouvé (non commité, pas encore testé en base)
-- [x] Test (unitaire, service) : membre validé → le repository reçoit `userId` et `hubId` (non commité)
-- [x] Test (unitaire, service) : membre non validé → `NotFoundException`, aucune écriture (non commité)
+- [x] Décidé : l'utilisateur change de foyer principal librement ; choisir le foyer déjà principal est un succès (`0320b16`)
+- [x] `hubs.service.spec.ts` : mock de `HubsRepository` (`0320b16`)
+- [x] `HubsService.setPrincipalHub(userId, hubId)` : contrôle du membre validé avec `isValidateMember`, puis écriture (`0320b16`)
+- [x] `HubsRepository.setPrincipalHub` : deux `UPDATE` dans une transaction, erreur si le nouveau foyer n'est pas trouvé (`0320b16`, pas encore testé en base)
+- [x] Test (unitaire, service) : membre validé → le repository reçoit `userId` et `hubId` (`0320b16`)
+- [x] Test (unitaire, service) : membre non validé → `NotFoundException`, aucune écriture (`0320b16`)
+- [x] Décidé : route `PATCH /hubs/:id/principal`, 204 sans corps (non commité)
+- [x] `hubs.controller.spec.ts` : module réparé, `setPrincipalHub` transmet `userId` et `hubId` au service (non commité)
+- [x] Décidé : pas de test unitaire pour un contrôleur qui délègue seulement ; les routes se testent en e2e (non commité)
+- [x] Test (e2e) : A principal, `PATCH` sur B → 204, B est principal et A ne l'est plus (non commité)
+- [x] Décidé (2026-12-24) : pas de test du repository. Les règles SQL sont couvertes en e2e ; le rollback de `setPrincipalHub` reste sans test (non commité)
+- [x] Service : message `Foyer introuvable` dans la `NotFoundException` (non commité)
+- [x] Test (e2e) : utilisateur non membre → 404 avec le message `Foyer introuvable` (non commité)

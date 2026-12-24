@@ -182,7 +182,7 @@ export class HubsService {
     );
 
     if (!isValideMember) {
-      throw new NotFoundException();
+      throw new NotFoundException('Foyer introuvable');
     }
 
     await this.hubsRepository.setPrincipalHub(userId, hubId);
