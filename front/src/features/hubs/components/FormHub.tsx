@@ -1,6 +1,6 @@
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { useNavigate } from 'react-router';
-import { createHubSchema } from '../hub.schema';
+import { createHubSchema, type CreateHubDto } from '../hub.schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { handleError } from '@/helpers/axiosError';
 import { FieldGroup } from '@/components/ui/field';
@@ -8,7 +8,6 @@ import { FormInputFieldText } from '@/components/form/FormInputFieldText';
 import FormButtons from '@/components/form/FormButtons';
 import FormGlobalError from '@/components/form/FormGlobalError';
 import { useCreateHub } from '../hub.queries';
-import type { CreateHubDto } from '../hub.model';
 
 const defaultValues: CreateHubDto = {
   city: '',

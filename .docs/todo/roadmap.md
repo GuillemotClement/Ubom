@@ -38,6 +38,7 @@ Dernière synchronisation avec GitHub : 2026-12-23 (issues #16 à #27 et leurs a
 17. [suppression-front](foyer/17-suppression-front.md) · [#18](https://github.com/GuillemotClement/Ubom/issues/18)
 18. [liste-api](foyer/18-liste-api.md) · [#33](https://github.com/GuillemotClement/Ubom/issues/33)
 19. [liste-front](foyer/19-liste-front.md) · [#33](https://github.com/GuillemotClement/Ubom/issues/33)
+20. [finitions-api](foyer/20-finitions-api.md) · [#35](https://github.com/GuillemotClement/Ubom/issues/35)
 
 ## À cadrer
 

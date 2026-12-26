@@ -27,6 +27,7 @@
 | 17 | [suppression-front](17-suppression-front.md) | Front | [#18](https://github.com/GuillemotClement/Ubom/issues/18) | 📋 À faire | 16 |
 | 18 | [liste-api](18-liste-api.md) | API | [#33](https://github.com/GuillemotClement/Ubom/issues/33) | 📋 À faire | — |
 | 19 | [liste-front](19-liste-front.md) | Front | [#33](https://github.com/GuillemotClement/Ubom/issues/33) | 📋 À faire | 18 |
+| 20 | [finitions-api](20-finitions-api.md) | API | [#35](https://github.com/GuillemotClement/Ubom/issues/35) | 📋 À faire | 2 |
 
 États : 📋 À faire · 🚧 En cours · ✅ Terminée · ⏸️ En pause.
 
@@ -40,6 +41,7 @@
 - Décidé (2026-12-23) : la page détail suit la maquette « porte ».
 - Décidé (2026-12-26) : un index unique partiel garantit un seul foyer principal par utilisateur. Deux changements simultanés : la requête perdante reçoit 409.
 - Décidé (2026-12-26) : le premier foyer créé par un utilisateur devient automatiquement principal.
+- Décidé (2026-12-26) : les finitions non bloquantes d'une feature livrée vont dans #35. Une feature à faire garde ses tests dans sa propre issue. À finir avant d'afficher le foyer principal sur la page d'accueil.
 
 ## À décider
 
