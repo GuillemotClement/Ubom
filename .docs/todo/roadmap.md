@@ -15,6 +15,7 @@ Dernière synchronisation avec GitHub : 2026-12-23 (issues #16 à #27 et leurs a
 
 4. [ciFrontend](chore/04-ciFrontend.md) · [#26](https://github.com/GuillemotClement/Ubom/issues/26)
 5. [ciBackend](chore/05-ciBackend.md) · [#27](https://github.com/GuillemotClement/Ubom/issues/27)
+6. [nommageComposants-front](chore/06-nommageComposants-front.md) · [#34](https://github.com/GuillemotClement/Ubom/issues/34)
 
 ### Foyer
 

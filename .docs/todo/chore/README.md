@@ -12,5 +12,6 @@
 | 3   | [vitrine](03-vitrine.md)                        | Docs   | à créer | 📋 À faire  | —         |
 | 4   | [ciFrontend](04-ciFrontend.md) | Front | [#26](https://github.com/GuillemotClement/Ubom/issues/26) | 📋 À faire | — |
 | 5   | [ciBackend](05-ciBackend.md) | API | [#27](https://github.com/GuillemotClement/Ubom/issues/27) | 📋 À faire | — |
+| 6   | [nommageComposants-front](06-nommageComposants-front.md) | Front | [#34](https://github.com/GuillemotClement/Ubom/issues/34) | 📋 À faire | [ciFrontend](04-ciFrontend.md) |
 | —   | [outillage](done/outillage.md)               | Outils | #20     | ✅ Terminée | —         |
 | —   | [journal-de-bord](done/journal-de-bord.md)   | Docs   | à créer | ✅ Terminée | —         |
