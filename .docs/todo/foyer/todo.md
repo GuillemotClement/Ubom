@@ -67,3 +67,7 @@ Un utilisateur saisit la clé d'un foyer, le voit, puis pourra demander à le re
 - [ ] Empêcher deux lignes `hub_user` pour le même couple utilisateur / foyer, et choisir la réponse HTTP à une demande en double
 - [ ] Test (intégration) : demande valide → ligne créée avec le rôle « Membre », le statut « En attente » et `isOwner` à `false`
 - [ ] Test : foyer inconnu → 404 ; demande en double ou utilisateur déjà membre → refusée
+
+## Définir le foyer principal
+
+Déplacé dans [02-principal-api](02-principal-api.md) et [03-principal-front](03-principal-front.md).

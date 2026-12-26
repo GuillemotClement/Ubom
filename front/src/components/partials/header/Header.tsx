@@ -3,14 +3,14 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
-import { Link, NavLink, useNavigate } from "react-router";
-import { meKey, useMe } from "@/features/auth/auth.queries";
-import { getFirstLetter } from "@/helpers/utils";
-import { useMutation } from "@tanstack/react-query";
-import { authService } from "@/features/auth/auth.service";
-import { queryClient } from "@/lib/query-client";
+} from '@/components/ui/dropdown-menu';
+import { Button } from '@/components/ui/button';
+import { Link, NavLink, useNavigate } from 'react-router';
+import { meKey, useMe } from '@/features/auth/auth.queries';
+import { getFirstLetter } from '@/helpers/utils';
+import { useMutation } from '@tanstack/react-query';
+import { authService } from '@/features/auth/auth.service';
+import { queryClient } from '@/lib/query-client';
 
 export default function Header() {
   const { data: user } = useMe();
@@ -19,7 +19,7 @@ export default function Header() {
     mutationFn: authService.logout,
     onSettled: () => {
       queryClient.setQueryData(meKey, null);
-      navigate("/");
+      navigate('/');
     },
   });
 
@@ -61,7 +61,7 @@ export default function Header() {
           <DropdownMenuSeparator /> */}
             <DropdownMenuItem>
               <Button
-                variant={"destructive"}
+                variant={'destructive'}
                 onClick={() => logout.mutate()}
                 disabled={logout.isPending}
               >

@@ -1,4 +1,4 @@
-import FormHub from "../../components/FormHub";
+import FormHub from '../../components/FormHub';
 
 export default function HubCreatePage() {
   return (

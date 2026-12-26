@@ -1,8 +1,8 @@
-import { z } from "zod";
+import { z } from 'zod';
 
-export const hubStatusSchema = z.enum(["En attente", "Valider", "Refuser"]);
+export const hubStatusSchema = z.enum(['En attente', 'Valider', 'Refuser']);
 
-export const hubRoleSchema = z.enum(["Membre", "Administrateur"]);
+export const hubRoleSchema = z.enum(['Membre', 'Administrateur']);
 
 export const hubSchema = z.object({
   id: z.uuid(),
@@ -20,21 +20,21 @@ export const hubSchema = z.object({
 
 export const createHubSchema = z.object({
   name: z
-    .string("Un nom est attendu")
-    .min(1, { error: "Deux caractères minimum" })
-    .max(100, { error: "100 caractères maximum" }),
+    .string('Un nom est attendu')
+    .min(1, { error: 'Deux caractères minimum' })
+    .max(100, { error: '100 caractères maximum' }),
   street: z
-    .string("Une rue est attendu")
-    .min(1, { error: "Deux caractères minimum" })
-    .max(200, { error: "200 caractères maximum" }),
+    .string('Une rue est attendu')
+    .min(1, { error: 'Deux caractères minimum' })
+    .max(200, { error: '200 caractères maximum' }),
   city: z
-    .string("Une ville est attendu")
-    .min(1, { error: "Deux caractères minimum" })
-    .max(100, { error: "100 caractères maximum" }),
+    .string('Une ville est attendu')
+    .min(1, { error: 'Deux caractères minimum' })
+    .max(100, { error: '100 caractères maximum' }),
   country: z
-    .string("Un pays est attendu")
-    .min(1, { error: "Deux caractères minimum" })
-    .max(100, { error: "100 caractères maximum" }),
+    .string('Un pays est attendu')
+    .min(1, { error: 'Deux caractères minimum' })
+    .max(100, { error: '100 caractères maximum' }),
 });
 
 // TODO: change HubDetail and HubMember with zod schema

@@ -1,5 +1,5 @@
-import { getFirstLetter } from "@/helpers/utils";
-import { Avatar, AvatarFallback } from "../ui/avatar";
+import { getFirstLetter } from '@/helpers/utils';
+import { Avatar, AvatarFallback } from '../ui/avatar';
 
 type BadgeIconProps = {
   text: string;

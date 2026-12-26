@@ -1,20 +1,19 @@
-import { useForm, type SubmitHandler } from "react-hook-form";
-import { useNavigate } from "react-router";
-import { createHubSchema } from "../hub.schema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { handleError } from "@/helpers/axiosError";
-import { FieldGroup } from "@/components/ui/field";
-import { FormInputFieldText } from "@/components/form/FormInputFieldText";
-import FormButtons from "@/components/form/FormButtons";
-import FormGlobalError from "@/components/form/FormGlobalError";
-import { useCreateHub } from "../hub.queries";
-import type { CreateHubDto } from "../hub.model";
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import { useNavigate } from 'react-router';
+import { createHubSchema, type CreateHubDto } from '../hub.schema';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { handleError } from '@/helpers/axiosError';
+import { FieldGroup } from '@/components/ui/field';
+import { FormInputFieldText } from '@/components/form/FormInputFieldText';
+import FormButtons from '@/components/form/FormButtons';
+import FormGlobalError from '@/components/form/FormGlobalError';
+import { useCreateHub } from '../hub.queries';
 
 const defaultValues: CreateHubDto = {
-  city: "",
-  country: "",
-  name: "",
-  street: "",
+  city: '',
+  country: '',
+  name: '',
+  street: '',
 };
 
 export default function FormHub() {
@@ -36,9 +35,9 @@ export default function FormHub() {
 
   const onSubmit: SubmitHandler<CreateHubDto> = (values) =>
     createHub.mutate(values, {
-      onSuccess: () => navigate("/hubs"),
+      onSuccess: () => navigate('/hubs'),
       onError: (error) =>
-        setError("root.server", { message: handleError(error) }),
+        setError('root.server', { message: handleError(error) }),
     });
 
   return (
@@ -50,7 +49,7 @@ export default function FormHub() {
             label="Nom du foyer"
             isRequired="true"
             error={errors.name}
-            register={register("name")}
+            register={register('name')}
             placeholder="Maison du bonheur"
           />
 
@@ -59,7 +58,7 @@ export default function FormHub() {
             label="Rue"
             isRequired="true"
             error={errors.street}
-            register={register("street")}
+            register={register('street')}
             placeholder="5, rue du fun"
           />
 
@@ -68,7 +67,7 @@ export default function FormHub() {
             label="Ville"
             isRequired="true"
             error={errors.city}
-            register={register("city")}
+            register={register('city')}
             placeholder="Weedland"
           />
 
@@ -77,7 +76,7 @@ export default function FormHub() {
             label="Pays"
             isRequired="true"
             error={errors.country}
-            register={register("country")}
+            register={register('country')}
             placeholder="Bretagne"
           />
 

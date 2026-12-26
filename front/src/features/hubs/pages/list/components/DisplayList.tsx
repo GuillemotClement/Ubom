@@ -1,5 +1,5 @@
-import type { Hub } from "@/features/hubs/hub.schema";
-import HubCard from "./HubCard";
+import type { Hub } from '@/features/hubs/hub.schema';
+import HubCard from './HubCard';
 
 type DisplayListProps = {
   hubs: Hub[];

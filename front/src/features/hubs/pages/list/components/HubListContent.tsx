@@ -1,8 +1,8 @@
-import { useHubs } from "@/features/hubs/hub.queries";
-import DisplayEmptyList from "./DisplayEmptyList";
-import DisplayList from "./DisplayList";
-import { handleError } from "@/helpers/axiosError";
-import { Button } from "@/components/ui/button";
+import { useHubs } from '@/features/hubs/hub.queries';
+import DisplayEmptyList from './DisplayEmptyList';
+import DisplayList from './DisplayList';
+import { handleError } from '@/helpers/axiosError';
+import { Button } from '@/components/ui/button';
 
 export default function HubListContent() {
   const { data: hubs, isPending, isError, error, refetch } = useHubs();

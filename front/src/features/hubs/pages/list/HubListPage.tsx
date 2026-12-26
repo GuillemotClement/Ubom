@@ -1,9 +1,9 @@
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
-import { Link } from "react-router";
-import HubListContent from "./components/HubListContent";
-import DialogInvitationKey from "./components/DialogInvitationKey";
-import HeaderPage from "../../../../components/page/HeaderPage";
+import { Button } from '@/components/ui/button';
+import { Plus } from 'lucide-react';
+import { Link } from 'react-router';
+import HubListContent from './components/HubListContent';
+import DialogInvitationKey from './components/DialogInvitationKey';
+import HeaderPage from '../../../../components/page/HeaderPage';
 
 export default function HubListPage() {
   return (

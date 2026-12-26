@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import FormTitle from "./FormTitle";
+import type { ReactNode } from 'react';
+import FormTitle from './FormTitle';
 
 type FormProps = {
   children: ReactNode;

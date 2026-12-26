@@ -76,7 +76,7 @@ Le propriétaire n'est pas un rôle : c'est une information en plus. Un proprié
 | Action                          | Membre | Administrateur | Propriétaire |
 | ------------------------------- | ------ | -------------- | ------------ |
 | Voir le foyer et les membres    | oui    | oui            | oui          |
-| Modifier le foyer               | non    | oui            | oui          |
+| Modifier le foyer               | non    | non            | oui          |
 | Inviter une personne            | oui    | oui            | oui          |
 | Accepter ou refuser une demande | non    | oui            | oui          |
 | Changer le rôle d'un membre     | non    | oui            | oui          |

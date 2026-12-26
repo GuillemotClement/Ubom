@@ -71,8 +71,9 @@ jobs:
         run: pnpm test:e2e
 
       # test d'intégration
-      - name: Test int
-        run: pnpm test:int
+      # pas de tests pour le moment
+      # - name: Test int
+      #   run: pnpm test:int
 
       # Compilation (nest build utilise tsc : vérifie aussi les types)
       - name: Build

@@ -1,17 +1,17 @@
-import { useForm, type SubmitHandler } from "react-hook-form";
-import { FieldGroup } from "@/components/ui/field";
-import FormButtons from "@/components/form/FormButtons";
-import { FormInputFieldText } from "@/components/form/FormInputFieldText";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { authService } from "../auth.service";
-import { useNavigate } from "react-router";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { registerSchema, type RegisterDto } from "../auth.schema";
-import { httpStatus } from "@/helpers/axiosError";
-import { meKey } from "../auth.queries";
-import Form from "@/components/form/Form";
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import { FieldGroup } from '@/components/ui/field';
+import FormButtons from '@/components/form/FormButtons';
+import { FormInputFieldText } from '@/components/form/FormInputFieldText';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { authService } from '../auth.service';
+import { useNavigate } from 'react-router';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { registerSchema, type RegisterDto } from '../auth.schema';
+import { httpStatus } from '@/helpers/axiosError';
+import { meKey } from '../auth.queries';
+import Form from '@/components/form/Form';
 
-const defaultValues: RegisterDto = { email: "", password: "" };
+const defaultValues: RegisterDto = { email: '', password: '' };
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -35,19 +35,19 @@ export default function RegisterPage() {
       // permet d'écrire directement dans le cache de reactQuery
       // la cle de la query que l'on veut set et les valeurs
       queryClient.setQueryData(meKey, user);
-      navigate("/");
+      navigate('/');
     },
     onError: (error) => {
       const status = httpStatus(error);
       if (status === 409) {
-        setError("email", { message: "Un compte existe déjà avec cet email" });
+        setError('email', { message: 'Un compte existe déjà avec cet email' });
         return;
       }
-      setError("root.server", {
+      setError('root.server', {
         message:
           status === 400
-            ? "Les informations envoyées sont invalides"
-            : "Le serveur ne répond pas, réessayer plus tard",
+            ? 'Les informations envoyées sont invalides'
+            : 'Le serveur ne répond pas, réessayer plus tard',
       });
     },
   });
@@ -64,7 +64,7 @@ export default function RegisterPage() {
           isRequired="true"
           type="email"
           error={errors.email}
-          register={register("email")}
+          register={register('email')}
         />
 
         <FormInputFieldText
@@ -74,7 +74,7 @@ export default function RegisterPage() {
           type="password"
           error={errors.password}
           placeholder="Un mot de passe de 8 caractères minimum"
-          register={register("password")}
+          register={register('password')}
         />
 
         {errors.root?.server && (

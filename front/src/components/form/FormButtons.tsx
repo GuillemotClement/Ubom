@@ -1,5 +1,5 @@
-import { Button } from "../ui/button";
-import { Field } from "../ui/field";
+import { Button } from '../ui/button';
+import { Field } from '../ui/field';
 
 type FormButttons = {
   onClickReset: () => void;
@@ -21,7 +21,7 @@ export default function FormButtons({
         Réinitialisation
       </Button>
       <Button type="submit" disabled={isDisabled}>
-        {isDisabled ? "Envoi..." : "Valider"}
+        {isDisabled ? 'Envoi...' : 'Valider'}
       </Button>
     </Field>
   );

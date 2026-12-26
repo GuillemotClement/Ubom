@@ -3,25 +3,26 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 
-import { firstLetterUppercase } from "@/helpers/utils";
-import BadgeIcon from "@/components/shared/BadgeIcon";
-import { Badge } from "@/components/ui/badge";
-import HubBadgeRole from "./HubBadgeRole";
-import type { Hub } from "@/features/hubs/hub.schema";
-import HubBadgeStatus from "./HubBadgeStatus";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router";
+import { firstLetterUppercase } from '@/helpers/utils';
+import BadgeIcon from '@/components/shared/BadgeIcon';
+import { Badge } from '@/components/ui/badge';
+import HubBadgeRole from './HubBadgeRole';
+import type { Hub } from '@/features/hubs/hub.schema';
+import HubBadgeStatus from './HubBadgeStatus';
+import { Button } from '@/components/ui/button';
+import { Link } from 'react-router';
+import { useSetIsPrincipalHub } from '@/features/hubs/hub.queries';
 
 type HubCardProps = {
   hub: Hub;
 };
 export default function HubCard({ hub }: HubCardProps) {
-  console.log(hub);
+  const { mutate: setPrincipal, isError, isPending } = useSetIsPrincipalHub();
 
   return (
-    <Card>
+    <Card role="article" aria-label={hub.name}>
       <CardHeader>
         <div className="flex gap-x-3 items-center mb-4">
           <BadgeIcon text={firstLetterUppercase(hub.name)} />
@@ -31,7 +32,7 @@ export default function HubCard({ hub }: HubCardProps) {
               {hub.city}, {hub.country}
             </CardDescription>
           </div>
-          {hub.isPrincipal && <Badge>{hub.isPrincipal}</Badge>}
+          {hub.isPrincipal && <Badge>Principal</Badge>}
         </div>
 
         <div className="flex gap-x-3 mb-5">
@@ -40,9 +41,10 @@ export default function HubCard({ hub }: HubCardProps) {
           <HubBadgeStatus status={hub.status} />
         </div>
         <div className="flex justify-end gap-x-4">
-          {/* TODO: add submit to set isPrincipal */}
           {!hub.isPrincipal && (
-            <Button variant={"secondary"}>Définir comme principal</Button>
+            <Button onClick={() => setPrincipal(hub.id)} disabled={isPending}>
+              Définir comme principal
+            </Button>
           )}
 
           {/* TODO: ajouter le nombres de membres dans le foyer */}
@@ -50,6 +52,12 @@ export default function HubCard({ hub }: HubCardProps) {
             <Link to={`/hubs/detail/${hub.id}`}>Détails</Link>
           </Button>
         </div>
+
+        {isError && (
+          <p role="alert" className="text-sm text-destructive">
+            Impossible de modifier le foyer
+          </p>
+        )}
       </CardHeader>
     </Card>
   );

@@ -3,10 +3,9 @@ import {
   useMutation,
   useQuery,
   useQueryClient,
-} from "@tanstack/react-query";
-import { hubService } from "./hub.service";
-import type { CreateHubDto } from "./hub.schema";
-
+} from '@tanstack/react-query';
+import { hubService } from './hub.service';
+import type { CreateHubDto } from './hub.schema';
 /* -------------------------------------------------------------------------
  * 1. LES CLÉS DE CACHE
  * -------------------------------------------------------------------------
@@ -37,17 +36,20 @@ import type { CreateHubDto } from "./hub.schema";
  * de cache différente, et l'invalidation ne vise plus rien.
  * ---------------------------------------------------------------------- */
 export const hubKeys = {
-  all: ["hubs"] as const,
+  all: ['hubs'] as const,
   // Ce sont des fonctions (et pas des tableaux) pour que chaque appel
   // renvoie un nouveau tableau, et pour pouvoir recevoir un paramètre (id).
-  lists: () => [...hubKeys.all, "list"] as const,
-  details: () => [...hubKeys.all, "detail"] as const,
+  lists: () => [...hubKeys.all, 'list'] as const,
+  details: () => [...hubKeys.all, 'detail'] as const,
   // L'id fait partie de la clé : le hub A et le hub B ont chacun leur
   // propre entrée dans le cache (c'était le bug de l'ancienne clé ["hub"]).
   detail: (id: string) => [...hubKeys.details(), id] as const,
   byInvitationKey: (key: string) =>
-        [...hubKeys.all, "invitation", key] as const,
-  requestToJoinKey: (hubId: string) => [...hubKeys.all, "requestToJoin", hubId] as const
+    [...hubKeys.all, 'invitation', key] as const,
+  requestToJoinKey: (hubId: string) =>
+    [...hubKeys.all, 'requestToJoin', hubId] as const,
+  setIsPrincipalKey: (hubId: string) =>
+    [...hubKeys.all, 'setPrincipal', hubId] as const,
 };
 
 /* -------------------------------------------------------------------------
@@ -84,7 +86,7 @@ export const hubQueries = {
       queryFn: () => hubService.findWithInvitationKey(key),
       // au lieu de declencher la requete a l'affichage du composant, celle ci est declencher a la soumission du formulaire
       // ici, lorsque la key est definis
-      enabled: key !== "",
+      enabled: key !== '',
     }),
 };
 
@@ -140,13 +142,25 @@ export const useCreateHub = () => {
 };
 
 export const useRequestToJoinHub = () => {
-    // const queryClient = useQueryClient();
+  // const queryClient = useQueryClient();
 
-    return useMutation({
-        mutationFn: (hubId: string) => hubService.requestToJoinHub(hubId),
-        onSuccess: () => {
-            console.log("request send for join hub");
-            return;
-        }
-    })
-}
+  return useMutation({
+    mutationFn: (hubId: string) => hubService.requestToJoinHub(hubId),
+    onSuccess: () => {
+      console.log('request send for join hub');
+      return;
+    },
+  });
+};
+
+export const useSetIsPrincipalHub = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (hubId: string) => hubService.setIsPrincipalHub(hubId),
+    // si reussite, on recharge la liste ce qui reload la liste
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: hubKeys.lists() });
+    },
+  });
+};

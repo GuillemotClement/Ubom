@@ -1,29 +1,28 @@
-import { Badge } from "@/components/ui/badge";
-import { TableCell } from "@/components/ui/table";
+import { Badge } from '@/components/ui/badge';
+import { TableCell } from '@/components/ui/table';
 
 type StatusCellProps = {
   value: string;
 };
 
 export default function StatusCell({ value }: StatusCellProps) {
-  let variant = "";
+  // let variant = '';
 
-  switch (value) {
-    case "Refuser":
-      variant = "destructive";
-      break;
-    case "En attente":
-      variant = "secondary";
-      break;
-    default:
-      variant = "default";
-  }
+  // switch (value) {
+  //   case 'Refuser':
+  //     variant = 'destructive';
+  //     break;
+  //   case 'En attente':
+  //     variant = 'secondary';
+  //     break;
+  //   default:
+  //     variant = 'default';
+  // }
 
   // TODO: fix le type
   return (
     <TableCell>
-      <Badge variant={variant}>{value}</Badge>
+      <Badge>{value}</Badge>
     </TableCell>
-    
   );
 }

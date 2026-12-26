@@ -1,6 +1,6 @@
-import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
-import { Link } from "react-router";
+import { Button } from '@/components/ui/button';
+import { ArrowLeft } from 'lucide-react';
+import { Link } from 'react-router';
 
 type ButtonReturnProps = {
   link: string;
@@ -8,12 +8,12 @@ type ButtonReturnProps = {
 };
 
 export default function ButtonReturn({
-  text = "Retour",
+  text = 'Retour',
   link,
 }: ButtonReturnProps) {
   return (
     <div className="my-5">
-      <Button variant={"destructive"}>
+      <Button variant={'destructive'}>
         <ArrowLeft />
         <Link to={link}>{text}</Link>
       </Button>
