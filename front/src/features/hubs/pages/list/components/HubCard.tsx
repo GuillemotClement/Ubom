@@ -19,7 +19,7 @@ type HubCardProps = {
   hub: Hub;
 };
 export default function HubCard({ hub }: HubCardProps) {
-  const { mutate: setPrincipal } = useSetIsPrincipalHub();
+  const { mutate: setPrincipal, isError, isPending } = useSetIsPrincipalHub();
 
   return (
     <Card role="article" aria-label={hub.name}>
@@ -42,7 +42,7 @@ export default function HubCard({ hub }: HubCardProps) {
         </div>
         <div className="flex justify-end gap-x-4">
           {!hub.isPrincipal && (
-            <Button variant={'secondary'} onClick={() => setPrincipal(hub.id)}>
+            <Button onClick={() => setPrincipal(hub.id)} disabled={isPending}>
               Définir comme principal
             </Button>
           )}
@@ -52,6 +52,12 @@ export default function HubCard({ hub }: HubCardProps) {
             <Link to={`/hubs/detail/${hub.id}`}>Détails</Link>
           </Button>
         </div>
+
+        {isError && (
+          <p role="alert" className="text-sm text-destructive">
+            Impossible de modifier le foyer
+          </p>
+        )}
       </CardHeader>
     </Card>
   );

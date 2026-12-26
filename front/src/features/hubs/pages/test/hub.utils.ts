@@ -25,7 +25,7 @@ export const buildHub = (overrides: Partial<Hub> = {}): Hub => ({
 });
 
 // Mock api ===============================================================
-const HUBS_URL = 'http://localhost:3000/api/hubs';
+export const HUBS_URL = 'http://localhost:3000/api/hubs';
 
 export const mockHubsApi = (initialHubs: Hub[]) => {
   let hubs = initialHubs;
