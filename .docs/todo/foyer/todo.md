@@ -89,10 +89,8 @@ Un utilisateur choisit son foyer principal parmi les foyers où il est validé. 
 
 Proposition : TDD avec Vitest, Testing Library et MSW, un test à la fois, dans cet ordre.
 
-- [ ] Prérequis : installer les outils de test du front ([04-ciFrontend](../chore/04-ciFrontend.md#installer-les-outils-de-test-du-front))
-- [ ] Test : foyer principal → le badge « Principal » est visible, sans bouton « Définir comme principal »
-- [ ] `HubCard` : le badge affiche un booléen, donc aucun texte
-- [ ] Test : après le clic, le badge passe sur le nouveau foyer
+- [ ] Prérequis : installer `user-event` et MSW ([04-ciFrontend](../chore/04-ciFrontend.md#installer-les-outils-de-test-du-front))
+- [ ] Test (`HubListContent`, MSW) : après le clic, le `PATCH` part avec l'`id` du foyer choisi et le badge passe sur ce foyer
 - [ ] `HubCard` : brancher le bouton « Définir comme principal » et invalider la liste et le détail
 - [ ] Test : requête en cours → le bouton est désactivé
 - [ ] Test : l'API répond 404 → un message d'erreur est visible et le badge ne change pas
@@ -112,3 +110,5 @@ Proposition : TDD avec Vitest, Testing Library et MSW, un test à la fois, dans 
 - [x] Décidé (2026-12-24) : pas de test du repository. Les règles SQL sont couvertes en e2e ; le rollback de `setPrincipalHub` reste sans test (non commité)
 - [x] Service : message `Foyer introuvable` dans la `NotFoundException` (non commité)
 - [x] Test (e2e) : utilisateur non membre → 404 avec le message `Foyer introuvable` (non commité)
+- [x] Test (`HubCard`) : badge « Principal » et bouton « Définir comme principal » selon `isPrincipal` (`bb62786`)
+- [x] `HubCard` : le badge affiche « Principal » au lieu d'un booléen (`bb62786`)

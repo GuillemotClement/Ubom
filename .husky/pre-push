@@ -36,7 +36,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   }
 
   printf '%s\n' "$changed" | grep -q '^api/' && run_api=1
-  printf '%s\n' "$changed" | grep -q '^frontend/' && run_front=1
+  printf '%s\n' "$changed" | grep -q '^front/' && run_front=1
 done
 
 # Les tests tournent APRÈS la boucle : lancés dedans, ils pourraient lire
@@ -47,8 +47,8 @@ if [ "$run_api" -eq 1 ]; then
 fi
 
 if [ "$run_front" -eq 1 ]; then
-  echo "▶ pre-push : tests unitaires frontend/"
-  pnpm --dir frontend test || exit 1
+  echo "▶ pre-push : tests unitaires front/"
+  pnpm --dir front test || exit 1
 fi
 
 exit 0
