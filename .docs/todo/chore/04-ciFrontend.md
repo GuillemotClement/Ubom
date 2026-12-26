@@ -15,7 +15,7 @@ Le workflow utilise encore des chemins `frontend/`, mais le dossier est `front/`
 
 ### Installer les outils manquants
 
-- [ ] Prettier : dépendance, `.prettierrc` et `.prettierignore` (au moins `dist` et `pnpm-lock.yaml`). L'API utilise des guillemets simples, le front surtout des doubles : choisir le style
+- [x] `.prettierignore` : ajouter `dist` et `pnpm-lock.yaml`
 - [ ] `@testing-library/user-event` : simuler les clics et la saisie
 - [ ] `msw` : simuler l'API, avec `src/test/server.ts` et son démarrage dans `src/test/setup.ts`
 - [ ] `vitest.config.ts` : définir `VITE_BACKEND_URL` dans `test.env`
@@ -24,7 +24,8 @@ Le workflow utilise encore des chemins `frontend/`, mais le dossier est `front/`
 
 ### Ajouter les scripts manquants
 
-- [ ] `format` et `format:check` (Prettier)
+- [x] `format` et `format:check` : couvrir aussi les `.tsx` et retirer `test/**/*.ts`, dossier absent du front qui fait échouer la commande
+- [x] Reformater tout le front dans un commit séparé
 - [ ] `typecheck` : `tsc -b` (`tsc --noEmit` seul ne vérifie rien, car `tsconfig.json` a `files: []`)
 - [ ] `test` : passer à `vitest run`, et ajouter `test:watch` pour le TDD, comme dans l'API
 
@@ -37,7 +38,7 @@ Le workflow utilise encore des chemins `frontend/`, mais le dossier est `front/`
 
 ### Corriger le lint (8 erreurs)
 
-- [ ] `badge.tsx` et `button.tsx` : `react-refresh/only-export-components` (fichiers shadcn : adapter la règle pour `components/ui`)
+- [x] `eslint.config.js` : mettre l'exception shadcn dans un bloc séparé ; la clé `files` en double limite le lint à `components/ui`, donc `pnpm lint` passe à tort
 - [ ] `StatusCell.tsx` : valeur initiale de `variant` inutile
 - [ ] `HubEditPage.tsx` et `DisplayEmptyList.tsx` : type `{}` et paramètre vide à retirer
 - [ ] `DialogInvitationKey.tsx` : `errors` (même correction que pour le typecheck)
@@ -54,3 +55,4 @@ Le workflow utilise encore des chemins `frontend/`, mais le dossier est `front/`
 - [x] `ci_frontend.yml` : filtre `paths` sur `front/**` (non commité)
 - [x] `front/.nvmrc` ajouté, Node 26 comme l'API (non commité)
 - [x] `packageManager` déclaré dans `front/package.json` (non commité)
+- [x] Prettier installé, avec les mêmes règles que l'API (`singleQuote`, `trailingComma: all`) (non commité)
