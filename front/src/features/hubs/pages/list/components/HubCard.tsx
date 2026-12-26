@@ -3,16 +3,16 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 
-import { firstLetterUppercase } from "@/helpers/utils";
-import BadgeIcon from "@/components/shared/BadgeIcon";
-import { Badge } from "@/components/ui/badge";
-import HubBadgeRole from "./HubBadgeRole";
-import type { Hub } from "@/features/hubs/hub.schema";
-import HubBadgeStatus from "./HubBadgeStatus";
-import { Button } from "@/components/ui/button";
-import { Link } from "react-router";
+import { firstLetterUppercase } from '@/helpers/utils';
+import BadgeIcon from '@/components/shared/BadgeIcon';
+import { Badge } from '@/components/ui/badge';
+import HubBadgeRole from './HubBadgeRole';
+import type { Hub } from '@/features/hubs/hub.schema';
+import HubBadgeStatus from './HubBadgeStatus';
+import { Button } from '@/components/ui/button';
+import { Link } from 'react-router';
 
 type HubCardProps = {
   hub: Hub;
@@ -40,7 +40,7 @@ export default function HubCard({ hub }: HubCardProps) {
         <div className="flex justify-end gap-x-4">
           {/* TODO: add submit to set isPrincipal */}
           {!hub.isPrincipal && (
-            <Button variant={"secondary"}>Définir comme principal</Button>
+            <Button variant={'secondary'}>Définir comme principal</Button>
           )}
 
           {/* TODO: ajouter le nombres de membres dans le foyer */}

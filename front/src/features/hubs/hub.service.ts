@@ -1,4 +1,4 @@
-import { api } from "@/lib/api";
+import { api } from '@/lib/api';
 import {
   hubPreviousSchema,
   hubSchema,
@@ -6,18 +6,18 @@ import {
   type Hub,
   type HubDetail,
   type HubPrevious,
-} from "./hub.schema";
+} from './hub.schema';
 
 export const hubService = {
   async create(dto: CreateHubDto): Promise<Hub> {
-    const response = await api.post("/hubs", dto);
+    const response = await api.post('/hubs', dto);
 
-    console.log("Response in service: ", response);
+    console.log('Response in service: ', response);
     return hubSchema.parse(response.data);
   },
 
   async list(): Promise<Hub[]> {
-    const { data } = await api.get("/hubs");
+    const { data } = await api.get('/hubs');
     return data;
   },
 
@@ -32,7 +32,7 @@ export const hubService = {
   },
 
   async requestToJoinHub(hubId: string): Promise<void> {
-      const { data } = await api.post(`/hubs/invitation/${hubId}`);
-      return data;
-  }
+    const { data } = await api.post(`/hubs/invitation/${hubId}`);
+    return data;
+  },
 };

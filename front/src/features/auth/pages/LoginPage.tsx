@@ -1,19 +1,19 @@
-import { useNavigate } from "react-router";
-import { loginSchema, type LoginDto } from "../auth.schema";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, type SubmitHandler } from "react-hook-form";
-import { authService } from "../auth.service";
-import { meKey } from "../auth.queries";
-import { httpStatus } from "@/helpers/axiosError";
-import FormTitle from "@/components/form/FormTitle";
-import { FormInputFieldText } from "@/components/form/FormInputFieldText";
-import { FieldGroup } from "@/components/ui/field";
-import FormButtons from "@/components/form/FormButtons";
+import { useNavigate } from 'react-router';
+import { loginSchema, type LoginDto } from '../auth.schema';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import { authService } from '../auth.service';
+import { meKey } from '../auth.queries';
+import { httpStatus } from '@/helpers/axiosError';
+import FormTitle from '@/components/form/FormTitle';
+import { FormInputFieldText } from '@/components/form/FormInputFieldText';
+import { FieldGroup } from '@/components/ui/field';
+import FormButtons from '@/components/form/FormButtons';
 
 const defaultValues: LoginDto = {
-  email: "",
-  password: "",
+  email: '',
+  password: '',
 };
 
 export default function LoginPage() {
@@ -35,18 +35,18 @@ export default function LoginPage() {
     mutationFn: authService.login,
     onSuccess: (user) => {
       queryClient.setQueryData(meKey, user);
-      navigate("/");
+      navigate('/');
     },
     onError: (error) => {
       const status = httpStatus(error);
       // if(status === 409){
       //   setError('email', { message: ''})
       // }
-      setError("root.server", {
+      setError('root.server', {
         message:
           status === 400
-            ? "Les informations envoyées sont invalides"
-            : "Le serveur ne répond pas, réessayer plus tard",
+            ? 'Les informations envoyées sont invalides'
+            : 'Le serveur ne répond pas, réessayer plus tard',
       });
     },
   });
@@ -65,7 +65,7 @@ export default function LoginPage() {
             isRequired="true"
             type="email"
             error={errors.email}
-            register={register("email")}
+            register={register('email')}
           />
 
           <FormInputFieldText
@@ -74,7 +74,7 @@ export default function LoginPage() {
             isRequired="true"
             type="password"
             error={errors.password}
-            register={register("password")}
+            register={register('password')}
           />
 
           {errors.root?.server && (

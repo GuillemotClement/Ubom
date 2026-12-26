@@ -1,22 +1,22 @@
-import { Badge } from "@/components/ui/badge";
-import { TableCell } from "@/components/ui/table";
+import { Badge } from '@/components/ui/badge';
+import { TableCell } from '@/components/ui/table';
 
 type StatusCellProps = {
   value: string;
 };
 
 export default function StatusCell({ value }: StatusCellProps) {
-  let variant = "";
+  let variant = '';
 
   switch (value) {
-    case "Refuser":
-      variant = "destructive";
+    case 'Refuser':
+      variant = 'destructive';
       break;
-    case "En attente":
-      variant = "secondary";
+    case 'En attente':
+      variant = 'secondary';
       break;
     default:
-      variant = "default";
+      variant = 'default';
   }
 
   // TODO: fix le type
@@ -24,6 +24,5 @@ export default function StatusCell({ value }: StatusCellProps) {
     <TableCell>
       <Badge variant={variant}>{value}</Badge>
     </TableCell>
-    
   );
 }

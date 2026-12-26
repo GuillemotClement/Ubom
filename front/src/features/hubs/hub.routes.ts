@@ -1,30 +1,30 @@
-import type { RouteObject } from "react-router";
+import type { RouteObject } from 'react-router';
 
 export const hubRoutes: RouteObject = {
-  path: "hubs",
+  path: 'hubs',
   children: [
     {
       index: true,
       lazy: async () => ({
-        Component: (await import("./pages/list/HubListPage")).default,
+        Component: (await import('./pages/list/HubListPage')).default,
       }),
     },
     {
-      path: "new",
+      path: 'new',
       lazy: async () => ({
-        Component: (await import("./pages/create/HubCreatePage")).default,
+        Component: (await import('./pages/create/HubCreatePage')).default,
       }),
     },
     {
-      path: "detail/:id",
+      path: 'detail/:id',
       lazy: async () => ({
-        Component: (await import("./pages/detail/HubDetailPage")).default,
+        Component: (await import('./pages/detail/HubDetailPage')).default,
       }),
     },
     {
-      path: "edit/:id",
+      path: 'edit/:id',
       lazy: async () => ({
-        Component: (await import("./pages/edit/HubEditPage")).default,
+        Component: (await import('./pages/edit/HubEditPage')).default,
       }),
     },
   ],

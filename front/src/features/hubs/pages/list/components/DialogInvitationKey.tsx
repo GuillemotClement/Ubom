@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -6,9 +6,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+} from '@/components/ui/dialog';
+import { FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -16,16 +16,19 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import { useFindHubWithInvitationKey, useRequestToJoinHub } from "@/features/hubs/hub.queries";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Send } from "lucide-react";
-import { useState } from "react";
-import { useForm, type SubmitHandler } from "react-hook-form";
-import z from "zod";
+} from '@/components/ui/table';
+import {
+  useFindHubWithInvitationKey,
+  useRequestToJoinHub,
+} from '@/features/hubs/hub.queries';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { Send } from 'lucide-react';
+import { useState } from 'react';
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import z from 'zod';
 
 const defaultValues = {
-  invitationKey: "",
+  invitationKey: '',
 };
 
 const findHubSchema = z.object({
@@ -36,7 +39,7 @@ type FindHuhDto = z.infer<typeof findHubSchema>;
 
 export default function DialogInvitationKey() {
   // utiliser le state pour passer conserver la saisie
-  const [searchKey, setSearchKey] = useState("");
+  const [searchKey, setSearchKey] = useState('');
 
   const {
     register,
@@ -67,12 +70,12 @@ export default function DialogInvitationKey() {
   const sendRequestToJoinHub = useRequestToJoinHub();
 
   const handleRequestToJoin = (hubId: string) => {
-      console.log(hubId);
-      sendRequestToJoinHub.mutate(hubId, {
-          onSuccess: () => console.log('Request envouyer (component'),
-          onError: (error) => console.error(error)
-      })
-  }
+    console.log(hubId);
+    sendRequestToJoinHub.mutate(hubId, {
+      onSuccess: () => console.log('Request envouyer (component'),
+      onError: (error) => console.error(error),
+    });
+  };
 
   return (
     <Dialog>
@@ -97,7 +100,7 @@ export default function DialogInvitationKey() {
               id="invitationKey"
               placeholder="mnwopijqwqwe"
               type="text"
-              {...register("invitationKey")}
+              {...register('invitationKey')}
             />
 
             <div className="flex justify-end my-4">
@@ -124,7 +127,9 @@ export default function DialogInvitationKey() {
                 <TableCell>{hub.owner}</TableCell>
                 <TableCell>{hub.members}</TableCell>
                 <TableCell>
-                  <Button onClick={() => handleRequestToJoin(hub.id)}>Rejoindre</Button>
+                  <Button onClick={() => handleRequestToJoin(hub.id)}>
+                    Rejoindre
+                  </Button>
                 </TableCell>
               </TableRow>
             </TableBody>

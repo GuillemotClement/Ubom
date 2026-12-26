@@ -1,9 +1,9 @@
-import { Link, useParams } from "react-router";
-import { useHubDetail } from "../../hub.queries";
-import Badge from "@/components/shared/BadgeIcon";
-import { Button } from "@/components/ui/button";
-import { Pencil } from "lucide-react";
-import { firstLetterUppercase } from "@/helpers/utils";
+import { Link, useParams } from 'react-router';
+import { useHubDetail } from '../../hub.queries';
+import Badge from '@/components/shared/BadgeIcon';
+import { Button } from '@/components/ui/button';
+import { Pencil } from 'lucide-react';
+import { firstLetterUppercase } from '@/helpers/utils';
 import {
   Table,
   TableBody,
@@ -11,9 +11,9 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table";
-import AdressRow from "../../components/AdressRow";
-import StatusCell from "../../components/StatusCell";
+} from '@/components/ui/table';
+import AdressRow from '../../components/AdressRow';
+import StatusCell from '../../components/StatusCell';
 import {
   Dialog,
   DialogContent,
@@ -21,9 +21,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import ButtonReturn from "./components/ButtonReturn";
-import PageTitle from "./components/PageTitle";
+} from '@/components/ui/dialog';
+import ButtonReturn from './components/ButtonReturn';
+import PageTitle from './components/PageTitle';
 
 export default function HubDetailPage() {
   const { id } = useParams();
@@ -59,8 +59,8 @@ export default function HubDetailPage() {
               <PageTitle title={hub.name} />
               <div className="">
                 {/* TODO: modifier pour que ca soit plus sympa */}
-                {hub.role} - {hub.isOwner ? "Propriétaire" : ""}{" "}
-                {hub.isPrincipal ? " - Principale" : "- Secondaire"}
+                {hub.role} - {hub.isOwner ? 'Propriétaire' : ''}{' '}
+                {hub.isPrincipal ? ' - Principale' : '- Secondaire'}
               </div>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function HubDetailPage() {
             le foyer
           </p>
 
-          <Button variant={"destructive"} className="flex-1">
+          <Button variant={'destructive'} className="flex-1">
             Supprimer
           </Button>
         </div>

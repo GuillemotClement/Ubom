@@ -1,13 +1,13 @@
-import type { FieldError, UseFormRegisterReturn } from "react-hook-form";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import type { FieldError, UseFormRegisterReturn } from 'react-hook-form';
+import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
 
 type InputFieldText = {
   id: string;
   label: string;
   isRequired: string;
   placeholder?: string;
-  type?: "email" | "text" | "password";
+  type?: 'email' | 'text' | 'password';
   error?: FieldError;
   register: UseFormRegisterReturn;
   description?: string;
@@ -18,7 +18,7 @@ export function FormInputFieldText({
   label,
   isRequired,
   placeholder,
-  type = "text",
+  type = 'text',
   error,
   register,
   description,
@@ -33,7 +33,7 @@ export function FormInputFieldText({
         id={id}
         placeholder={placeholder}
         type={type}
-        aria-invalid={error ? "true" : "false"}
+        aria-invalid={error ? 'true' : 'false'}
         {...register}
       />
       {description && <FieldDescription>{description}</FieldDescription>}

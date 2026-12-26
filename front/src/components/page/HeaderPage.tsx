@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import HeaderDescription from "./HeaderDescription";
+import type { ReactNode } from 'react';
+import HeaderDescription from './HeaderDescription';
 
 type HeaderPageProps = {
   title: string;
