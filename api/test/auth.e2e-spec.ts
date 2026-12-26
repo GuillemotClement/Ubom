@@ -177,9 +177,7 @@ describe('Auth par cookie de session (e2e)', () => {
     });
 
     it('répond 401 sans session', async () => {
-      await request(app.getHttpServer())
-        .post('/api/auth/sign-out')
-        .expect(401);
+      await request(app.getHttpServer()).post('/api/auth/sign-out').expect(401);
     });
   });
 });

@@ -12,7 +12,11 @@ import { sessions } from '../../database/schema/sessions.js';
 type SessionRow = typeof sessions.$inferSelect;
 
 // Les champs optionnels reviennent absents (undefined), jamais null : règle du SessionStore.
-const toRecord = ({ mfa, metadata, ...session }: SessionRow): SessionRecord => ({
+const toRecord = ({
+  mfa,
+  metadata,
+  ...session
+}: SessionRow): SessionRecord => ({
   ...session,
   ...(mfa && { mfa }),
   ...(metadata && { metadata }),
