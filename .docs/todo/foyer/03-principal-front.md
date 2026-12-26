@@ -10,6 +10,7 @@ Le badge « Principal » et le bouton « Définir comme principal » s'affichent
 
 - [ ] 🔴 Installer `user-event` et MSW, et définir `VITE_BACKEND_URL` ([04-ciFrontend](../chore/04-ciFrontend.md#installer-les-outils-manquants))
 - [ ] 🔴 Créer une fonction de rendu commune dans `src/test/` : `MemoryRouter` et un `QueryClient` neuf, avec `retry: false`
+- [ ] 🟡 Sortir le faux backend du test dans `mockHubsApi(hubs)` (`GET` et `PATCH`), à côté de `buildHub`
 
 ### Brancher le bouton
 

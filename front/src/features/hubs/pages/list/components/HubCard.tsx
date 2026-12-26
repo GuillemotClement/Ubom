@@ -19,7 +19,7 @@ type HubCardProps = {
 };
 export default function HubCard({ hub }: HubCardProps) {
   return (
-    <Card>
+    <Card role="article" aria-label={hub.name}>
       <CardHeader>
         <div className="flex gap-x-3 items-center mb-4">
           <BadgeIcon text={firstLetterUppercase(hub.name)} />
