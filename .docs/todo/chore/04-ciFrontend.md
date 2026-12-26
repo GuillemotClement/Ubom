@@ -26,7 +26,9 @@ Le workflow surveille `frontend/`, mais le dossier est `front/` : il ne se lance
 
 ### Installer les outils de test du front
 
-- [ ] Ajouter Vitest, Testing Library et un script `test`
+- [ ] `vitest.config.ts` : déclarer l'alias `@`, absent, donc `HubCard.spec.tsx` ne se charge pas
+- [ ] Nettoyer le DOM après chaque test (`cleanup`), car `globals` n'est pas activé
+- [ ] Ajouter `user-event`, `jest-dom` et MSW
 
 ## Tests
 
@@ -35,4 +37,4 @@ Le workflow surveille `frontend/`, mais le dossier est `front/` : il ne se lance
 
 ## Réalisé
 
-—
+- [x] Vitest, jsdom, Testing Library (`react`, `dom`) et script `test` (non commité)

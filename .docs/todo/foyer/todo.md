@@ -87,9 +87,15 @@ Un utilisateur choisit son foyer principal parmi les foyers où il est validé. 
 
 ### Front
 
-- [ ] `HubCard` : brancher le bouton « Définir comme principal » et invalider la liste et le détail
+Proposition : TDD avec Vitest, Testing Library et MSW, un test à la fois, dans cet ordre.
+
+- [ ] Prérequis : installer les outils de test du front ([04-ciFrontend](../chore/04-ciFrontend.md#installer-les-outils-de-test-du-front))
+- [ ] Test : foyer principal → le badge « Principal » est visible, sans bouton « Définir comme principal »
 - [ ] `HubCard` : le badge affiche un booléen, donc aucun texte
 - [ ] Test : après le clic, le badge passe sur le nouveau foyer
+- [ ] `HubCard` : brancher le bouton « Définir comme principal » et invalider la liste et le détail
+- [ ] Test : requête en cours → le bouton est désactivé
+- [ ] Test : l'API répond 404 → un message d'erreur est visible et le badge ne change pas
 
 ### Réalisé
 

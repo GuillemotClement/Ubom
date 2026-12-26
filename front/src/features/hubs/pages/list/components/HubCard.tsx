@@ -18,8 +18,6 @@ type HubCardProps = {
   hub: Hub;
 };
 export default function HubCard({ hub }: HubCardProps) {
-  console.log(hub);
-
   return (
     <Card>
       <CardHeader>
@@ -31,7 +29,7 @@ export default function HubCard({ hub }: HubCardProps) {
               {hub.city}, {hub.country}
             </CardDescription>
           </div>
-          {hub.isPrincipal && <Badge>{hub.isPrincipal}</Badge>}
+          {hub.isPrincipal && <Badge>Principal</Badge>}
         </div>
 
         <div className="flex gap-x-3 mb-5">
