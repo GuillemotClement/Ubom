@@ -59,7 +59,7 @@ export default function DialogInvitationKey() {
     error,
   } = useFindHubWithInvitationKey(searchKey);
 
-  // console.log(hub);
+  console.log(errors);
 
   const onSubmit: SubmitHandler<FindHuhDto> = (values) => {
     console.log(values);

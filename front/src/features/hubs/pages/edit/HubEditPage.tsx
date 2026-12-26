@@ -1,5 +1,3 @@
-type HubEditPageProps = {};
-
-export default function HubEditPage({}: HubEditPageProps) {
+export default function HubEditPage() {
   return <div className="">HubEditPage Component</div>;
 }

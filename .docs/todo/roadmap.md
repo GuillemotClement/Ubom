@@ -20,8 +20,8 @@ Dernière synchronisation avec GitHub : 2026-12-23 (issues #16 à #27 et leurs a
 ### Foyer
 
 1. [creation-api](foyer/01-creation-api.md) · [#28](https://github.com/GuillemotClement/Ubom/issues/28)
-2. [principal-api](foyer/todo.md#définir-le-foyer-principal) · [#19](https://github.com/GuillemotClement/Ubom/issues/19)
-3. [principal-front](foyer/todo.md#définir-le-foyer-principal) · [#19](https://github.com/GuillemotClement/Ubom/issues/19)
+2. [principal-api](foyer/02-principal-api.md) · [#19](https://github.com/GuillemotClement/Ubom/issues/19)
+3. [principal-front](foyer/03-principal-front.md) · [#19](https://github.com/GuillemotClement/Ubom/issues/19)
 4. [demande-api](foyer/04-demande-api.md) · [#29](https://github.com/GuillemotClement/Ubom/issues/29)
 5. [rejoindre-front](foyer/05-rejoindre-front.md) · [#30](https://github.com/GuillemotClement/Ubom/issues/30)
 6. [demandesEnAttente-api](foyer/06-demandesEnAttente-api.md) · [#22](https://github.com/GuillemotClement/Ubom/issues/22)

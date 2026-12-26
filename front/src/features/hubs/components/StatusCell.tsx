@@ -6,23 +6,23 @@ type StatusCellProps = {
 };
 
 export default function StatusCell({ value }: StatusCellProps) {
-  let variant = '';
+  // let variant = '';
 
-  switch (value) {
-    case 'Refuser':
-      variant = 'destructive';
-      break;
-    case 'En attente':
-      variant = 'secondary';
-      break;
-    default:
-      variant = 'default';
-  }
+  // switch (value) {
+  //   case 'Refuser':
+  //     variant = 'destructive';
+  //     break;
+  //   case 'En attente':
+  //     variant = 'secondary';
+  //     break;
+  //   default:
+  //     variant = 'default';
+  // }
 
   // TODO: fix le type
   return (
     <TableCell>
-      <Badge variant={variant}>{value}</Badge>
+      <Badge>{value}</Badge>
     </TableCell>
   );
 }

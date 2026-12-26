@@ -6,6 +6,19 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
+    env: { VITE_BACKEND_URL: 'http://localhost:3000' },
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'html'],
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: [
+        'src/components/ui/**', //code généré par shadcn
+        'src/test/**',
+        'src/**/test/**',
+        'src/main.tsx',
+        'src/**/*.d.ts',
+      ],
+    },
   },
   resolve: {
     alias: {

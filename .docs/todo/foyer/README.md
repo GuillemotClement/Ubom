@@ -2,15 +2,15 @@
 
 - **Issue parente** : [#17](https://github.com/GuillemotClement/Ubom/issues/17) · **Voir aussi** : [#16](https://github.com/GuillemotClement/Ubom/issues/16) (rejoindre un foyer) · **Dépend de** : [Chore](../chore/README.md) (CI)
 - **But** : créer, rejoindre, gérer et supprimer un foyer.
-- **Spec** : [detail.md](../../specs/foyer/detail.md) · **Ancienne todo** : [todo.md](todo.md), à trier ; elle reste la référence pour le foyer principal
+- **Spec** : [detail.md](../../specs/foyer/detail.md) · **Ancienne todo** : [todo.md](todo.md), à trier
 
 ## Sous-tâches
 
 | # | Sous-tâche | Côté | Issue | État | Dépend de |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [creation-api](01-creation-api.md) | API | [#28](https://github.com/GuillemotClement/Ubom/issues/28) | 📋 À faire | — |
-| 2 | [principal-api](todo.md#définir-le-foyer-principal) | API | [#19](https://github.com/GuillemotClement/Ubom/issues/19) | 🚧 En cours | — |
-| 3 | [principal-front](todo.md#définir-le-foyer-principal) | Front | [#19](https://github.com/GuillemotClement/Ubom/issues/19) | 📋 À faire | 2 |
+| 2 | [principal-api](02-principal-api.md) | API | [#19](https://github.com/GuillemotClement/Ubom/issues/19) | 🚧 En cours | — |
+| 3 | [principal-front](03-principal-front.md) | Front | [#19](https://github.com/GuillemotClement/Ubom/issues/19) | 🚧 En cours | 2 |
 | 4 | [demande-api](04-demande-api.md) | API | [#29](https://github.com/GuillemotClement/Ubom/issues/29) | 📋 À faire | — |
 | 5 | [rejoindre-front](05-rejoindre-front.md) | Front | [#30](https://github.com/GuillemotClement/Ubom/issues/30) | 📋 À faire | 4 |
 | 6 | [demandesEnAttente-api](06-demandesEnAttente-api.md) | API | [#22](https://github.com/GuillemotClement/Ubom/issues/22) | 📋 À faire | 4 |
@@ -38,6 +38,8 @@
 - Décidé (2026-12-23) : un non-membre ne voit pas l'e-mail du propriétaire.
 - Décidé (2026-12-23) : « Mes foyers » affiche les demandes en attente, avec un badge et sans accès au détail.
 - Décidé (2026-12-23) : la page détail suit la maquette « porte ».
+- Décidé (2026-12-26) : un index unique partiel garantit un seul foyer principal par utilisateur. Deux changements simultanés : la requête perdante reçoit 409.
+- Décidé (2026-12-26) : le premier foyer créé par un utilisateur devient automatiquement principal.
 
 ## À décider
 

@@ -70,45 +70,4 @@ Un utilisateur saisit la clé d'un foyer, le voit, puis pourra demander à le re
 
 ## Définir le foyer principal
 
-Un utilisateur choisit son foyer principal parmi les foyers où il est validé. Un seul foyer principal par utilisateur. Développement en TDD, en commençant par le service.
-
-À décider :
-
-- [ ] Unicité : transaction seule, ou transaction + index unique partiel sur `hub_user(user_id)` où `is_principal` est vrai (proposition) ?
-
-### API
-
-- [ ] Contrôleur : valider l'`id` avec `z.uuid()` (constante `hubId`) et supprimer `setPrincipalHubSchema`
-- [ ] Test (e2e) : id mal formé → 400
-- [ ] Test (e2e) : utilisateur non connecté → 401
-- [ ] `app.e2e-spec.ts` : le fichier ne contient aucun test actif, donc `test:e2e` échoue (`No test found in suite`) ; le supprimer ou y remettre un test
-- [ ] 🔴 Test (e2e) : membre « En attente » → 404 (la règle « validé » est dans le SQL)
-- [ ] 🔴 Test (e2e) : un autre utilisateur change de foyer principal → le mien ne change pas
-
-### Front
-
-Proposition : TDD avec Vitest, Testing Library et MSW, un test à la fois, dans cet ordre.
-
-- [ ] Prérequis : installer `user-event` et MSW ([04-ciFrontend](../chore/04-ciFrontend.md#installer-les-outils-de-test-du-front))
-- [ ] Test (`HubListContent`, MSW) : après le clic, le `PATCH` part avec l'`id` du foyer choisi et le badge passe sur ce foyer
-- [ ] `HubCard` : brancher le bouton « Définir comme principal » et invalider la liste et le détail
-- [ ] Test : requête en cours → le bouton est désactivé
-- [ ] Test : l'API répond 404 → un message d'erreur est visible et le badge ne change pas
-
-### Réalisé
-
-- [x] Décidé : l'utilisateur change de foyer principal librement ; choisir le foyer déjà principal est un succès (`0320b16`)
-- [x] `hubs.service.spec.ts` : mock de `HubsRepository` (`0320b16`)
-- [x] `HubsService.setPrincipalHub(userId, hubId)` : contrôle du membre validé avec `isValidateMember`, puis écriture (`0320b16`)
-- [x] `HubsRepository.setPrincipalHub` : deux `UPDATE` dans une transaction, erreur si le nouveau foyer n'est pas trouvé (`0320b16`, pas encore testé en base)
-- [x] Test (unitaire, service) : membre validé → le repository reçoit `userId` et `hubId` (`0320b16`)
-- [x] Test (unitaire, service) : membre non validé → `NotFoundException`, aucune écriture (`0320b16`)
-- [x] Décidé : route `PATCH /hubs/:id/principal`, 204 sans corps (non commité)
-- [x] `hubs.controller.spec.ts` : module réparé, `setPrincipalHub` transmet `userId` et `hubId` au service (non commité)
-- [x] Décidé : pas de test unitaire pour un contrôleur qui délègue seulement ; les routes se testent en e2e (non commité)
-- [x] Test (e2e) : A principal, `PATCH` sur B → 204, B est principal et A ne l'est plus (non commité)
-- [x] Décidé (2026-12-24) : pas de test du repository. Les règles SQL sont couvertes en e2e ; le rollback de `setPrincipalHub` reste sans test (non commité)
-- [x] Service : message `Foyer introuvable` dans la `NotFoundException` (non commité)
-- [x] Test (e2e) : utilisateur non membre → 404 avec le message `Foyer introuvable` (non commité)
-- [x] Test (`HubCard`) : badge « Principal » et bouton « Définir comme principal » selon `isPrincipal` (`bb62786`)
-- [x] `HubCard` : le badge affiche « Principal » au lieu d'un booléen (`bb62786`)
+Déplacé dans [02-principal-api](02-principal-api.md) et [03-principal-front](03-principal-front.md).
