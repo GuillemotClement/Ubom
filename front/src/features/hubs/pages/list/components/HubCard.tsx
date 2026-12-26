@@ -13,11 +13,14 @@ import type { Hub } from '@/features/hubs/hub.schema';
 import HubBadgeStatus from './HubBadgeStatus';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router';
+import { useSetIsPrincipalHub } from '@/features/hubs/hub.queries';
 
 type HubCardProps = {
   hub: Hub;
 };
 export default function HubCard({ hub }: HubCardProps) {
+  const { mutate: setPrincipal } = useSetIsPrincipalHub();
+
   return (
     <Card role="article" aria-label={hub.name}>
       <CardHeader>
@@ -38,9 +41,10 @@ export default function HubCard({ hub }: HubCardProps) {
           <HubBadgeStatus status={hub.status} />
         </div>
         <div className="flex justify-end gap-x-4">
-          {/* TODO: add submit to set isPrincipal */}
           {!hub.isPrincipal && (
-            <Button variant={'secondary'}>Définir comme principal</Button>
+            <Button variant={'secondary'} onClick={() => setPrincipal(hub.id)}>
+              Définir comme principal
+            </Button>
           )}
 
           {/* TODO: ajouter le nombres de membres dans le foyer */}

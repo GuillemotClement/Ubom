@@ -35,4 +35,9 @@ export const hubService = {
     const { data } = await api.post(`/hubs/invitation/${hubId}`);
     return data;
   },
+
+  async setIsPrincipalHub(hubId: string): Promise<void> {
+    const { data } = await api.patch(`/hubs/${hubId}/principal`);
+    return data;
+  },
 };

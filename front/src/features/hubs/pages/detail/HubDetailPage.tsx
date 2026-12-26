@@ -28,6 +28,10 @@ import PageTitle from './components/PageTitle';
 export default function HubDetailPage() {
   const { id } = useParams();
 
+  if (!id) {
+    throw new Error('hub id is not found');
+  }
+
   const { data: hub, isPending, isError } = useHubDetail(id);
 
   if (isError) {

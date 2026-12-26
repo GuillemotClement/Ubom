@@ -1,19 +1,15 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import HubCard from '../../list/components/HubCard';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { buildHub } from '../hub.utils';
-import { MemoryRouter } from 'react-router';
+import { renderWithProviders } from '@/test/renderwithProviders';
 
 describe('when HubCard is rendering', () => {
   describe('when hub is princpal', () => {
     const hub = buildHub({ isPrincipal: true });
 
     beforeEach(() => {
-      render(
-        <MemoryRouter>
-          <HubCard hub={hub} />
-        </MemoryRouter>,
-      );
+      renderWithProviders(<HubCard hub={hub} />);
     });
 
     it('should not display button for setPrincipal', () => {
@@ -31,11 +27,7 @@ describe('when HubCard is rendering', () => {
     const hub = buildHub({ isPrincipal: false });
 
     beforeEach(() => {
-      render(
-        <MemoryRouter>
-          <HubCard hub={hub} />
-        </MemoryRouter>,
-      );
+      renderWithProviders(<HubCard hub={hub} />);
     });
 
     it('should display button for set hub Principal', () => {

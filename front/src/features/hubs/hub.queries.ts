@@ -6,7 +6,6 @@ import {
 } from '@tanstack/react-query';
 import { hubService } from './hub.service';
 import type { CreateHubDto } from './hub.schema';
-
 /* -------------------------------------------------------------------------
  * 1. LES CLÉS DE CACHE
  * -------------------------------------------------------------------------
@@ -49,6 +48,8 @@ export const hubKeys = {
     [...hubKeys.all, 'invitation', key] as const,
   requestToJoinKey: (hubId: string) =>
     [...hubKeys.all, 'requestToJoin', hubId] as const,
+  setIsPrincipalKey: (hubId: string) =>
+    [...hubKeys.all, 'setPrincipal', hubId] as const,
 };
 
 /* -------------------------------------------------------------------------
@@ -148,6 +149,18 @@ export const useRequestToJoinHub = () => {
     onSuccess: () => {
       console.log('request send for join hub');
       return;
+    },
+  });
+};
+
+export const useSetIsPrincipalHub = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (hubId: string) => hubService.setIsPrincipalHub(hubId),
+    // si reussite, on recharge la liste ce qui reload la liste
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: hubKeys.lists() });
     },
   });
 };
