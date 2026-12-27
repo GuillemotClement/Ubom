@@ -12,6 +12,7 @@ Propositions pour le détail d'un foyer, à départager (attendus : `.docs/specs
 - `foyer-detail-sections.png` : une section par sujet, comme la maquette de référence
 - `foyer-detail-registre.png` : membres dans un tableau, avec des onglets par statut
 - `foyer-detail-porte.png` : demande en attente hors de la feuille, membres et informations sur deux colonnes. Autres vues : `foyer-detail-porte-membre.png`, `foyer-detail-porte-seul.png`, `foyer-detail-porte-mobile.png`
+- `foyer-detail-mixte.png` (demandée le 2026-12-27) : carte d'en-tête de `02-foyer-detail.png` (nom, badges, bouton « Modifier »), puis le contenu de `foyer-detail-porte.png`. Vue mobile : `foyer-detail-mixte-mobile.png`
 
 Anciennes maquettes, à refaire dans ce style. Elles restent valables pour le contenu, pas pour la mise en page :
 - `maquettes/01-foyers-liste.png` : liste des foyers, avec l'état vide
