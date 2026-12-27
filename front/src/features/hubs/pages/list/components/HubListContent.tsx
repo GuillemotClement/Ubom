@@ -1,10 +1,10 @@
 import { useHubs } from '@/features/hubs/hub.queries';
-import DisplayEmptyList from './DisplayEmptyList';
-import DisplayList from './DisplayList';
 import { handleError } from '@/helpers/axiosError';
 import { Button } from '@/components/ui/button';
+import { HubEmptyList } from './HubEmptyList';
+import { HubList } from './HubList';
 
-export default function HubListContent() {
+export function HubListContent() {
   const { data: hubs, isPending, isError, error, refetch } = useHubs();
 
   // TODO: create a component for the loading
@@ -22,7 +22,7 @@ export default function HubListContent() {
     );
   }
 
-  if (hubs.length === 0) return <DisplayEmptyList />;
+  if (hubs.length === 0) return <HubEmptyList />;
 
-  return <DisplayList hubs={hubs} />;
+  return <HubList hubs={hubs} />;
 }

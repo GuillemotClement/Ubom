@@ -1,11 +1,11 @@
 import { getFirstLetter } from '@/helpers/utils';
 import { Avatar, AvatarFallback } from '../ui/avatar';
 
-type BadgeIconProps = {
+type InitialAvatarProps = {
   text: string;
 };
 
-export default function BadgeIcon({ text }: BadgeIconProps) {
+export function InitialAvatar({ text }: InitialAvatarProps) {
   return (
     <Avatar size="lg">
       <AvatarFallback className="bg-primary text-primary-foreground">

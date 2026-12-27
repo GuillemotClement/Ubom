@@ -2,7 +2,7 @@
 
 Regroupe les finitions non bloquantes des features Foyer déjà livrées. Une feature pas encore développée garde ses tests dans sa propre sous-tâche.
 
-- **Issue** : [#35](https://github.com/GuillemotClement/Ubom/issues/35) · **Dépend de** : [02-principal-api](02-principal-api.md) · **Feature** : [Foyer](README.md)
+- **Issue** : [#35](https://github.com/GuillemotClement/Ubom/issues/35) · **Dépend de** : [02-principal-api](done/02-principal-api.md) · **Feature** : [Foyer](README.md)
 
 ## Tâches
 
@@ -19,6 +19,10 @@ Regroupe les finitions non bloquantes des features Foyer déjà livrées. Une fe
 
 - [ ] 🟠 `HubsRepository.create()` : mettre `isPrincipal` à vrai si l'utilisateur n'a pas encore de foyer principal, dans la même transaction (la réponse complète reste dans [01-creation-api](01-creation-api.md))
 
+### Nettoyer
+
+- [ ] 🟡 `HubsRepository.setPrincipalHub` : retirer le `// }` resté en commentaire
+
 ## Tests
 
 ### E2E – foyer principal (`hub.e2e-spec.ts`)
@@ -28,3 +32,5 @@ Regroupe les finitions non bloquantes des features Foyer déjà livrées. Une fe
 - [ ] ✅ premier foyer créé → principal ; deuxième foyer créé → non principal
 
 ## Réalisé
+
+—

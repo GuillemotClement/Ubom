@@ -1,26 +1,26 @@
+import { PageHeader } from '@/components/page/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import { Link } from 'react-router';
-import HubListContent from './components/HubListContent';
-import DialogInvitationKey from './components/DialogInvitationKey';
-import HeaderPage from '../../../../components/page/HeaderPage';
+import { HubJoinDialog } from './components/HubJoinDialog';
+import { HubListContent } from './components/HubListContent';
 
-export default function HubListPage() {
+export function HubListPage() {
   return (
     <div className="bg-white border shadow p-5">
-      <HeaderPage
+      <PageHeader
         title="Mes foyers"
         description="Les foyers dont tu es membres, et les invitations en attente."
       >
         <div className="flex gap-x-3">
-          <DialogInvitationKey />
+          <HubJoinDialog />
 
           <Button size="lg">
             <Plus />
             <Link to="/hubs/new">Créer un foyer</Link>
           </Button>
         </div>
-      </HeaderPage>
+      </PageHeader>
 
       <HubListContent />
     </div>

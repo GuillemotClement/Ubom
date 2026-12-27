@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import HubCard from '../../list/components/HubCard';
 import { screen } from '@testing-library/react';
-import { buildHub } from '../hub.utils';
 import { renderWithProviders } from '@/test/renderwithProviders';
+import { buildHub } from '@/features/hubs/hub.utils';
+import { HubCard } from './HubCard';
 
 describe('when HubCard is rendering', () => {
   describe('when hub is princpal', () => {

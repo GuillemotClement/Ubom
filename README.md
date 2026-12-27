@@ -132,6 +132,8 @@ Les hooks sont un filet de sécurité local et se contournent : la CI (`.github/
 ├── journal/
 │   └── AAAA-Www.md       # journal de bord, un fichier par semaine ISO (ex. 2026-W49.md)
 ├── workflow-tdd.md       # méthode TDD « double boucle » du backend
+├── nommage-branches-issues.md # noms des issues et des branches
+├── nommage-composants.md # noms des composants React
 └── designs/              # maquettes
 ```
 

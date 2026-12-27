@@ -1,6 +1,6 @@
 # Foyer - demande-api
 
-`POST /hubs/invitation/:hubId` crée une demande, mais rien n'empêche deux lignes pour le même utilisateur et le même foyer. La clé d'invitation n'est pas unique en base et l'identifiant du foyer n'est pas validé. Voir aussi #16.
+`POST /hubs/invitation/:hubId` crée une demande, mais rien n'empêche deux lignes pour le même utilisateur et le même foyer. La clé d'invitation n'est pas unique en base et l'identifiant du foyer n'est pas validé.
 
 - **Issue** : [#29](https://github.com/GuillemotClement/Ubom/issues/29) · **Dépend de** : — · **Feature** : [Foyer](README.md)
 

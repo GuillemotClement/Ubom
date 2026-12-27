@@ -1,3 +1,3 @@
-export default function HubEditPage() {
+export function HubEditPage() {
   return <div className="">HubEditPage Component</div>;
 }

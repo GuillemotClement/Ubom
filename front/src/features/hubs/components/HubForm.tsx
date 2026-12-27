@@ -4,10 +4,10 @@ import { createHubSchema, type CreateHubDto } from '../hub.schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { handleError } from '@/helpers/axiosError';
 import { FieldGroup } from '@/components/ui/field';
-import { FormInputFieldText } from '@/components/form/FormInputFieldText';
-import FormButtons from '@/components/form/FormButtons';
-import FormGlobalError from '@/components/form/FormGlobalError';
 import { useCreateHub } from '../hub.queries';
+import { FormTextField } from '@/components/form/FormTextField';
+import { FormGlobalError } from '@/components/form/FormGlobalError';
+import { FormButtons } from '@/components/form/FormButtons';
 
 const defaultValues: CreateHubDto = {
   city: '',
@@ -16,7 +16,7 @@ const defaultValues: CreateHubDto = {
   street: '',
 };
 
-export default function FormHub() {
+export function HubForm() {
   const navigate = useNavigate();
 
   const {
@@ -44,7 +44,7 @@ export default function FormHub() {
     <div className="">
       <form onSubmit={handleSubmit(onSubmit)} className="w-200">
         <FieldGroup>
-          <FormInputFieldText
+          <FormTextField
             id="name"
             label="Nom du foyer"
             isRequired="true"
@@ -53,7 +53,7 @@ export default function FormHub() {
             placeholder="Maison du bonheur"
           />
 
-          <FormInputFieldText
+          <FormTextField
             id="street"
             label="Rue"
             isRequired="true"
@@ -62,7 +62,7 @@ export default function FormHub() {
             placeholder="5, rue du fun"
           />
 
-          <FormInputFieldText
+          <FormTextField
             id="city"
             label="Ville"
             isRequired="true"
@@ -71,7 +71,7 @@ export default function FormHub() {
             placeholder="Weedland"
           />
 
-          <FormInputFieldText
+          <FormTextField
             id="country"
             label="Pays"
             isRequired="true"

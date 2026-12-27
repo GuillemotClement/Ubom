@@ -1,12 +1,12 @@
 import { it, describe, expect } from 'vitest';
-import { buildHub, HUBS_URL, mockHubsApi } from '../hub.utils';
 import { screen, waitFor, within } from '@testing-library/react';
 
-import HubListContent from '../../list/components/HubListContent';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '@/test/renderwithProviders';
 import { server } from '@/test/server';
 import { delay, http, HttpResponse } from 'msw';
+import { HubListContent } from './HubListContent';
+import { buildHub, HUBS_URL, mockHubsApi } from '@/features/hubs/hub.utils';
 
 describe('when HubListContent is rendering', () => {
   describe('when request to set hub principal', () => {

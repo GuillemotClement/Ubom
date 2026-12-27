@@ -1,7 +1,5 @@
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { FieldGroup } from '@/components/ui/field';
-import FormButtons from '@/components/form/FormButtons';
-import { FormInputFieldText } from '@/components/form/FormInputFieldText';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { authService } from '../auth.service';
 import { useNavigate } from 'react-router';
@@ -9,11 +7,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { registerSchema, type RegisterDto } from '../auth.schema';
 import { httpStatus } from '@/helpers/axiosError';
 import { meKey } from '../auth.queries';
-import Form from '@/components/form/Form';
+import { Form } from '@/components/form/Form';
+import { FormTextField } from '@/components/form/FormTextField';
+import { FormButtons } from '@/components/form/FormButtons';
 
 const defaultValues: RegisterDto = { email: '', password: '' };
 
-export default function RegisterPage() {
+export function RegisterPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -28,6 +28,7 @@ export default function RegisterPage() {
     resolver: zodResolver(registerSchema),
   });
 
+  // TODO: mettre en place les hook
   const mutation = useMutation({
     mutationFn: authService.register,
     onSuccess: (user) => {
@@ -58,7 +59,7 @@ export default function RegisterPage() {
   return (
     <Form onSubmit={handleSubmit(onSubmit)} title="Inscription">
       <FieldGroup className="">
-        <FormInputFieldText
+        <FormTextField
           id="email"
           label="Email"
           isRequired="true"
@@ -67,7 +68,7 @@ export default function RegisterPage() {
           register={register('email')}
         />
 
-        <FormInputFieldText
+        <FormTextField
           id="password"
           label="Mot de passe"
           isRequired="true"
@@ -77,6 +78,7 @@ export default function RegisterPage() {
           register={register('password')}
         />
 
+        {/* TODO: utiliser le composant pour les erreurs global */}
         {errors.root?.server && (
           <p role="alert" className="text-red-500 text-center font-bold">
             {errors.root.server.message}

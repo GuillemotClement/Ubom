@@ -1,6 +1,6 @@
-import FormHub from '../../components/FormHub';
+import { HubForm } from '../../components/HubForm';
 
-export default function HubCreatePage() {
+export function HubCreatePage() {
   return (
     <div className="flex justify-center flex-col items-center bg-white rounded-3xl py-10">
       <div className="">
@@ -8,7 +8,7 @@ export default function HubCreatePage() {
         <p>Tu sera automatiquement le propriétaire de ce foyer</p>
       </div>
 
-      <FormHub />
+      <HubForm />
     </div>
   );
 }

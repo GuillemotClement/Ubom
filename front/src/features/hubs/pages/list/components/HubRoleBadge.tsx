@@ -9,10 +9,10 @@ const ROLE_VARIAMT: Record<HubRole, BadgeVariant> = {
   Administrateur: 'default',
 };
 
-type HubBagdeRoleProps = {
+type HubRoleBadgeProps = {
   role: HubRole;
 };
 
-export default function HubBadgeRole({ role }: HubBagdeRoleProps) {
+export function HubRoleBadge({ role }: HubRoleBadgeProps) {
   return <Badge variant={ROLE_VARIAMT[role]}>{role}</Badge>;
 }

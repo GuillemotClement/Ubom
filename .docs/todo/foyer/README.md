@@ -1,6 +1,6 @@
 # Foyer
 
-- **Issue parente** : [#17](https://github.com/GuillemotClement/Ubom/issues/17) · **Voir aussi** : [#16](https://github.com/GuillemotClement/Ubom/issues/16) (rejoindre un foyer) · **Dépend de** : [Chore](../chore/README.md) (CI)
+- **Issue parente** : [#17](https://github.com/GuillemotClement/Ubom/issues/17) · **Dépend de** : [Chore](../chore/README.md) (CI)
 - **But** : créer, rejoindre, gérer et supprimer un foyer.
 - **Spec** : [detail.md](../../specs/foyer/detail.md) · **Ancienne todo** : [todo.md](todo.md), à trier
 
@@ -9,8 +9,8 @@
 | # | Sous-tâche | Côté | Issue | État | Dépend de |
 | --- | --- | --- | --- | --- | --- |
 | 1 | [creation-api](01-creation-api.md) | API | [#28](https://github.com/GuillemotClement/Ubom/issues/28) | 📋 À faire | — |
-| 2 | [principal-api](02-principal-api.md) | API | [#19](https://github.com/GuillemotClement/Ubom/issues/19) | 🚧 En cours | — |
-| 3 | [principal-front](03-principal-front.md) | Front | [#19](https://github.com/GuillemotClement/Ubom/issues/19) | 🚧 En cours | 2 |
+| 2 | [principal-api](done/02-principal-api.md) | API | [#19](https://github.com/GuillemotClement/Ubom/issues/19) | ✅ Terminée | — |
+| 3 | [principal-front](done/03-principal-front.md) | Front | [#19](https://github.com/GuillemotClement/Ubom/issues/19) | ✅ Terminée | 2 |
 | 4 | [demande-api](04-demande-api.md) | API | [#29](https://github.com/GuillemotClement/Ubom/issues/29) | 📋 À faire | — |
 | 5 | [rejoindre-front](05-rejoindre-front.md) | Front | [#30](https://github.com/GuillemotClement/Ubom/issues/30) | 📋 À faire | 4 |
 | 6 | [demandesEnAttente-api](06-demandesEnAttente-api.md) | API | [#22](https://github.com/GuillemotClement/Ubom/issues/22) | 📋 À faire | 4 |
@@ -28,6 +28,7 @@
 | 18 | [liste-api](18-liste-api.md) | API | [#33](https://github.com/GuillemotClement/Ubom/issues/33) | 📋 À faire | — |
 | 19 | [liste-front](19-liste-front.md) | Front | [#33](https://github.com/GuillemotClement/Ubom/issues/33) | 📋 À faire | 18 |
 | 20 | [finitions-api](20-finitions-api.md) | API | [#35](https://github.com/GuillemotClement/Ubom/issues/35) | 📋 À faire | 2 |
+| 21 | [finitions-front](21-finitions-front.md) | Front | [#35](https://github.com/GuillemotClement/Ubom/issues/35) | 📋 À faire | 3 |
 
 États : 📋 À faire · 🚧 En cours · ✅ Terminée · ⏸️ En pause.
 

@@ -1,6 +1,6 @@
 # Foyer - rejoindre-front
 
-`DialogInvitationKey` cherche un foyer et envoie la demande, mais le résultat s'affiche seulement dans la console. L'utilisateur ne sait pas si sa demande est partie. Voir aussi #16.
+`DialogInvitationKey` cherche un foyer et envoie la demande, mais le résultat s'affiche seulement dans la console. L'utilisateur ne sait pas si sa demande est partie.
 
 - **Issue** : [#30](https://github.com/GuillemotClement/Ubom/issues/30) · **Dépend de** : [#29](https://github.com/GuillemotClement/Ubom/issues/29) · **Feature** : [Foyer](README.md)
 

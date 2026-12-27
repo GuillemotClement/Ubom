@@ -1,11 +1,11 @@
 import { Badge } from '@/components/ui/badge';
 import { TableCell } from '@/components/ui/table';
 
-type StatusCellProps = {
+type HubStatusCellProps = {
   value: string;
 };
 
-export default function StatusCell({ value }: StatusCellProps) {
+export function HubStatusCell({ value }: HubStatusCellProps) {
   // let variant = '';
 
   // switch (value) {

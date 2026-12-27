@@ -1,11 +1,11 @@
 import type { Hub } from '@/features/hubs/hub.schema';
-import HubCard from './HubCard';
+import { HubCard } from './HubCard';
 
-type DisplayListProps = {
+type HubListProps = {
   hubs: Hub[];
 };
 
-export default function DisplayList({ hubs }: DisplayListProps) {
+export function HubList({ hubs }: HubListProps) {
   return (
     <div className="grid grid-cols-4 gap-6">
       {hubs.map((hub) => (
