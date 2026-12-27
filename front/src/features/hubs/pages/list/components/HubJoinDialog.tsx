@@ -37,7 +37,7 @@ const findHubSchema = z.object({
 
 type FindHuhDto = z.infer<typeof findHubSchema>;
 
-export default function DialogInvitationKey() {
+export function HubJoinDialog() {
   // utiliser le state pour passer conserver la saisie
   const [searchKey, setSearchKey] = useState('');
 

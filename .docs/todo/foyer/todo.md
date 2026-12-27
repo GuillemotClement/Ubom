@@ -70,4 +70,4 @@ Un utilisateur saisit la clé d'un foyer, le voit, puis pourra demander à le re
 
 ## Définir le foyer principal
 
-Déplacé dans [02-principal-api](02-principal-api.md) et [03-principal-front](03-principal-front.md).
+Déplacé dans [02-principal-api](done/02-principal-api.md) et [03-principal-front](done/03-principal-front.md).

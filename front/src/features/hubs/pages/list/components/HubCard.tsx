@@ -6,26 +6,26 @@ import {
 } from '@/components/ui/card';
 
 import { firstLetterUppercase } from '@/helpers/utils';
-import BadgeIcon from '@/components/shared/BadgeIcon';
 import { Badge } from '@/components/ui/badge';
-import HubBadgeRole from './HubBadgeRole';
 import type { Hub } from '@/features/hubs/hub.schema';
-import HubBadgeStatus from './HubBadgeStatus';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router';
 import { useSetIsPrincipalHub } from '@/features/hubs/hub.queries';
+import { InitialAvatar } from '@/components/shared/InitialAvatar';
+import { HubRoleBadge } from './HubRoleBadge';
+import { HubStatusBadge } from './HubStatusBadge';
 
 type HubCardProps = {
   hub: Hub;
 };
-export default function HubCard({ hub }: HubCardProps) {
+export function HubCard({ hub }: HubCardProps) {
   const { mutate: setPrincipal, isError, isPending } = useSetIsPrincipalHub();
 
   return (
     <Card role="article" aria-label={hub.name}>
       <CardHeader>
         <div className="flex gap-x-3 items-center mb-4">
-          <BadgeIcon text={firstLetterUppercase(hub.name)} />
+          <InitialAvatar text={firstLetterUppercase(hub.name)} />
           <div className="">
             <CardTitle>{hub.name}</CardTitle>
             <CardDescription>
@@ -36,9 +36,9 @@ export default function HubCard({ hub }: HubCardProps) {
         </div>
 
         <div className="flex gap-x-3 mb-5">
-          <HubBadgeRole role={hub.role} />
+          <HubRoleBadge role={hub.role} />
           {hub.isOwner && <Badge>Propriétaire</Badge>}
-          <HubBadgeStatus status={hub.status} />
+          <HubStatusBadge status={hub.status} />
         </div>
         <div className="flex justify-end gap-x-4">
           {!hub.isPrincipal && (

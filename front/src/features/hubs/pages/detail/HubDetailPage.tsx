@@ -1,6 +1,5 @@
 import { Link, useParams } from 'react-router';
 import { useHubDetail } from '../../hub.queries';
-import Badge from '@/components/shared/BadgeIcon';
 import { Button } from '@/components/ui/button';
 import { Pencil } from 'lucide-react';
 import { firstLetterUppercase } from '@/helpers/utils';
@@ -12,8 +11,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import AdressRow from '../../components/AdressRow';
-import StatusCell from '../../components/StatusCell';
 import {
   Dialog,
   DialogContent,
@@ -22,10 +19,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import ButtonReturn from './components/ButtonReturn';
-import PageTitle from './components/PageTitle';
+import { InitialAvatar } from '@/components/shared/InitialAvatar';
+import { BackButton } from './components/BackButton';
+import { PageTitle } from './components/PageTitle';
+import { HubAdressRow } from './components/HubAdressRow';
+import { HubStatusCell } from './components/StatusCell';
 
-export default function HubDetailPage() {
+export function HubDetailPage() {
   const { id } = useParams();
 
   if (!id) {
@@ -53,11 +53,11 @@ export default function HubDetailPage() {
       {/* HEADER */}
       <div className="mb-10">
         {/* ARIANE */}
-        <ButtonReturn link="/hubs" />
+        <BackButton link="/hubs" />
 
         <div className="flex justify-between items-center">
           <div className="flex gap-x-5 items-center">
-            <Badge text={firstLetterUppercase(hub.name)} />
+            <InitialAvatar text={firstLetterUppercase(hub.name)} />
 
             <div className="">
               <PageTitle title={hub.name} />
@@ -84,9 +84,9 @@ export default function HubDetailPage() {
         {/* ADRESSE */}
         <div className="border border-gray-500 bg-white w-70 px-3 py-4">
           <h2 className="text-2xl font-bold mb-1">Adresse</h2>
-          <AdressRow label="Rue" value={hub.street} />
-          <AdressRow label="Ville" value={hub.city} />
-          <AdressRow label="Pays" value={hub.country} />
+          <HubAdressRow label="Rue" value={hub.street} />
+          <HubAdressRow label="Ville" value={hub.city} />
+          <HubAdressRow label="Pays" value={hub.country} />
         </div>
 
         {/* MEMBER */}
@@ -125,7 +125,7 @@ export default function HubDetailPage() {
                 <TableRow key={member.email}>
                   <TableCell>{member.email}</TableCell>
                   {/* TODO: ajouter le status */}
-                  <StatusCell value={member.status} />
+                  <HubStatusCell value={member.status} />
                   {/* TODO: ajouter le droit */}
                   <TableCell>{member.role}</TableCell>
                   <TableCell>

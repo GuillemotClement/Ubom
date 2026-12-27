@@ -1,21 +1,20 @@
 # Foyer - principal-front
 
-Le bouton « Définir comme principal » appelle l'API et le badge change de carte. Il reste à mettre à jour la page détail et deux petites retouches.
+Le bouton « Définir comme principal » appelle l'API et le badge change de carte. Terminé ; les finitions sont dans [21-finitions-front](../21-finitions-front.md).
 
-- **Issue** : [#19](https://github.com/GuillemotClement/Ubom/issues/19) · **Dépend de** : [02-principal-api](02-principal-api.md) (la route existe déjà : le front peut commencer) · **Feature** : [Foyer](README.md)
+- **Issue** : [#19](https://github.com/GuillemotClement/Ubom/issues/19) · **Dépend de** : [02-principal-api](02-principal-api.md) (la route existe déjà : le front peut commencer) · **Feature** : [Foyer](../README.md)
 
 ## Tâches
 
-- [ ] 🟠 `useSetIsPrincipalHub` : invalider aussi `hubKeys.details()` (la page détail affiche « Principale ») et renvoyer la promesse, pour garder le bouton désactivé jusqu'au rechargement
-- [ ] 🟡 Renommer `renderwithProviders.tsx` en `renderWithProviders.tsx`, comme la fonction
+—
 
 ## Tests
 
-- [ ] 🟡 `HubCard`, présence du bouton : `getByRole` au lieu de `queryByRole`, pour un message d'échec plus clair
+—
 
 ## Hors périmètre
 
-- Masquer le bouton pour un foyer « En attente » : [19-liste-front](19-liste-front.md).
+- Masquer le bouton pour un foyer « En attente » : [19-liste-front](../19-liste-front.md).
 - Afficher les données du foyer principal sur la page d'accueil.
 
 ## Réalisé

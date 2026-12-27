@@ -1,8 +1,8 @@
-import Footer from '@/components/partials/footer/Footer';
-import Header from '@/components/partials/header/Header';
-import MainContainer from './MainContainer';
+import { Header } from '@/components/partials/Header';
+import { MainContainer } from './MainContainer';
+import { Footer } from '@/components/partials/Footer';
 
-export default function MainLayout() {
+export function MainLayout() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />

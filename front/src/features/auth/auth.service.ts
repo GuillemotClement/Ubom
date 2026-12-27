@@ -8,7 +8,7 @@ import {
 import { httpStatus } from '@/helpers/axiosError';
 
 export const authService = {
-  // POST /auth/sign-up: l'api pose le coikie de session et renvoie l'user
+  // POST /auth/sign-up: l'api pose le cookie de session et renvoie l'user
   async register(dto: RegisterDto): Promise<User> {
     const { data } = await api.post('/auth/sign-up', dto);
     return userSchema.parse(data);

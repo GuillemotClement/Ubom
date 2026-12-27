@@ -3,7 +3,7 @@ type HeaderDescriptionProps = {
   description: string;
 };
 
-export default function HeaderDescription({
+export function HeaderDescription({
   title,
   description,
 }: HeaderDescriptionProps) {

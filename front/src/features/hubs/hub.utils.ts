@@ -1,6 +1,6 @@
 import { server } from '@/test/server';
-import type { Hub } from '../../hub.schema';
 import { http, HttpResponse } from 'msw';
+import type { Hub } from './hub.schema';
 
 // fonction qui permet de fabriquer un objet valide
 // Partial<Hub> rend tous les champs facultatif, on passe seulement ce que l'on souhaite changer

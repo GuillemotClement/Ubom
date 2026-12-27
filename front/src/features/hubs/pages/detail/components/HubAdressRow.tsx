@@ -1,9 +1,9 @@
-type AdressRowProps = {
+type HubAdressRowProps = {
   label: string;
   value: string;
 };
 
-export default function AdressRow({ label, value }: AdressRowProps) {
+export function HubAdressRow({ label, value }: HubAdressRowProps) {
   return (
     <div className="flex gap-x-5">
       <p className="font-bold">{label}</p>

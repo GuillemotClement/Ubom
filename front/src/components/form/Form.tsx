@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import FormTitle from './FormTitle';
+import { FormTitle } from './FormTitle';
 
 type FormProps = {
   children: ReactNode;
@@ -7,7 +7,7 @@ type FormProps = {
   title: string;
 };
 
-export default function Form({ onSubmit, title, children }: FormProps) {
+export function Form({ onSubmit, title, children }: FormProps) {
   return (
     <div className="flex justify-center flex-col items-center py-10 bg-white">
       <form onSubmit={onSubmit} className="w-200">

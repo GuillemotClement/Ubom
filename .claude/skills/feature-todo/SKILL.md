@@ -107,6 +107,10 @@ Règles :
 
 ## Format d'une issue
 
+**Titre** : `type/sujet`, selon la [convention](../../../.docs/nommage-branches-issues.md), ex. `refactor/component-naming`. La branche reprend ce nom avec le numéro de l'issue : `refactor/34-component-naming`. Une issue parente porte seulement le nom du domaine (`Foyer`).
+
+La première phrase de `## Contexte` dit le but en français clair, car le titre est court et en anglais.
+
 Seule la section `## Étapes` de l'issue contient des cases à cocher : une case par grande étape, sans sous-tâche.
 
 ```markdown
@@ -130,11 +134,12 @@ Lien vers la todo, en bas de l'issue : `Todo détaillée : .docs/todo/<feature>/
 ### A. Créer une issue
 
 1. Lire `roadmap.md`, le `README.md` de la feature et le fichier de la sous-tâche s'ils existent.
-2. Rédiger le brouillon de l'issue au format ci-dessus.
-3. **Poser des questions** pour rendre l'issue explicite (périmètre, cas limites, décisions à prendre), puis **afficher le brouillon** à l'utilisateur.
+2. Rédiger le brouillon de l'issue au format ci-dessus, titre compris.
+3. **Poser des questions** pour rendre l'issue explicite (périmètre, cas limites, décisions à prendre), puis **afficher le brouillon** à l'utilisateur, avec le titre.
 4. Après validation seulement : `gh issue create --title "…" --body-file <fichier>` (fichier temporaire dans le scratchpad).
 5. Créer ou compléter `.docs/todo/<feature>/NN-<sousTache>.md` (format minimal, numéro = position dans le README) : tâches détaillées, tests en cases à cocher ; ajouter la ligne de la sous-tâche dans le README de la feature.
 6. Mettre à jour `roadmap.md` : position, issue, dépendances. Si l'ordre n'est pas évident, demander où placer la feature ou la sous-tâche.
+7. Donner le nom de la branche, avec le numéro reçu de GitHub, et la commande pour la créer depuis `dev`. Ne pas créer la branche sans demande.
 
 ### B. Mettre à jour la todo après une discussion
 
@@ -190,6 +195,7 @@ Pour chaque sous-tâche qui a une issue :
 ## À ne pas faire
 
 - Cocher, éditer ou fermer une issue sans validation.
+- Renommer une issue existante pour suivre la convention, sauf demande explicite : elle s'applique aux nouvelles issues.
 - Supprimer une tâche cochée (elle se déplace dans `## Réalisé`).
 - Cocher une tâche sans preuve dans le code, les tests ou les outils.
 - Recopier le détail des sous-tâches dans l'issue.

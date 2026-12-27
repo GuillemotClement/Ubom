@@ -1,27 +1,23 @@
 # Roadmap
 
-Dernière synchronisation avec GitHub : 2026-12-23 (issues #16 à #27 et leurs ajouts).
+Dernière synchronisation avec GitHub : 2026-12-26 (issues #16 à #35).
 
 ## Features
 
 | # | Feature | Issue parente | État | Dépend de |
 | --- | --- | --- | --- | --- |
-| 1 | [Chore](chore/README.md) (CI) | — | 📋 À faire | — |
+| 1 | [Chore](chore/README.md) (CI) | — | 🚧 En cours | — |
 | 2 | [Foyer](foyer/README.md) | [#17](https://github.com/GuillemotClement/Ubom/issues/17) | 🚧 En cours | 1 |
 
 ## Sous-tâches
 
 ### Chore
 
-4. [ciFrontend](chore/04-ciFrontend.md) · [#26](https://github.com/GuillemotClement/Ubom/issues/26)
-5. [ciBackend](chore/05-ciBackend.md) · [#27](https://github.com/GuillemotClement/Ubom/issues/27)
 6. [nommageComposants-front](chore/06-nommageComposants-front.md) · [#34](https://github.com/GuillemotClement/Ubom/issues/34)
 
 ### Foyer
 
 1. [creation-api](foyer/01-creation-api.md) · [#28](https://github.com/GuillemotClement/Ubom/issues/28)
-2. [principal-api](foyer/02-principal-api.md) · [#19](https://github.com/GuillemotClement/Ubom/issues/19)
-3. [principal-front](foyer/03-principal-front.md) · [#19](https://github.com/GuillemotClement/Ubom/issues/19)
 4. [demande-api](foyer/04-demande-api.md) · [#29](https://github.com/GuillemotClement/Ubom/issues/29)
 5. [rejoindre-front](foyer/05-rejoindre-front.md) · [#30](https://github.com/GuillemotClement/Ubom/issues/30)
 6. [demandesEnAttente-api](foyer/06-demandesEnAttente-api.md) · [#22](https://github.com/GuillemotClement/Ubom/issues/22)
@@ -39,6 +35,7 @@ Dernière synchronisation avec GitHub : 2026-12-23 (issues #16 à #27 et leurs a
 18. [liste-api](foyer/18-liste-api.md) · [#33](https://github.com/GuillemotClement/Ubom/issues/33)
 19. [liste-front](foyer/19-liste-front.md) · [#33](https://github.com/GuillemotClement/Ubom/issues/33)
 20. [finitions-api](foyer/20-finitions-api.md) · [#35](https://github.com/GuillemotClement/Ubom/issues/35)
+21. [finitions-front](foyer/21-finitions-front.md) · [#35](https://github.com/GuillemotClement/Ubom/issues/35)
 
 ## À cadrer
 
@@ -51,4 +48,6 @@ Dernière synchronisation avec GitHub : 2026-12-23 (issues #16 à #27 et leurs a
 
 ## Terminées
 
-—
+- [principal-api](foyer/done/02-principal-api.md) et [principal-front](foyer/done/03-principal-front.md) · [#19](https://github.com/GuillemotClement/Ubom/issues/19) (2026-12-26)
+- [ciFrontend](chore/done/04-ciFrontend.md) · [#26](https://github.com/GuillemotClement/Ubom/issues/26) (2026-12-26)
+- [ciBackend](chore/done/05-ciBackend.md) · [#27](https://github.com/GuillemotClement/Ubom/issues/27) (2026-12-26)

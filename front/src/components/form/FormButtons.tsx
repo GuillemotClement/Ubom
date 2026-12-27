@@ -1,15 +1,12 @@
 import { Button } from '../ui/button';
 import { Field } from '../ui/field';
 
-type FormButttons = {
+type FormButttonsProps = {
   onClickReset: () => void;
   isDisabled: boolean;
 };
 
-export default function FormButtons({
-  onClickReset,
-  isDisabled,
-}: FormButttons) {
+export function FormButtons({ onClickReset, isDisabled }: FormButttonsProps) {
   return (
     <Field orientation="horizontal" className="flex justify-end">
       <Button

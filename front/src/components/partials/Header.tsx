@@ -12,7 +12,7 @@ import { useMutation } from '@tanstack/react-query';
 import { authService } from '@/features/auth/auth.service';
 import { queryClient } from '@/lib/query-client';
 
-export default function Header() {
+export function Header() {
   const { data: user } = useMe();
   const navigate = useNavigate();
   const logout = useMutation({

@@ -1,17 +1,13 @@
 import type { ReactNode } from 'react';
-import HeaderDescription from './HeaderDescription';
+import { HeaderDescription } from './HeaderDescription';
 
-type HeaderPageProps = {
+type PageHeaderProps = {
   title: string;
   description: string;
   children?: ReactNode;
 };
 
-export default function HeaderPage({
-  title,
-  description,
-  children,
-}: HeaderPageProps) {
+export function PageHeader({ title, description, children }: PageHeaderProps) {
   return (
     <div className="flex justify-between items-center mb-10">
       <HeaderDescription title={title} description={description} />

@@ -1,3 +1,3 @@
-export default function Homepage() {
+export function Homepage() {
   return <div className="">Homepage</div>;
 }

@@ -6,17 +6,17 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import { authService } from '../auth.service';
 import { meKey } from '../auth.queries';
 import { httpStatus } from '@/helpers/axiosError';
-import FormTitle from '@/components/form/FormTitle';
-import { FormInputFieldText } from '@/components/form/FormInputFieldText';
 import { FieldGroup } from '@/components/ui/field';
-import FormButtons from '@/components/form/FormButtons';
+import { FormTitle } from '@/components/form/FormTitle';
+import { FormTextField } from '@/components/form/FormTextField';
+import { FormButtons } from '@/components/form/FormButtons';
 
 const defaultValues: LoginDto = {
   email: '',
   password: '',
 };
 
-export default function LoginPage() {
+export function LoginPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
@@ -31,6 +31,7 @@ export default function LoginPage() {
     resolver: zodResolver(loginSchema),
   });
 
+  // TODO: mettre en place les hook
   const mutation = useMutation({
     mutationFn: authService.login,
     onSuccess: (user) => {
@@ -59,7 +60,7 @@ export default function LoginPage() {
         <FormTitle title="Connexion" />
 
         <FieldGroup>
-          <FormInputFieldText
+          <FormTextField
             id="email"
             label="Email"
             isRequired="true"
@@ -68,7 +69,7 @@ export default function LoginPage() {
             register={register('email')}
           />
 
-          <FormInputFieldText
+          <FormTextField
             id="password"
             label="Mot de passe"
             isRequired="true"
@@ -77,6 +78,7 @@ export default function LoginPage() {
             register={register('password')}
           />
 
+          {/* TODO: créer un composant pour passer les erreur global */}
           {errors.root?.server && (
             <p role="alert" className="text-red-500 text-center font-bold">
               {errors.root.server.message}

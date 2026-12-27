@@ -1,5 +1,5 @@
 import type { HubStatus } from '@/features/hubs/hub.schema';
-import type { BadgeVariant } from './HubBadgeRole';
+import type { BadgeVariant } from './HubRoleBadge';
 import { Badge } from '@/components/ui/badge';
 
 const STATUS_VARIAMT: Record<HubStatus, BadgeVariant> = {
@@ -8,10 +8,10 @@ const STATUS_VARIAMT: Record<HubStatus, BadgeVariant> = {
   Refuser: 'destructive',
 };
 
-type HubBadgeStatusProps = {
+type HubStatusBadgeProps = {
   status: HubStatus;
 };
 
-export default function HubBadgeStatus({ status }: HubBadgeStatusProps) {
+export function HubStatusBadge({ status }: HubStatusBadgeProps) {
   return <Badge variant={STATUS_VARIAMT[status]}>{status}</Badge>;
 }

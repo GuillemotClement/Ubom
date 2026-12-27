@@ -2,7 +2,7 @@ import type { FieldError, UseFormRegisterReturn } from 'react-hook-form';
 import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
-type InputFieldText = {
+type FormTextFieldProps = {
   id: string;
   label: string;
   isRequired: string;
@@ -13,7 +13,7 @@ type InputFieldText = {
   description?: string;
 };
 
-export function FormInputFieldText({
+export function FormTextField({
   id,
   label,
   isRequired,
@@ -22,7 +22,7 @@ export function FormInputFieldText({
   error,
   register,
   description,
-}: InputFieldText) {
+}: FormTextFieldProps) {
   return (
     <Field>
       <FieldLabel htmlFor={id}>

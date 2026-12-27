@@ -2,7 +2,7 @@
 
 Les composants du front n'ont pas le même ordre de mots (`HubCard`, mais `FormHub`). Les renommer selon la [convention](../../nommage-composants.md), sans changer leur comportement.
 
-- **Issue** : [#34](https://github.com/GuillemotClement/Ubom/issues/34) · **Dépend de** : [04-ciFrontend](04-ciFrontend.md) (typecheck au vert, pour détecter un import oublié) · **Feature** : [Chore](README.md)
+- **Issue** : [#34](https://github.com/GuillemotClement/Ubom/issues/34) · **Dépend de** : [04-ciFrontend](done/04-ciFrontend.md) (typecheck au vert, pour détecter un import oublié) · **Feature** : [Chore](README.md)
 
 ## Tâches
 
@@ -23,6 +23,7 @@ Les composants du front n'ont pas le même ordre de mots (`HubCard`, mais `FormH
 - [ ] `HeaderDescription` → `PageHeaderText`
 - [ ] `BadgeIcon` → `InitialAvatar`
 - [ ] `FormInputFieldText` → `FormTextField`
+- [ ] Aligner les types des props des composants de formulaire : `InputFieldText` → `FormTextFieldProps`, `FormButttons` → `FormButtonsProps`
 - [ ] `Homepage` → `HomePage`
 
 ### Supprimer le doublon
