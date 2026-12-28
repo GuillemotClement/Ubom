@@ -13,6 +13,7 @@ Corrige un défaut du foyer principal et ajoute les tests restants de la créati
 
 ### Plus tard
 
+- [ ] 🟡 Page de détail : remplacer l'indicateur de chargement par le squelette de `.docs/designs/maquettes/etats-concept-bandeau.png`
 - [ ] 🟡 Fixer des seuils de couverture (`thresholds`), quand les pages principales auront des tests
 
 ## Tests

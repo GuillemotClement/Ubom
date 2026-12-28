@@ -36,6 +36,10 @@ Dernière synchronisation avec GitHub : 2026-12-26 (issues #16 à #35).
 19. [liste-front](foyer/19-liste-front.md) · [#33](https://github.com/GuillemotClement/Ubom/issues/33)
 20. [finitions-api](foyer/20-finitions-api.md) · [#35](https://github.com/GuillemotClement/Ubom/issues/35)
 21. [finitions-front](foyer/21-finitions-front.md) · [#35](https://github.com/GuillemotClement/Ubom/issues/35)
+22. [erreur-front](foyer/22-erreur-front.md) · [#38](https://github.com/GuillemotClement/Ubom/issues/38)
+23. [chargement-front](foyer/23-chargement-front.md) · [#39](https://github.com/GuillemotClement/Ubom/issues/39)
+24. [introuvable-front](foyer/24-introuvable-front.md) · [#40](https://github.com/GuillemotClement/Ubom/issues/40)
+25. [listeVide-front](foyer/25-listeVide-front.md) · [#41](https://github.com/GuillemotClement/Ubom/issues/41)
 
 ## À cadrer
 

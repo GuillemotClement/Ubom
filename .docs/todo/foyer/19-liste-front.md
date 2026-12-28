@@ -6,9 +6,7 @@ La liste ne donne pas le nombre de membres, n'affiche pas les demandes envoyées
 
 ## Tâches
 
-### Créer l'état vide
-
-- [ ] Proposer de créer ou de rejoindre un foyer
+État vide, erreur et chargement : [25](25-listeVide-front.md), [22](22-erreur-front.md) et [23](23-chargement-front.md).
 
 ### Compléter la carte d'un foyer
 
@@ -21,14 +19,12 @@ La liste ne donne pas le nombre de membres, n'affiche pas les demandes envoyées
 ### Adapter la page au mobile
 
 - [ ] Remplacer la grille fixe de quatre colonnes
-- [ ] Afficher un état de chargement et retirer les `console.log`
+- [ ] Retirer les `console.log`
 
 ## Tests
 
 - [ ] ✅ la liste affiche les foyers et leur nombre de membres
-- [ ] ⚠️ liste vide → actions pour créer ou rejoindre
 - [ ] ⚠️ demande en attente → badge et aucun lien vers le détail
-- [ ] ⚠️ erreur de chargement → « Réessayer » relance la requête
 
 ## Réalisé
 

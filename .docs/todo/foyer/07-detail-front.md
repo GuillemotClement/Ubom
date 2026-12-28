@@ -2,21 +2,25 @@
 
 La page détail affiche les données, mais elle ne suit ni la maquette ni la spec. Attendus : `.docs/specs/foyer/detail.md`. Maquette : `.docs/designs/maquettes/hubs/details/foyer-detail-mixte.png`, et `foyer-detail-mixte-mobile.png` en 390 px. Autres vues (membre, seul), pour le contenu sous l'en-tête : `foyer-detail-porte-membre.png` et `foyer-detail-porte-seul.png`, même dossier.
 
-- **Issue** : [#32](https://github.com/GuillemotClement/Ubom/issues/32) · **Dépend de** : [06-demandesEnAttente-api](06-demandesEnAttente-api.md) · **Feature** : [Foyer](README.md)
+- **Issue** : [#32](https://github.com/GuillemotClement/Ubom/issues/32) · **Dépend de** : [06-demandesEnAttente-api](06-demandesEnAttente-api.md), [22-erreur-front](22-erreur-front.md) (`Panel`) · **Feature** : [Foyer](README.md)
+
+## Maquette
+
+![Page de détail d’un foyer, vue par son propriétaire](../../designs/maquettes/hubs/details/foyer-detail-mixte.png)
 
 ## Tâches
 
 ### Appliquer la maquette « mixte »
 
 - [ ] Identité, adresse, membres et demandes en attente
-- [ ] `Panel` (`components/shared/`) : cadre commun de l'en-tête, des demandes en attente et de la feuille, avec les variantes `default` et `warning`
 - [ ] Extraire `HubDetailHeader`, `HubPendingMembers` et `HubMemberList` de `HubDetailPage`
 - [ ] Vue mobile à 390 px
 - [ ] Libellés « Validé » et « Refusé »
 
 ### Gérer les états de la page
 
-- [ ] Chargement, 404 et erreur du serveur avec « Réessayer »
+Chargement, 404 et erreur du serveur : [22](22-erreur-front.md), [23](23-chargement-front.md) et [24](24-introuvable-front.md).
+
 - [ ] Un seul membre → proposer d'inviter une personne
 
 ### Inviter une personne
@@ -33,9 +37,14 @@ La page détail affiche les données, mais elle ne suit ni la maquette ni la spe
 
 - [ ] ✅ le foyer, l'adresse et les membres sont affichés
 - [ ] ✅ copier la clé affiche une confirmation
-- [ ] ⚠️ foyer introuvable → message et lien vers « Mes foyers »
-- [ ] ⚠️ erreur du serveur → « Réessayer » relance la requête
 - [ ] ⚠️ un seul membre → invitation proposée
+- [ ] -  
+
+## Hors périmètre
+
+- Changer le rôle 
+- Accepter un utilisateur
+
 
 ## Guide : le composant `Panel`
 
@@ -149,4 +158,4 @@ const [status, setStatus] = useState<StatusFilter>('Valider');
 
 ## Réalisé
 
-—
+- [x] Décidé (2026-12-28) : concept « feuille » pour les états de la page, squelette de chargement reporté en v2

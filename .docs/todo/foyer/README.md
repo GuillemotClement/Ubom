@@ -14,7 +14,7 @@
 | 4 | [demande-api](04-demande-api.md) | API | [#29](https://github.com/GuillemotClement/Ubom/issues/29) | 📋 À faire | — |
 | 5 | [rejoindre-front](05-rejoindre-front.md) | Front | [#30](https://github.com/GuillemotClement/Ubom/issues/30) | 📋 À faire | 4 |
 | 6 | [demandesEnAttente-api](06-demandesEnAttente-api.md) | API | [#22](https://github.com/GuillemotClement/Ubom/issues/22) | 📋 À faire | 4 |
-| 7 | [detail-front](07-detail-front.md) | Front | [#32](https://github.com/GuillemotClement/Ubom/issues/32) | 📋 À faire | 6 |
+| 7 | [detail-front](07-detail-front.md) | Front | [#32](https://github.com/GuillemotClement/Ubom/issues/32) | 📋 À faire | 6, 22 |
 | 8 | [demandesEnAttente-front](08-demandesEnAttente-front.md) | Front | [#22](https://github.com/GuillemotClement/Ubom/issues/22) | 📋 À faire | 6, 7 |
 | 9 | [role-api](09-role-api.md) | API | [#20](https://github.com/GuillemotClement/Ubom/issues/20) | 📋 À faire | 6 |
 | 10 | [role-front](10-role-front.md) | Front | [#20](https://github.com/GuillemotClement/Ubom/issues/20) | 📋 À faire | 7, 8, 9 |
@@ -29,6 +29,10 @@
 | 19 | [liste-front](19-liste-front.md) | Front | [#33](https://github.com/GuillemotClement/Ubom/issues/33) | 📋 À faire | 18 |
 | 20 | [finitions-api](20-finitions-api.md) | API | [#35](https://github.com/GuillemotClement/Ubom/issues/35) | 📋 À faire | 2 |
 | 21 | [finitions-front](21-finitions-front.md) | Front | [#35](https://github.com/GuillemotClement/Ubom/issues/35) | 📋 À faire | 3 |
+| 22 | [erreur-front](22-erreur-front.md) | Front | [#38](https://github.com/GuillemotClement/Ubom/issues/38) | 📋 À faire | — |
+| 23 | [chargement-front](23-chargement-front.md) | Front | [#39](https://github.com/GuillemotClement/Ubom/issues/39) | 📋 À faire | 22 |
+| 24 | [introuvable-front](24-introuvable-front.md) | Front | [#40](https://github.com/GuillemotClement/Ubom/issues/40) | 📋 À faire | 22 |
+| 25 | [listeVide-front](25-listeVide-front.md) | Front | [#41](https://github.com/GuillemotClement/Ubom/issues/41) | 📋 À faire | 22 |
 
 États : 📋 À faire · 🚧 En cours · ✅ Terminée · ⏸️ En pause.
 
@@ -43,6 +47,7 @@
 - Décidé (2026-12-26) : un index unique partiel garantit un seul foyer principal par utilisateur. Deux changements simultanés : la requête perdante reçoit 409.
 - Décidé (2026-12-26) : le premier foyer créé par un utilisateur devient automatiquement principal.
 - Décidé (2026-12-26) : les finitions non bloquantes d'une feature livrée vont dans #35. Une feature à faire garde ses tests dans sa propre issue. À finir avant d'afficher le foyer principal sur la page d'accueil.
+- Décidé (2026-12-28) : chaque état de page (erreur, chargement, introuvable, liste vide) a son issue (#38 à #41). La maquette « feuille » s'applique à toutes les pages.
 
 ## À décider
 

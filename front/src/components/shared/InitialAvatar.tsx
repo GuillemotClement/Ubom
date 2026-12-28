@@ -21,6 +21,8 @@ export function InitialAvatar({
     colors = `${bgColor} ${borderColor} ${textColor}`;
   }
 
+  // TODO: permettre de passer plusieurs tailles
+
   return (
     <Avatar className="rounded-lg after:rounded-lg size-12">
       <AvatarFallback className={`${colors} rounded-lg text-xl`}>
