@@ -14,6 +14,8 @@ La page détail affiche les données, mais elle ne suit ni la maquette ni la spe
 
 - [ ] Identité, adresse, membres et demandes en attente
 - [ ] Extraire `HubDetailHeader`, `HubPendingMembers` et `HubMemberList` de `HubDetailPage`
+- [ ] Extraire ensuite `HubMemberRow` (une ligne et son menu), `HubInvitation` et `HubDangerZone`, dans `pages/detail/components/`
+- [ ] Déplacer l'état des filtres et les `Select` dans `HubMemberList`
 - [ ] Vue mobile à 390 px
 - [ ] Libellés « Validé » et « Refusé »
 
@@ -33,11 +35,71 @@ Chargement, 404 et erreur du serveur : [22](22-erreur-front.md), [23](23-chargem
 - [ ] Compter seulement les membres validés
 - [ ] Retirer les boutons sans effet : chaque issue d'action ajoute le sien
 
+### TODO du code
+
+Relevé des commentaires `TODO` de `HubDetailPage` et de ses composants enfants. Un lien → indique la sous-tâche qui porte déjà le travail.
+
+#### `HubDetailPage.tsx`
+
+- [ ] 🔴 Supprimer `userIsOwner` (retourne `true` pour tous les membres) et `userIsAdmin` (peut planter) : utiliser `hub.isOwner` et `hub.role`
+- [ ] 🔴 Ne plus lire `user.email` sans vérification : `user` peut valoir `undefined` ou `null`
+- [ ] Implémenter le refus et l'acceptation d'une demande → [08](08-demandesEnAttente-front.md)
+- [ ] Ajouter un `ErrorBoundary` pour l'erreur « hub id is not found »
+- [ ] Créer `HubDisplayError` → [22](22-erreur-front.md)
+- [ ] Créer `HubDisplayPending` → [23](23-chargement-front.md)
+- [ ] Créer `HubDisplayEmpty` → [24](24-introuvable-front.md)
+- [ ] Créer un composant pour chaque `Select` de filtre, avec un commentaire d'utilisation → [13](13-filtres-front.md)
+- [ ] Extraire la liste des membres dans un composant, avec une `key` sur chaque ligne
+- [ ] Afficher « Propriétaire » sur la ligne du membre : `isOwner` à ajouter dans l'API → [06](06-demandesEnAttente-api.md)
+- [ ] Afficher la date d'ajout du membre dans le foyer (nouvelle date à ajouter dans l'API)
+- [ ] Menu « … » : afficher seulement les actions permises, et adapter le menu sur sa propre ligne
+- [ ] Menu « Définir comme successeur » : visible par le propriétaire, pour un admin, avec plus d'un membre → [12](12-departs-front.md)
+- [ ] Menu « Modifier le rôle » : visible par un admin, ouvre une fenêtre → [10](10-role-front.md)
+- [ ] Menu « Quitter le foyer » : visible sur sa propre ligne ; le propriétaire désigne d'abord un successeur → [12](12-departs-front.md)
+- [ ] Bloc « Supprimer le foyer » : visible par le propriétaire seulement → [17](17-suppression-front.md)
+- [ ] Message « Suppression impossible » : seulement avec plusieurs membres validés → [17](17-suppression-front.md)
+- [ ] Bouton « Supprimer » : propriétaire et seul membre. Préciser le rôle du successeur dans cette condition → [17](17-suppression-front.md)
+- [ ] Bouton « Désigner un successeur » : plus d'un membre et aucun successeur désigné → [12](12-departs-front.md)
+- [ ] 🟡 Hors du JSX, remplacer `{ /* TODO */ }` par `// TODO: ...`
+
+#### `HubHeaderDetail.tsx`
+
+- [ ] 🔴 Importer `Link` depuis `react-router`, et non `lucide-react`
+- [ ] Ajouter le lien du bouton « Modifier » → [15](15-edition-front.md)
+
+#### `HubListUserWaiting.tsx`
+
+- [ ] 🟠 `onReject` et `onAccept` : ajouter un paramètre qui indique le membre concerné
+- [ ] 🟠 Ajouter une `key` sur la `div` du `.map()`
+- [ ] Afficher la date de la demande pour rejoindre le foyer
+
+#### `InitialAvatar.tsx`
+
+- [ ] 🟡 Remplacer les classes de couleur reçues en props par des variantes
+- [ ] 🟡 Permettre plusieurs tailles
+
+#### `StatusCell.tsx`
+
+- [ ] 🟡 Corriger le type, ou supprimer le fichier : aucun composant ne l'utilise
+
+#### `hub.schema.ts` et API
+
+- [ ] 🟡 Définir `HubDetail` et `HubMember` avec un schéma Zod
+- [ ] 🟠 Ajouter l'`id` du membre dans l'API et dans `HubMember`, puis comparer les `id` au lieu des emails → [06](06-demandesEnAttente-api.md)
+
 ## Tests
 
 - [ ] ✅ le foyer, l'adresse et les membres sont affichés
 - [ ] ✅ copier la clé affiche une confirmation
 - [ ] ⚠️ un seul membre → invitation proposée
+
+### Composant – `HubDetailPage`, bloc des demandes en attente (`HubDetailPage.spec.tsx`), en TDD
+
+Les deux cas ⚠️ sont aussi prévus dans [08](08-demandesEnAttente-front.md) : les écrire ici, une seule fois.
+
+- [ ] ✅ administrateur du foyer et une demande en attente → bloc affiché avec l'email de la personne
+- [ ] ⚠️ simple membre et une demande en attente → bloc non affiché
+- [ ] ⚠️ administrateur du foyer et aucune demande → bloc non affiché
 - [ ] -  
 
 ## Hors périmètre

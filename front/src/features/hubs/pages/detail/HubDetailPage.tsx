@@ -1,8 +1,7 @@
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
 import { useHubDetail } from '../../hub.queries';
 import { Button } from '@/components/ui/button';
-import { Baby, CircleX, Ellipsis, Pencil, UserRoundPen } from 'lucide-react';
-import { firstLetterUppercase } from '@/helpers/utils';
+import { Baby, CircleX, Ellipsis, UserRoundPen } from 'lucide-react';
 
 import {
   Dialog,
@@ -14,14 +13,12 @@ import {
 } from '@/components/ui/dialog';
 import { InitialAvatar } from '@/components/shared/InitialAvatar';
 import { BackButton } from './components/BackButton';
-import { PageTitle } from './components/PageTitle';
 import { HubRoleBadge } from './components/HubRoleBadge';
-import { HubOwnerBadge } from './components/HubOwnerBadge';
-import { HubPrincipalBadge } from './components/HubPrincipalBadge';
 import { displayDateFrenchFormat } from '@/helpers/date';
 import {
   hubRoleSchema,
   hubStatusSchema,
+  type HubMember,
   type HubRole,
   type HubStatus,
 } from '../../hub.schema';
@@ -42,39 +39,54 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useState } from 'react';
+import { HubHeaderDetail } from './components/HubHeaderDetail';
+import { useMe } from '@/features/auth/auth.queries';
+import { HubListUserWaiting } from './components/HubListUserWaiting';
 
-// permet de récupérer les valeurs de role et de status en ajoutant la valeur Tous
+// INFO: permet de récupérer les valeurs de role et de status en ajoutant la valeur Tous
 type StatusFilter = HubStatus | 'Tous';
 type RolesFilter = HubRole | 'Tous';
 
-// on vient récupérer les valeurs pour les utiliser dans les select de filtrage
-// contient maintenant les chaîne correspondants aux valeurs issue du schema
+// INFO: on vient récupérer les valeurs pour les utiliser dans les select de filtrage
+// INFO: contient maintenant les chaîne correspondants aux valeurs issue du schema
 const STATUS_FILTER: StatusFilter[] = ['Tous', ...hubStatusSchema.options];
 const ROLE_FILTER: RolesFilter[] = ['Tous', ...hubRoleSchema.options];
 
-// const ROLE_FILTER:
-// const STATUS = [
-//   { label: 'Tous', value: 'all' },
-//   { label: 'En attente', value: 'En attente' },
-//   { label: 'Valider', value: 'Valider' },
-//   { label: 'Refuser', value: 'Refuser' },
-// ];
-//
-// const ROLES = [
-//   { label: 'Tous', value: 'all' },
-//   { label: 'Administrateur', value: 'Administrateur' },
-//   { label: 'Membre', value: 'Membre' },
-// ];
+// TODO: en faire un helper -> CF bas de page
+// const userIsOwner = (userEmail: string, members: HubMember[]) => {
+//   return members.some((member) => member.email === userEmail);
+// };
+// TODO: en faire un helper -> CF bas de page
+const userIsAdmin = (userEmail: string, members: HubMember[]) => {
+  // NOTE: find() permet de retourner le premier objet qui match avec la condition
+  const user = members.find((member) => member.email === userEmail);
+  return user.role === 'Administrateur';
+};
 
 export function HubDetailPage() {
   const { id } = useParams();
+  const { data: user } = useMe();
 
-  // useState pour le select de filtrage
+  // INFO: useState pour le select de filtrage
   const [filterStatusValue, setFilterStatusValue] =
     useState<StatusFilter>('Valider');
   const [filterRoleValue, setFilterRoleValue] = useState<RolesFilter>('Tous');
 
-  // Est ce vraiment correct ?
+  {
+    /*TODO: implémenter le refus*/
+  }
+  const handleReject = () => {
+    alert("Refuse l'utilisateur");
+  };
+
+  {
+    /*TODO: implémenter l'acceptation*/
+  }
+  const handleAccept = () => {
+    alert("Accepte l'utilisateur");
+  };
+
+  // TODO: implémenter un ErrorBundary pour catch l'erreur
   if (!id) {
     throw new Error('hub id is not found');
   }
@@ -115,66 +127,16 @@ export function HubDetailPage() {
   return (
     <div>
       <BackButton link="/hubs" />
+      <HubHeaderDetail hub={hub} />
 
-      {/* HEADER */}
-      <div className="mb-5 bg-primary-foreground p-5 rounded shadow flex items-center justify-between">
-        <div className="flex gap-x-5 items-center">
-          <InitialAvatar text={firstLetterUppercase(hub.name)} />
-
-          <div>
-            <PageTitle title={hub.name} />
-            <div className="flex gap-x-4">
-              <HubRoleBadge role={hub.role} />
-              {hub.isOwner && <HubOwnerBadge />}
-              {hub.isPrincipal && <HubPrincipalBadge />}
-            </div>
-          </div>
-        </div>
-
-        <Button>
-          <Pencil />
-          <Link to="">Modifier</Link>
-        </Button>
-      </div>
-
-      {/* TODO:" si un membre est en attente l'afficher " */}
-      {/* MEMBER WAITING */}
-      {waitingMember.length > 0 && (
-        <div className="my-4 bg-orange-100 p-5 rounded shadow border border-orange-200 flex flex-col gap-y-3">
-          {waitingMember.map((member) => (
-            // <li
-            //   className="flex justify-between items-center gap-y-5"
-            //   key={member.email}
-            // >
-            <div className="flex justify-between items-center gap-y-5 border border-orange-300 p-4 rounded-2xl">
-              <div className="flex gap-x-5 items-center">
-                <InitialAvatar
-                  text={firstLetterUppercase(member.email)}
-                  bgColor="bg-orange-200"
-                  borderColor="border border-orange-300"
-                  textColor="text-orange-500"
-                />
-                <div className="">
-                  <p className="font-bold">{member.email}</p>
-                  <p>
-                    {/*TODO: récupérer la date de demande a rejoindre le foyer*/}
-                    Demande à rejoindre le foyer depuis le{' '}
-                    <span className="font-bold">
-                      {displayDateFrenchFormat(member.addedAt)}
-                    </span>
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-x-3">
-                <Button variant="secondary">Refuser</Button>
-                <Button>Accepter</Button>
-              </div>
-            </div>
-
-            // </li>
-          ))}
-        </div>
+      {/* NOTE:  on passe deux conditions et on affiche si les deux sont valides */}
+      {/* TODO: tester affichage avec la condition */}
+      {userIsAdmin(user.email, members) && waitingMember.length > 0 && (
+        <HubListUserWaiting
+          members={waitingMember}
+          onAccept={handleAccept}
+          onReject={handleReject}
+        />
       )}
 
       {/* MAIN body */}
@@ -362,7 +324,6 @@ export function HubDetailPage() {
           </div>
         </div>
       </div>
-
       <div className="p-5 border border-destructive rounded flex justify-between items-center bg-red-100">
         {/* TODO: uniquement visible par le proprietaire */}
         <div className="">
@@ -388,3 +349,28 @@ export function HubDetailPage() {
     </div>
   );
 }
+
+// TODO: à faire à la prochaine session
+//
+// 1. HubDetailPage.tsx : supprimer userIsOwner et userIsAdmin
+//    - l'API calcule déjà ces infos pour l'utilisateur connecté : hub.role et hub.isOwner
+//    - userIsOwner est faux : retourne true pour tous les membres, pas seulement le propriétaire
+//    - userIsAdmin peut planter : find() peut retourner undefined
+//    - user.email peut planter : user vaut undefined (chargement) ou null (non connecté)
+//    - les remplacer par deux constantes, après les return anticipés :
+//        isHubAdmin        -> à partir de hub.role
+//        canReviewRequests -> admin du foyer ET au moins une demande en attente
+//    - garder useMe() uniquement pour reconnaître sa propre ligne dans la liste des membres
+//
+// 2. HubListUserWaiting.tsx : onReject et onAccept doivent indiquer quel membre est concerné
+//    - ajouter un paramètre à la signature et adapter les onClick
+//
+// 3. HubListUserWaiting.tsx : ajouter une key sur la div du .map() (idem pour la liste des membres ici)
+//
+// 4. HubHeaderDetail.tsx : importer Link depuis react-router, et non lucide-react
+//
+// 5. HubDetailPage.tsx : hors du JSX, remplacer { /* TODO */ } par // TODO: ...
+//
+// 6. Ajouter l'id du membre dans la réponse API, puis comparer les id au lieu des emails
+//    - api : hubMembersCols (hubs.repository.ts) et HubMember (hubs.model.ts)
+//    - front : HubMember (hub.schema.ts)

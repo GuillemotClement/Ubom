@@ -72,6 +72,9 @@ Contexte en 1 à 3 lignes : le problème, ce qu'on veut obtenir.
 
 - [ ] 🔴 Tâche détaillée (fichier, méthode, piège à éviter…)
 ### <Groupe facultatif>
+### TODO du code   (si le code contient des `TODO`, voir procédure E)
+#### `Composant.tsx`
+- [ ] Texte du `TODO`, reformulé clairement → [NN](NN-<sousTache>-front.md) si une autre sous-tâche porte le travail
 
 ## Tests
 
@@ -179,7 +182,15 @@ Pour chaque sous-tâche qui a une issue :
 1. **Identifier la sous-tâche** : fichier cité dans la dernière entrée du journal, ou sous-tâche « 🚧 En cours » du README de la feature.
 2. **Relever l'état des outils** (dans `api/` ou `front/` selon la feature) : `pnpm typecheck`, `pnpm lint`, `pnpm test` ; `test:int` et `test:e2e` seulement si la feature les touche et que la base de test est disponible (sinon : « non relancé »). Reporter le résultat dans le compte rendu (pas dans le fichier).
 3. **Chercher une preuve pour chaque tâche ouverte** : lecture du code (`grep`, fichier cité), présence et contenu du test attendu, erreur `tsc` / lint disparue, `git log` / `git diff`.
-4. **Classer** :
+4. **Relever les `TODO` du code** de la sous-tâche en cours :
+   - Chercher `TODO` et `FIXME` (`grep -rnE "TODO|FIXME"`) dans la page ou le module de la sous-tâche, et dans les fichiers du projet qu'il importe, à tous les niveaux (composants enfants, composants partagés, schémas, hooks). Exclure `components/ui/` et les fichiers sans rapport. Inclure les blocs de commentaires en bas de fichier.
+   - Reporter chaque `TODO` dans `### TODO du code`, à la fin de `## Tâches`, groupé par fichier : une case par action, reformulée clairement, sans numéro de ligne (il change).
+   - Un `TODO` qui demande de tester (« tester… ») est un test automatisé à écrire en TDD : le mettre dans `## Tests`, pas dans `### TODO du code`, avec le happy path (✅) et les cas limites (⚠️).
+   - Ne pas créer de doublon : comparer d'abord avec les tâches existantes, ouvertes ou réalisées. Regrouper les `TODO` identiques.
+   - Travail déjà porté par une autre sous-tâche → garder la case et ajouter le lien `→ [NN](…)`.
+   - Un `TODO` disparu du code n'est pas une preuve : vérifier que le travail est fait avant de cocher (étape 5). S'il est abandonné ou introuvable, poser la question.
+   - Ne jamais modifier ni supprimer les commentaires du code.
+5. **Classer** :
 
    | Constat | Action |
    |---|---|
@@ -189,8 +200,8 @@ Pour chaque sous-tâche qui a une issue :
    | Tâche cochée contredite par le code | Décocher, remonter dans `## Tâches`, noter la cause (commit) |
    | Aucune preuve dans un sens ou dans l'autre | Ne rien changer, poser la question dans le compte rendu |
 
-5. **Mettre à jour** le tableau d'ordre TDD du fichier et l'état de la sous-tâche dans le README de la feature ; si tout est réalisé, appliquer la procédure D (« tu la coches dans l'issue ? »). Ne jamais toucher à GitHub.
-6. **Compte rendu** court : déplacé en réalisé, remonté (régression), reformulé, questions ouvertes.
+6. **Mettre à jour** le tableau d'ordre TDD du fichier et l'état de la sous-tâche dans le README de la feature ; si tout est réalisé, appliquer la procédure D (« tu la coches dans l'issue ? »). Ne jamais toucher à GitHub.
+7. **Compte rendu** court : `TODO` du code ajoutés, déplacé en réalisé, remonté (régression), reformulé, questions ouvertes.
 
 ## À ne pas faire
 

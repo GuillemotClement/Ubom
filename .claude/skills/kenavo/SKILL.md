@@ -22,7 +22,7 @@ Une seule entrée par session. Elle sert à reprendre plus tard avec `/yo` : ell
    - `git log --oneline <dernier commit cité>..HEAD` (toute la branche courante s'il n'y a pas encore d'entrée) : ce sont les commits de cette session, **y compris ceux faits hors de Claude**.
    - `git branch --show-current` et `git status --short` : travail non commité.
    - La sous-tâche en cours dans `.docs/todo/<feature>/` (fichiers modifiés pendant la session, ou sous-tâche « 🚧 En cours » du `README.md` de la feature).
-2. **Mettre à jour la todo de la feature** d'après le code : skill `feature-todo`, procédure E (le fichier est modifié directement, sans attendre la validation du journal). Son compte rendu nourrit les sections « Fait » et « Arrêt » ; ses questions ouvertes sont posées avec le brouillon.
+2. **Mettre à jour la todo de la feature** d'après le code : skill `feature-todo`, procédure E, relevé des `TODO` du code compris (le fichier est modifié directement, sans attendre la validation du journal). Son compte rendu nourrit les sections « Fait » et « Arrêt » ; ses questions ouvertes sont posées avec le brouillon.
 3. **Relire la conversation** pour en tirer les difficultés, leur cause et leur solution, les décisions et leur raison, les questions restées ouvertes.
 4. **Demande moi ce qui est prévu pour la suite** pour ajouter des éléments pour la prochaine session (quels features travailler, etc)
 5. **Rédiger le brouillon** au format ci-dessous et le **montrer à l'utilisateur**. Afficher le brouillon, et demander s'il veut corriger ou compléter, en particulier les difficultés vécues hors de la conversation.
