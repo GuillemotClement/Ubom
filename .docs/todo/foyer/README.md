@@ -14,7 +14,7 @@
 | 4 | [demande-api](04-demande-api.md) | API | [#29](https://github.com/GuillemotClement/Ubom/issues/29) | 📋 À faire | — |
 | 5 | [rejoindre-front](05-rejoindre-front.md) | Front | [#30](https://github.com/GuillemotClement/Ubom/issues/30) | 📋 À faire | 4 |
 | 6 | [demandesEnAttente-api](06-demandesEnAttente-api.md) | API | [#22](https://github.com/GuillemotClement/Ubom/issues/22) | 📋 À faire | 4 |
-| 7 | [detail-front](07-detail-front.md) | Front | [#32](https://github.com/GuillemotClement/Ubom/issues/32) | 📋 À faire | 6, 22 |
+| 7 | [detail-front](07-detail-front.md) | Front | [#32](https://github.com/GuillemotClement/Ubom/issues/32) | 🚧 En cours | 6, 22 |
 | 8 | [demandesEnAttente-front](08-demandesEnAttente-front.md) | Front | [#22](https://github.com/GuillemotClement/Ubom/issues/22) | 📋 À faire | 6, 7 |
 | 9 | [role-api](09-role-api.md) | API | [#20](https://github.com/GuillemotClement/Ubom/issues/20) | 📋 À faire | 6 |
 | 10 | [role-front](10-role-front.md) | Front | [#20](https://github.com/GuillemotClement/Ubom/issues/20) | 📋 À faire | 7, 8, 9 |

@@ -13,7 +13,7 @@ La page détail affiche les données, mais elle ne suit ni la maquette ni la spe
 ### Appliquer la maquette « mixte »
 
 - [ ] Identité, adresse, membres et demandes en attente
-- [ ] Extraire `HubDetailHeader`, `HubPendingMembers` et `HubMemberList` de `HubDetailPage`
+- [ ] Extraire `HubMemberList` de `HubDetailPage`
 - [ ] Extraire ensuite `HubMemberRow` (une ligne et son menu), `HubInvitation` et `HubDangerZone`, dans `pages/detail/components/`
 - [ ] Déplacer l'état des filtres et les `Select` dans `HubMemberList`
 - [ ] Vue mobile à 390 px
@@ -27,12 +27,11 @@ Chargement, 404 et erreur du serveur : [22](22-erreur-front.md), [23](23-chargem
 
 ### Inviter une personne
 
-- [ ] Afficher la clé à la demande, la copier et confirmer la copie
+- [ ] Copier la clé et confirmer la copie
 
 ### Afficher les membres
 
 - [ ] Repérer le propriétaire et ma ligne
-- [ ] Compter seulement les membres validés
 - [ ] Retirer les boutons sans effet : chaque issue d'action ajoute le sien
 
 ### TODO du code
@@ -41,7 +40,7 @@ Relevé des commentaires `TODO` de `HubDetailPage` et de ses composants enfants.
 
 #### `HubDetailPage.tsx`
 
-- [ ] 🔴 Supprimer `userIsOwner` (retourne `true` pour tous les membres) et `userIsAdmin` (peut planter) : utiliser `hub.isOwner` et `hub.role`
+- [ ] 🔴 Supprimer `userIsOwner` (retourne `true` pour tous les membres) et `userIsAdmin` (peut planter) : utiliser `hub.isOwner` et `hub.role`. Le bloc des demandes est visible par un administrateur **ou** le propriétaire
 - [ ] 🔴 Ne plus lire `user.email` sans vérification : `user` peut valoir `undefined` ou `null`
 - [ ] Implémenter le refus et l'acceptation d'une demande → [08](08-demandesEnAttente-front.md)
 - [ ] Ajouter un `ErrorBoundary` pour l'erreur « hub id is not found »
@@ -49,7 +48,7 @@ Relevé des commentaires `TODO` de `HubDetailPage` et de ses composants enfants.
 - [ ] Créer `HubDisplayPending` → [23](23-chargement-front.md)
 - [ ] Créer `HubDisplayEmpty` → [24](24-introuvable-front.md)
 - [ ] Créer un composant pour chaque `Select` de filtre, avec un commentaire d'utilisation → [13](13-filtres-front.md)
-- [ ] Extraire la liste des membres dans un composant, avec une `key` sur chaque ligne
+- [ ] 🟠 Ajouter une `key` sur chaque ligne de la liste des membres
 - [ ] Afficher « Propriétaire » sur la ligne du membre : `isOwner` à ajouter dans l'API → [06](06-demandesEnAttente-api.md)
 - [ ] Afficher la date d'ajout du membre dans le foyer (nouvelle date à ajouter dans l'API)
 - [ ] Menu « … » : afficher seulement les actions permises, et adapter le menu sur sa propre ligne
@@ -82,6 +81,10 @@ Relevé des commentaires `TODO` de `HubDetailPage` et de ses composants enfants.
 
 - [ ] 🟡 Corriger le type, ou supprimer le fichier : aucun composant ne l'utilise
 
+#### `helpers/`
+
+- [ ] 🟡 `utils.ts` : corriger `firstLetterUppercase` (`TODO: fix`, problème à préciser)
+
 #### `hub.schema.ts` et API
 
 - [ ] 🟡 Définir `HubDetail` et `HubMember` avec un schéma Zod
@@ -100,6 +103,29 @@ Les deux cas ⚠️ sont aussi prévus dans [08](08-demandesEnAttente-front.md) 
 - [ ] ✅ administrateur du foyer et une demande en attente → bloc affiché avec l'email de la personne
 - [ ] ⚠️ simple membre et une demande en attente → bloc non affiché
 - [ ] ⚠️ administrateur du foyer et aucune demande → bloc non affiché
+- [ ] ⚠️ propriétaire avec le rôle « Membre » et une demande → bloc affiché
+
+### Composant – `HubDetailPage`, conditions d'affichage (`HubDetailPage.spec.tsx`), en TDD
+
+Écrire ces tests avant l'implémentation. Règles : « Actions par profil » dans `.docs/specs/foyer/detail.md`. Ils couvrent seulement l'affichage : les actions sont testées dans leur sous-tâche.
+
+- [ ] ✅ propriétaire → « Modifier » et bloc « Supprimer le foyer » affichés
+- [ ] ⚠️ simple membre ou administrateur non propriétaire → « Modifier » et bloc « Supprimer le foyer » non affichés
+- [ ] ✅ simple membre → « Afficher la clé » affiché
+- [ ] ✅ administrateur → « Modifier le rôle » et « Supprimer » dans le menu d'un autre membre
+- [ ] ⚠️ simple membre → « Modifier le rôle » et « Supprimer » non affichés
+- [ ] ⚠️ ligne du propriétaire → « Supprimer » non affiché (dépend de `isOwner`, [06](06-demandesEnAttente-api.md))
+- [ ] ✅ propriétaire → « Définir comme successeur » dans le menu d'un autre membre validé
+- [ ] ⚠️ administrateur non propriétaire → « Définir comme successeur » non affiché
+- [ ] ✅ ma propre ligne → « Quitter le foyer » affiché
+- [ ] ⚠️ ligne d'un autre membre → « Quitter le foyer » non affiché
+- [ ] ✅ propriétaire seul membre validé → bouton « Supprimer » du foyer affiché, sans message de blocage
+- [ ] ⚠️ propriétaire avec d'autres membres validés → message et « Désigner un successeur » affichés, sans bouton « Supprimer » du foyer
+
+### Unitaire – `displayDateFrenchFormat()` (`helpers/date.spec.ts`)
+
+- [ ] ✅ une date est affichée au format `jj/mm/aaaa`
+- [ ] ⚠️ date invalide → comportement à définir
 - [ ] -  
 
 ## Hors périmètre
@@ -216,8 +242,12 @@ const [status, setStatus] = useState<StatusFilter>('Valider');
 
 - [ ] Écrire le `filter()` qui gère « Tous », à la place de `acceptedMember`
 - [ ] Afficher « Validé » au lieu de `Valider` avec la prop `items` de `Select`
-- [ ] Faire le filtre des rôles avec `hubRoleSchema`
+- [ ] Appliquer le filtre des rôles à la liste (le `Select` existe, mais son choix ne filtre rien)
 
 ## Réalisé
 
 - [x] Décidé (2026-12-28) : concept « feuille » pour les états de la page, squelette de chargement reporté en v2
+- [x] En-tête extrait dans `HubHeaderDetail`, demandes en attente dans `HubListUserWaiting` (`a6ac18c`) ; noms différents de ceux prévus
+- [x] Clé d'invitation affichée à la demande, dans une fenêtre (`94ab5d5`)
+- [x] Le compteur affiche seulement les membres validés (`b7e9a85`)
+- [x] `Select` des statuts et des rôles, avec les options du schéma Zod (`493c3e5`)
