@@ -1,0 +1,49 @@
+// Formatage Zed du projet, aligné sur `pnpm format` et lint-staged.
+// Les règles restent dans front/.prettierrc, api/.prettierrc et front/eslint.config.js.
+{
+  // Valeurs par défaut de Prettier
+  "tab_size": 2,
+  "hard_tabs": false,
+  "preferred_line_length": 80,
+  "wrap_guides": [80],
+
+  // Désactivé par défaut : Markdown, JSON et YAML ne sont pas couverts par `pnpm format`
+  "format_on_save": "off",
+
+  "languages": {
+    // ESLint corrige d'abord, puis Prettier formate
+    // (l'API n'a pas ESLint : seul Prettier s'y applique)
+    "TypeScript": {
+      "format_on_save": "on",
+      "formatter": [{ "code_action": "source.fixAll.eslint" }, "prettier"],
+      "prettier": { "allowed": true }
+    },
+    "TSX": {
+      "format_on_save": "on",
+      "formatter": [{ "code_action": "source.fixAll.eslint" }, "prettier"],
+      "prettier": { "allowed": true }
+    },
+    // ESLint ne cible que les fichiers .ts et .tsx
+    "JavaScript": {
+      "format_on_save": "on",
+      "formatter": "prettier",
+      "prettier": { "allowed": true }
+    },
+    "CSS": {
+      "format_on_save": "on",
+      "formatter": "prettier",
+      "prettier": { "allowed": true }
+    }
+  },
+
+  "lsp": {
+    "eslint": {
+      "settings": {
+        // Monorepo : trouve eslint.config.js dans front/
+        "workingDirectory": { "mode": "auto" }
+      }
+    }
+  },
+
+  
+}
