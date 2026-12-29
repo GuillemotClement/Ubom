@@ -17,7 +17,7 @@ La page détail affiche les données, mais elle ne suit ni la maquette ni la spe
 - [ ] Extraire ensuite `HubMemberRow` (une ligne et son menu), `HubInvitation` et `HubDangerZone`, dans `pages/detail/components/`
 - [ ] Déplacer l'état des filtres et les `Select` dans `HubMemberList`
 - [ ] Vue mobile à 390 px
-- [ ] Libellés « Validé » et « Refusé »
+- [ ] Libellés « Validé » et « Refusé » : un `Record<HubStatus, string>` unique, à côté de `hubStatusSchema` dans `hub.schema.ts`, réutilisé par le badge et le filtre
 
 ### Gérer les états de la page
 
@@ -40,8 +40,7 @@ Relevé des commentaires `TODO` de `HubDetailPage` et de ses composants enfants.
 
 #### `HubDetailPage.tsx`
 
-- [ ] 🔴 Supprimer `userIsOwner` (retourne `true` pour tous les membres) et `userIsAdmin` (peut planter) : utiliser `hub.isOwner` et `hub.role`. Le bloc des demandes est visible par un administrateur **ou** le propriétaire
-- [ ] 🔴 Ne plus lire `user.email` sans vérification : `user` peut valoir `undefined` ou `null`
+- [ ] 🔴 Supprimer `userIsOwner` (retourne `true` pour tous les membres) et `userIsAdmin` (ne plante plus, mais dépend de `/me` et refait le travail de l'API) : utiliser `hub.isOwner` et `hub.role`. Le bloc des demandes est visible par un administrateur (`hub.role` suffit : le propriétaire est toujours administrateur). Dans le test « simple membre », passer alors `role: Membre` et `isOwner: false` à `buildHubDetail`
 - [ ] Implémenter le refus et l'acceptation d'une demande → [08](08-demandesEnAttente-front.md)
 - [ ] Ajouter un `ErrorBoundary` pour l'erreur « hub id is not found »
 - [ ] Créer `HubDisplayError` → [22](22-erreur-front.md)
@@ -92,18 +91,11 @@ Relevé des commentaires `TODO` de `HubDetailPage` et de ses composants enfants.
 
 ## Tests
 
+### Composant – `HubDetailPage`, contenu
+
 - [ ] ✅ le foyer, l'adresse et les membres sont affichés
 - [ ] ✅ copier la clé affiche une confirmation
 - [ ] ⚠️ un seul membre → invitation proposée
-
-### Composant – `HubDetailPage`, bloc des demandes en attente (`HubDetailPage.spec.tsx`), en TDD
-
-Les deux cas ⚠️ sont aussi prévus dans [08](08-demandesEnAttente-front.md) : les écrire ici, une seule fois.
-
-- [ ] ✅ administrateur du foyer et une demande en attente → bloc affiché avec l'email de la personne
-- [ ] ⚠️ simple membre et une demande en attente → bloc non affiché
-- [ ] ⚠️ administrateur du foyer et aucune demande → bloc non affiché
-- [ ] ⚠️ propriétaire avec le rôle « Membre » et une demande → bloc affiché
 
 ### Composant – `HubDetailPage`, conditions d'affichage (`HubDetailPage.spec.tsx`), en TDD
 
@@ -246,6 +238,11 @@ const [status, setStatus] = useState<StatusFilter>('Valider');
 
 ## Réalisé
 
+- [x] `user.email` n'est plus lu sans vérification, et `userIsAdmin` ne plante plus si le membre est introuvable (non commité)
+- [x] Tests du bloc des demandes en attente (non commité) : administrateur et une demande → bloc affiché avec cette personne seulement ; simple membre → masqué ; aucune demande → masqué
+- [x] `HubListUserWaiting` est une `section` nommée « Demandes en attente » (non commité)
+- [x] Factories et mocks de test (non commité) : `hub.factory.ts` et `hub.handler.ts` dans `features/hubs/test/`, `auth.factory.ts` et `auth.handler.ts` dans `features/auth/test/` ; `hub.utils.ts` supprimé. Règle : une factory vit dans le dossier `test/` de la feature qui possède le type, `src/test/` garde les outils communs
+- [x] `renderWithProviders` accepte `route` et `path`, pour les pages qui lisent un paramètre d'URL (non commité)
 - [x] Décidé (2026-12-28) : concept « feuille » pour les états de la page, squelette de chargement reporté en v2
 - [x] En-tête extrait dans `HubHeaderDetail`, demandes en attente dans `HubListUserWaiting` (`a6ac18c`) ; noms différents de ceux prévus
 - [x] Clé d'invitation affichée à la demande, dans une fenêtre (`94ab5d5`)

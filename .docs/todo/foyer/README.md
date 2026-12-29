@@ -48,6 +48,8 @@
 - Décidé (2026-12-26) : le premier foyer créé par un utilisateur devient automatiquement principal.
 - Décidé (2026-12-26) : les finitions non bloquantes d'une feature livrée vont dans #35. Une feature à faire garde ses tests dans sa propre issue. À finir avant d'afficher le foyer principal sur la page d'accueil.
 - Décidé (2026-12-28) : chaque état de page (erreur, chargement, introuvable, liste vide) a son issue (#38 à #41). La maquette « feuille » s'applique à toutes les pages.
+- Décidé (2026-12-29) : le propriétaire a toujours le rôle « Administrateur ». Pour les droits d'un administrateur, vérifier le rôle suffit.
+- Décidé (2026-12-29) : une demande en attente garde le rôle « Membre » en base. Le statut fait foi : un rôle ne donne aucun droit sans le statut « Valider ». Un rôle vide (`null`) est écarté : migration et `null` à gérer partout.
 
 ## À décider
 

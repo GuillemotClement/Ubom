@@ -13,7 +13,7 @@
 
 ### Réserver la modification au propriétaire
 
-- [ ] `HubsService.update()` : 403 au lieu de 401
+- [ ] `HubsService.update()` : 403 au lieu de 401. La condition actuelle (`role !== ADMIN && status !== VALIDER`) laisse passer un simple membre validé
 
 ## Tests
 
