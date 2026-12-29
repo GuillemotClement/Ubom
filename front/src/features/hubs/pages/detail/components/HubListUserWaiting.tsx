@@ -16,7 +16,10 @@ export function HubListUserWaiting({
   onAccept,
 }: HubListUserWaitingProps) {
   return (
-    <div className="my-4 bg-orange-100 p-5 rounded shadow border border-orange-200 flex flex-col gap-y-3">
+    <section
+      aria-label="Demandes en attente"
+      className="my-4 bg-orange-100 p-5 rounded shadow border border-orange-200 flex flex-col gap-y-3"
+    >
       {members.map((member) => (
         <div className="flex justify-between items-center gap-y-5 border border-orange-300 p-4 rounded-2xl">
           <div className="flex gap-x-5 items-center">
@@ -49,6 +52,6 @@ export function HubListUserWaiting({
           </div>
         </div>
       ))}
-    </div>
+    </section>
   );
 }

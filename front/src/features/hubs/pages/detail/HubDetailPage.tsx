@@ -57,9 +57,13 @@ const ROLE_FILTER: RolesFilter[] = ['Tous', ...hubRoleSchema.options];
 //   return members.some((member) => member.email === userEmail);
 // };
 // TODO: en faire un helper -> CF bas de page
-const userIsAdmin = (userEmail: string, members: HubMember[]) => {
+// FIXME: helper plus necessaire, le role dans HubDetail retourne le role de l'user connecter pour ce foyer
+const userIsAdmin = (userEmail: string | undefined, members: HubMember[]) => {
   // NOTE: find() permet de retourner le premier objet qui match avec la condition
   const user = members.find((member) => member.email === userEmail);
+  if (!user) {
+    return;
+  }
   return user.role === 'Administrateur';
 };
 
@@ -130,8 +134,8 @@ export function HubDetailPage() {
       <HubHeaderDetail hub={hub} />
 
       {/* NOTE:  on passe deux conditions et on affiche si les deux sont valides */}
-      {/* TODO: tester affichage avec la condition */}
-      {userIsAdmin(user.email, members) && waitingMember.length > 0 && (
+      {/* FIXME: utiliser la bonne verif -> cf commentaire au dessus du helper */}
+      {userIsAdmin(user?.email, members) && waitingMember.length > 0 && (
         <HubListUserWaiting
           members={waitingMember}
           onAccept={handleAccept}

@@ -23,10 +23,10 @@ describe('when HubListContent is rendering', () => {
         isPrincipal: false,
       });
 
-      // omo mock la response du serveur
+      // NOTE: on mock la response du serveur
       mockHubsApi([hubA, hubB]);
 
-      // on creer l'user qui viens faire les action
+      // NOTE: on creer l'user qui viens faire les action
       const user = userEvent.setup();
 
       // on fais le rendu du composant
