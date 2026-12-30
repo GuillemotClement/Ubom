@@ -6,7 +6,6 @@ import { mockHubDetailApi } from '../../test/hub.handler';
 import { renderWithProviders } from '@/test/renderwithProviders';
 import { HubDetailPage } from './HubDetailPage';
 import { within, screen } from '@testing-library/react';
-import { mockMeApi } from '@/features/auth/test/auth.handler';
 
 describe('when HubDetailPage is rendering', () => {
   describe('HubListUserWaiting', () => {
@@ -27,7 +26,6 @@ describe('when HubDetailPage is rendering', () => {
       });
 
       mockHubDetailApi(hub);
-      mockMeApi(user);
 
       // INFO: permet de passer hubId via le router
       renderWithProviders(<HubDetailPage />, {
@@ -52,6 +50,7 @@ describe('when HubDetailPage is rendering', () => {
       const user = buildUser({ email: 'user@mail.com' });
 
       const hub = buildHubDetail({
+        role: hubRoleSchema.enum.Membre,
         members: [
           buildHubMember({
             status: hubStatusSchema.enum['En attente'],
@@ -65,7 +64,6 @@ describe('when HubDetailPage is rendering', () => {
       });
 
       mockHubDetailApi(hub);
-      mockMeApi(user);
 
       renderWithProviders(<HubDetailPage />, {
         route: `/hubs/detail/${hub.id}`,
@@ -95,7 +93,6 @@ describe('when HubDetailPage is rendering', () => {
       });
 
       mockHubDetailApi(hub);
-      mockMeApi(user);
 
       renderWithProviders(<HubDetailPage />, {
         route: `/hubs/detail/${hub.id}`,

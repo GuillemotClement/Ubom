@@ -18,7 +18,6 @@ import { displayDateFrenchFormat } from '@/helpers/date';
 import {
   hubRoleSchema,
   hubStatusSchema,
-  type HubMember,
   type HubRole,
   type HubStatus,
 } from '../../hub.schema';
@@ -40,7 +39,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useState } from 'react';
 import { HubHeaderDetail } from './components/HubHeaderDetail';
-import { useMe } from '@/features/auth/auth.queries';
 import { HubListUserWaiting } from './components/HubListUserWaiting';
 
 // INFO: permet de récupérer les valeurs de role et de status en ajoutant la valeur Tous
@@ -52,24 +50,8 @@ type RolesFilter = HubRole | 'Tous';
 const STATUS_FILTER: StatusFilter[] = ['Tous', ...hubStatusSchema.options];
 const ROLE_FILTER: RolesFilter[] = ['Tous', ...hubRoleSchema.options];
 
-// TODO: en faire un helper -> CF bas de page
-// const userIsOwner = (userEmail: string, members: HubMember[]) => {
-//   return members.some((member) => member.email === userEmail);
-// };
-// TODO: en faire un helper -> CF bas de page
-// FIXME: helper plus necessaire, le role dans HubDetail retourne le role de l'user connecter pour ce foyer
-const userIsAdmin = (userEmail: string | undefined, members: HubMember[]) => {
-  // NOTE: find() permet de retourner le premier objet qui match avec la condition
-  const user = members.find((member) => member.email === userEmail);
-  if (!user) {
-    return;
-  }
-  return user.role === 'Administrateur';
-};
-
 export function HubDetailPage() {
   const { id } = useParams();
-  const { data: user } = useMe();
 
   // INFO: useState pour le select de filtrage
   const [filterStatusValue, setFilterStatusValue] =
@@ -120,28 +102,25 @@ export function HubDetailPage() {
     (member) => member.status === 'Valider',
   );
 
-  const deletedMember = hub.members.filter(
-    (member) => member.status === 'Refuser',
-  );
+  // const deletedMember = hub.members.filter(
+  //   (member) => member.status === 'Refuser',
+  // );
 
   const members = hub.members;
-
-  console.log(deletedMember);
 
   return (
     <div>
       <BackButton link="/hubs" />
       <HubHeaderDetail hub={hub} />
 
-      {/* NOTE:  on passe deux conditions et on affiche si les deux sont valides */}
-      {/* FIXME: utiliser la bonne verif -> cf commentaire au dessus du helper */}
-      {userIsAdmin(user?.email, members) && waitingMember.length > 0 && (
-        <HubListUserWaiting
-          members={waitingMember}
-          onAccept={handleAccept}
-          onReject={handleReject}
-        />
-      )}
+      {hub.role === hubRoleSchema.enum.Administrateur &&
+        waitingMember.length > 0 && (
+          <HubListUserWaiting
+            members={waitingMember}
+            onAccept={handleAccept}
+            onReject={handleReject}
+          />
+        )}
 
       {/* MAIN body */}
       <div className="mb-5 bg-primary-foreground p-5 rounded shadow">
