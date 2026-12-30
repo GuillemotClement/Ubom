@@ -13,9 +13,7 @@ La page détail affiche les données, mais elle ne suit ni la maquette ni la spe
 ### Appliquer la maquette « mixte »
 
 - [ ] Identité, adresse, membres et demandes en attente
-- [ ] Extraire `HubMemberList` de `HubDetailPage`
 - [ ] Extraire ensuite `HubMemberRow` (une ligne et son menu), `HubInvitation` et `HubDangerZone`, dans `pages/detail/components/`
-- [ ] Déplacer l'état des filtres et les `Select` dans `HubMemberList`
 - [ ] Vue mobile à 390 px
 - [ ] Libellés « Validé » et « Refusé » : un `Record<HubStatus, string>` unique, à côté de `hubStatusSchema` dans `hub.schema.ts`, réutilisé par le badge et le filtre
 
@@ -40,13 +38,24 @@ Relevé des commentaires `TODO` de `HubDetailPage` et de ses composants enfants.
 
 #### `HubDetailPage.tsx`
 
-- [ ] 🔴 Supprimer `userIsOwner` (retourne `true` pour tous les membres) et `userIsAdmin` (ne plante plus, mais dépend de `/me` et refait le travail de l'API) : utiliser `hub.isOwner` et `hub.role`. Le bloc des demandes est visible par un administrateur (`hub.role` suffit : le propriétaire est toujours administrateur). Dans le test « simple membre », passer alors `role: Membre` et `isOwner: false` à `buildHubDetail`
+- [ ] 🟡 Nettoyer le code mort : `acceptedMember` et `deletedMember` commentés, et le point 1 du bloc de commentaires en bas de fichier (`userIsOwner` et `userIsAdmin` sont supprimés)
+- [ ] 🟡 Créer un composant réutilisable pour les cadres de la page, bloc « Supprimer le foyer » compris : c'est `Panel` → [22](22-erreur-front.md)
+- [ ] 🟡 Créer un composant pour l'adresse (`HubAdressRow.tsx` existe déjà : le réutiliser ou le supprimer)
 - [ ] Implémenter le refus et l'acceptation d'une demande → [08](08-demandesEnAttente-front.md)
 - [ ] Ajouter un `ErrorBoundary` pour l'erreur « hub id is not found »
 - [ ] Créer `HubDisplayError` → [22](22-erreur-front.md)
 - [ ] Créer `HubDisplayPending` → [23](23-chargement-front.md)
 - [ ] Créer `HubDisplayEmpty` → [24](24-introuvable-front.md)
-- [ ] Créer un composant pour chaque `Select` de filtre, avec un commentaire d'utilisation → [13](13-filtres-front.md)
+- [ ] Bloc « Supprimer le foyer » : visible par le propriétaire seulement → [17](17-suppression-front.md)
+- [ ] Message « Suppression impossible » : seulement avec plusieurs membres validés → [17](17-suppression-front.md)
+- [ ] Bouton « Supprimer » : propriétaire et seul membre. Préciser le rôle du successeur dans cette condition → [17](17-suppression-front.md)
+- [ ] Bouton « Désigner un successeur » : plus d'un membre et aucun successeur désigné → [12](12-departs-front.md)
+- [ ] 🟡 Hors du JSX, remplacer `{ /* TODO */ }` par `// TODO: ...`
+
+#### `HubMemberList.tsx`
+
+- [ ] 🔴 Appliquer les filtres à la liste : aujourd'hui, tous les membres sont affichés, même refusés ou en attente → [13](13-filtres-front.md)
+- [ ] 🔴 Le compteur doit afficher seulement les membres validés (régression de `2dc56ff` : `members.length`)
 - [ ] 🟠 Ajouter une `key` sur chaque ligne de la liste des membres
 - [ ] Afficher « Propriétaire » sur la ligne du membre : `isOwner` à ajouter dans l'API → [06](06-demandesEnAttente-api.md)
 - [ ] Afficher la date d'ajout du membre dans le foyer (nouvelle date à ajouter dans l'API)
@@ -54,14 +63,17 @@ Relevé des commentaires `TODO` de `HubDetailPage` et de ses composants enfants.
 - [ ] Menu « Définir comme successeur » : visible par le propriétaire, pour un admin, avec plus d'un membre → [12](12-departs-front.md)
 - [ ] Menu « Modifier le rôle » : visible par un admin, ouvre une fenêtre → [10](10-role-front.md)
 - [ ] Menu « Quitter le foyer » : visible sur sa propre ligne ; le propriétaire désigne d'abord un successeur → [12](12-departs-front.md)
-- [ ] Bloc « Supprimer le foyer » : visible par le propriétaire seulement → [17](17-suppression-front.md)
-- [ ] Message « Suppression impossible » : seulement avec plusieurs membres validés → [17](17-suppression-front.md)
-- [ ] Bouton « Supprimer » : propriétaire et seul membre. Préciser le rôle du successeur dans cette condition → [17](17-suppression-front.md)
-- [ ] Bouton « Désigner un successeur » : plus d'un membre et aucun successeur désigné → [12](12-departs-front.md)
-- [ ] 🟡 Hors du JSX, remplacer `{ /* TODO */ }` par `// TODO: ...`
+- [ ] Menu « Supprimer le membre » : visible par un admin, sur la ligne d'un autre membre
+- [ ] 🟡 Créer un composant réutilisable pour les menus
+- [ ] 🟡 Deux `HubRoleBadge` existent (`list/` et `detail/`), avec un style différent : en garder un seul, dans `features/hubs/components/`
+
+#### `FilterSelect.tsx`
+
+- [ ] 🟠 Remplacer `aria-label="Status"` par `aria-label={label}` : le filtre des rôles est annoncé « Status », et les tests ne peuvent pas distinguer les deux filtres
 
 #### `HubHeaderDetail.tsx`
 
+- [ ] 🔴 Corriger le bouton « Modifier » (`FIXME`) : cause probable, l'import de `Link` ci-dessous
 - [ ] 🔴 Importer `Link` depuis `react-router`, et non `lucide-react`
 - [ ] Ajouter le lien du bouton « Modifier » → [15](15-edition-front.md)
 
@@ -113,6 +125,11 @@ Relevé des commentaires `TODO` de `HubDetailPage` et de ses composants enfants.
 - [ ] ⚠️ ligne d'un autre membre → « Quitter le foyer » non affiché
 - [ ] ✅ propriétaire seul membre validé → bouton « Supprimer » du foyer affiché, sans message de blocage
 - [ ] ⚠️ propriétaire avec d'autres membres validés → message et « Désigner un successeur » affichés, sans bouton « Supprimer » du foyer
+
+### Composant – `HubDetailPage`, intégration de la liste
+
+- [ ] ✅ les membres reçus de l'API sont affichés (un seul test : les filtres se testent dans `HubMemberList.spec.tsx`, voir [13](13-filtres-front.md))
+- [ ] ⚠️ test « simple membre » : ajouter `isOwner: false`, car la factory met `true` par défaut
 
 ### Unitaire – `displayDateFrenchFormat()` (`helpers/date.spec.ts`)
 
@@ -232,19 +249,21 @@ const [status, setStatus] = useState<StatusFilter>('Valider');
 
 ### À trouver
 
-- [ ] Écrire le `filter()` qui gère « Tous », à la place de `acceptedMember`
+- [ ] Écrire le `filter()` qui gère « Tous », pour le statut et pour le rôle, dans `HubMemberList` → [13](13-filtres-front.md)
 - [ ] Afficher « Validé » au lieu de `Valider` avec la prop `items` de `Select`
-- [ ] Appliquer le filtre des rôles à la liste (le `Select` existe, mais son choix ne filtre rien)
 
 ## Réalisé
 
-- [x] `user.email` n'est plus lu sans vérification, et `userIsAdmin` ne plante plus si le membre est introuvable (non commité)
-- [x] Tests du bloc des demandes en attente (non commité) : administrateur et une demande → bloc affiché avec cette personne seulement ; simple membre → masqué ; aucune demande → masqué
-- [x] `HubListUserWaiting` est une `section` nommée « Demandes en attente » (non commité)
-- [x] Factories et mocks de test (non commité) : `hub.factory.ts` et `hub.handler.ts` dans `features/hubs/test/`, `auth.factory.ts` et `auth.handler.ts` dans `features/auth/test/` ; `hub.utils.ts` supprimé. Règle : une factory vit dans le dossier `test/` de la feature qui possède le type, `src/test/` garde les outils communs
-- [x] `renderWithProviders` accepte `route` et `path`, pour les pages qui lisent un paramètre d'URL (non commité)
+- [x] Bloc des demandes : `hub.role` remplace `userIsAdmin`, `userIsOwner` et `useMe()` supprimés ; test « simple membre » avec `role: Membre` (`e43bc53`)
+- [x] `HubMemberList` extrait : il reçoit `members` et garde l'état des filtres (`2dc56ff`)
+- [x] `FilterSelect` : un seul composant générique (`T extends string`) au lieu d'un composant par filtre, avec des commentaires d'utilisation (`2dc56ff`)
+- [x] `"strict": true` dans `tsconfig.app.json` et `tsconfig.node.json` : Zed (TypeScript 5.9) et le projet (6.0) vérifient les mêmes règles (`2dc56ff`)
+- [x] `user.email` n'est plus lu sans vérification, et `userIsAdmin` ne plante plus si le membre est introuvable (`ec334d7`)
+- [x] Tests du bloc des demandes en attente (`ec334d7`) : administrateur et une demande → bloc affiché avec cette personne seulement ; simple membre → masqué ; aucune demande → masqué
+- [x] `HubListUserWaiting` est une `section` nommée « Demandes en attente » (`ec334d7`)
+- [x] Factories et mocks de test (`ec334d7`) : `hub.factory.ts` et `hub.handler.ts` dans `features/hubs/test/`, `auth.factory.ts` et `auth.handler.ts` dans `features/auth/test/` ; `hub.utils.ts` supprimé. Règle : une factory vit dans le dossier `test/` de la feature qui possède le type, `src/test/` garde les outils communs
+- [x] `renderWithProviders` accepte `route` et `path`, pour les pages qui lisent un paramètre d'URL (`ec334d7`)
 - [x] Décidé (2026-12-28) : concept « feuille » pour les états de la page, squelette de chargement reporté en v2
 - [x] En-tête extrait dans `HubHeaderDetail`, demandes en attente dans `HubListUserWaiting` (`a6ac18c`) ; noms différents de ceux prévus
 - [x] Clé d'invitation affichée à la demande, dans une fenêtre (`94ab5d5`)
-- [x] Le compteur affiche seulement les membres validés (`b7e9a85`)
 - [x] `Select` des statuts et des rôles, avec les options du schéma Zod (`493c3e5`)

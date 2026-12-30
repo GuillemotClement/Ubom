@@ -50,6 +50,7 @@
 - Décidé (2026-12-28) : chaque état de page (erreur, chargement, introuvable, liste vide) a son issue (#38 à #41). La maquette « feuille » s'applique à toutes les pages.
 - Décidé (2026-12-29) : le propriétaire a toujours le rôle « Administrateur ». Pour les droits d'un administrateur, vérifier le rôle suffit.
 - Décidé (2026-12-29) : une demande en attente garde le rôle « Membre » en base. Le statut fait foi : un rôle ne donne aucun droit sans le statut « Valider ». Un rôle vide (`null`) est écarté : migration et `null` à gérer partout.
+- Décidé (2026-12-30) : #32 se limite à la refacto de la page détail en composants, sans changer son comportement. Les fonctionnalités (filtres, actions sur les membres, suppression…) se font ensuite, chacune dans son issue.
 
 ## À décider
 
