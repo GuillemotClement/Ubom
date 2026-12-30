@@ -27,6 +27,7 @@ export function HubHeaderDetail({ hub }: HubHeaderDetailProps) {
         </div>
       </div>
 
+      {/*FIXME: bug sur les boutons*/}
       <Button>
         <Pencil />
         {/*TODO: ajouter le lien */}
