@@ -6,7 +6,8 @@ import { renderWithProviders } from '@/test/renderwithProviders';
 import { server } from '@/test/server';
 import { delay, http, HttpResponse } from 'msw';
 import { HubListContent } from './HubListContent';
-import { buildHub, HUBS_URL, mockHubsApi } from '@/features/hubs/hub.utils';
+import { buildHub } from '@/features/hubs/test/hub.factory';
+import { HUBS_URL, mockHubsApi } from '@/features/hubs/test/hub.handler';
 
 describe('when HubListContent is rendering', () => {
   describe('when request to set hub principal', () => {
@@ -23,10 +24,10 @@ describe('when HubListContent is rendering', () => {
         isPrincipal: false,
       });
 
-      // omo mock la response du serveur
+      // NOTE: on mock la response du serveur
       mockHubsApi([hubA, hubB]);
 
-      // on creer l'user qui viens faire les action
+      // NOTE: on creer l'user qui viens faire les action
       const user = userEvent.setup();
 
       // on fais le rendu du composant

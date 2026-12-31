@@ -41,7 +41,7 @@ export const createHubSchema = z.object({
 export type Hub = z.infer<typeof hubSchema>;
 export type CreateHubDto = z.infer<typeof createHubSchema>;
 
-interface HubMember {
+export interface HubMember {
   email: string;
   addedAt: Date;
   updatedAt: Date;

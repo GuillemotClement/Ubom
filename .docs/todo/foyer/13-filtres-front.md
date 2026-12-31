@@ -8,6 +8,8 @@ Le détail du foyer renvoie déjà tous les membres visibles. Le filtre se fait 
 
 ### Ajouter les filtres par statut et par rôle
 
+- [ ] Appliquer les filtres à la liste dans `HubMemberList` : les `Select` existent (`FilterSelect`), mais leur choix ne filtre rien. Guide : [07-detail-front](07-detail-front.md)
+- [ ] Au départ : seulement les membres validés, avec tous les rôles
 - [ ] Les deux filtres se combinent
 - [ ] Le filtre par statut est utile seulement à un administrateur ou au propriétaire
 
@@ -17,6 +19,9 @@ Le détail du foyer renvoie déjà tous les membres visibles. Le filtre se fait 
 
 ## Tests
 
+Dans `HubMemberList.spec.tsx` (cas déjà préparés avec `it.todo`).
+
+- [ ] ✅ au départ → seulement les membres validés, avec tous les rôles
 - [ ] ✅ filtre par statut
 - [ ] ✅ filtre par rôle
 - [ ] ✅ les deux filtres ensemble

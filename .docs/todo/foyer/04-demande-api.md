@@ -19,8 +19,12 @@
 ### Traiter les demandes répétées
 
 - [ ] Demande en attente ou membre validé → 409
-- [ ] Demande refusée → la même ligne repasse à « En attente »
+- [ ] Demande refusée → la même ligne repasse à « En attente », et le rôle à « Membre » (sinon un ancien administrateur le retrouve)
 - [ ] Convertir la violation d'unicité en 409, pour deux demandes simultanées
+
+### Rôle d'une demande en attente
+
+- [ ] 🟡 Retirer le `FIXME` de `HubsService.requestToJoin()` : le rôle « Membre » est voulu (décision du 2026-12-29)
 
 ### Ne plus montrer l'e-mail du propriétaire
 
@@ -30,7 +34,7 @@
 ## Tests
 
 - [ ] ✅ demande valide → ligne « Membre », « En attente », `isOwner` à `false`
-- [ ] ✅ demande refusée puis renouvelée → même ligne, « En attente »
+- [ ] ✅ demande refusée puis renouvelée → même ligne, « En attente », rôle « Membre »
 - [ ] ✅ recherche par clé → nom et nombre de membres validés, sans e-mail
 - [ ] ⚠️ foyer inconnu → 404
 - [ ] ⚠️ UUID invalide → 400
