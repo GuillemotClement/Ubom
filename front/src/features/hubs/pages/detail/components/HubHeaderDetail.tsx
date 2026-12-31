@@ -3,9 +3,10 @@ import { HubRoleBadge } from './HubRoleBadge';
 import { HubOwnerBadge } from './HubOwnerBadge';
 import { HubPrincipalBadge } from './HubPrincipalBadge';
 import { Button } from '@/components/ui/button';
-import { Link, Pencil } from 'lucide-react';
 import { InitialAvatar } from '@/components/shared/InitialAvatar';
 import { firstLetterUppercase } from '@/helpers/utils';
+import { Pencil } from 'lucide-react';
+import { Link } from 'react-router';
 
 type HubHeaderDetailProps = {
   hub: HubDetail;
@@ -27,7 +28,6 @@ export function HubHeaderDetail({ hub }: HubHeaderDetailProps) {
         </div>
       </div>
 
-      {/*FIXME: bug sur les boutons*/}
       <Button>
         <Pencil />
         {/*TODO: ajouter le lien */}

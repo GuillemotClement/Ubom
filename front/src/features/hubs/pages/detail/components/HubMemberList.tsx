@@ -35,14 +35,19 @@ const ROLE_FILTER: RolesFilter[] = ['Tous', ...hubRoleSchema.options];
 
 export function HubMemberList({ members }: HubMemberListProps) {
   // TODO: implémenter le filtrage
-  const [filterStatusValue, setFilterStatusValue] =
-    useState<StatusFilter>('Valider');
+  const [filterStatusValue, setFilterStatusValue] = useState<StatusFilter>(
+    hubStatusSchema.enum.Valider,
+  );
   const [filterRoleValue, setFilterRoleValue] = useState<RolesFilter>('Tous');
 
+  const validateMember = members.filter(
+    (member) => member.status === hubStatusSchema.enum.Valider,
+  );
+
   return (
-    <div className="p-5 border flex-2">
+    <div className="p-5 border flex-2 rounded">
       <div className="flex justify-between items-center">
-        <p className="font-bold">{members.length} membre(s)</p>
+        <p className="font-bold">{validateMember.length} membre(s)</p>
 
         <div className="flex gap-x-5 items-center ">
           <FilterSelect
@@ -66,8 +71,8 @@ export function HubMemberList({ members }: HubMemberListProps) {
       <div className=" flex flex-col gap-y-4 my-5">
         {/* Par defaut, uniquement les membres valider du groupe */}
         {/*TODO: creer un composant pour display les membre */}
-        {members.map((member) => (
-          <div className="flex justify-between items-center">
+        {validateMember.map((member) => (
+          <div className="flex justify-between items-center" key={member.email}>
             <div className="flex gap-x-4 items-center">
               <InitialAvatar text={member.email} />
               <div className="">

@@ -40,7 +40,7 @@ export function FilterSelect<T extends string>({
       // INFO: le Select peut envoyer null, on l'ignore : le parent reçoit toujours un T
       onValueChange={(newValue) => newValue && onValueChange(newValue)}
     >
-      <SelectTrigger className="w-full max-w-48" aria-label="Status">
+      <SelectTrigger className="w-full max-w-48" aria-label={label}>
         <SelectValue placeholder={label} />
       </SelectTrigger>
       <SelectContent>

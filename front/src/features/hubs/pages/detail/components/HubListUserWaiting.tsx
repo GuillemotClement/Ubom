@@ -1,6 +1,6 @@
 import { InitialAvatar } from '@/components/shared/InitialAvatar';
 import { Button } from '@/components/ui/button';
-import type { HubMember } from '@/features/hubs/hub.schema';
+import { type HubMember } from '@/features/hubs/hub.schema';
 import { displayDateFrenchFormat } from '@/helpers/date';
 import { firstLetterUppercase } from '@/helpers/utils';
 
@@ -21,7 +21,10 @@ export function HubListUserWaiting({
       className="my-4 bg-orange-100 p-5 rounded shadow border border-orange-200 flex flex-col gap-y-3"
     >
       {members.map((member) => (
-        <div className="flex justify-between items-center gap-y-5 border border-orange-300 p-4 rounded-2xl">
+        <div
+          className="flex justify-between items-center gap-y-5 border border-orange-300 p-4 rounded-2xl"
+          key={member.email}
+        >
           <div className="flex gap-x-5 items-center">
             {/*TODO: corriger le composant pour utiliser des variants au lieu de passer toutes les classes + taille*/}
             <InitialAvatar
