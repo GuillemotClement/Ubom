@@ -26,7 +26,7 @@ Un foyer introuvable ou interdit affiche la même erreur qu'une panne du serveur
 
 ## Tests
 
-- [ ] ✅ 404 → message « Ce foyer n'existe pas ou tu n'y as pas accès »
+- [ ] ✅ 404 → message « Ce foyer n'existe pas ou vous n'y avez pas accès »
 - [ ] ✅ « Voir mes foyers » mène à `/hubs`
 - [ ] ⚠️ 404 → pas de bouton « Réessayer », et une seule requête envoyée
 - [ ] ⚠️ identifiant invalide dans l'URL → même message

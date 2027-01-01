@@ -26,3 +26,12 @@ export const mockHubDetailApi = (hubDetail: HubDetail) => {
     http.get(`${HUBS_URL}/${hubDetail.id}`, () => HttpResponse.json(hubDetail)),
   );
 };
+
+export const mockHubDetailFailedApi = (hubDetail: HubDetail) => {
+  server.use(
+    http.get(
+      `${HUBS_URL}/${hubDetail.id}`,
+      () => new HttpResponse(null, { status: 500 }),
+    ),
+  );
+};
