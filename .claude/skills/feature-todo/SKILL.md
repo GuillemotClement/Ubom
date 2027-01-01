@@ -20,6 +20,7 @@ description: Suivi des features de Korrweb Dashboard entre les issues GitHub et 
 ```
 .docs/todo/
 ├── roadmap.md              # ordre des features et de leurs sous-tâches, backlog
+├── dependances.md          # arbre des dépendances entre sous-tâches
 ├── <feature>/              # un dossier par feature, nom en minuscules (ex. auth, projets, chore)
 │   ├── README.md           # but, issue parente, sous-tâches (ordre + état), décisions, conventions
 │   ├── NN-<sousTache>-api.md   # une sous-tâche = une issue = une PR, un seul côté (ex. 01-signIn-api.md)
@@ -29,7 +30,7 @@ description: Suivi des features de Korrweb Dashboard entre les issues GitHub et 
 ```
 
 - Nom d'une sous-tâche : numéro sur deux chiffres = **sa position dans le tableau du README**, puis `camelCase` + suffixe de côté (`-api`, `-front`), ex. `01-signIn-api.md`, `05-session-front.md`. Sans suffixe seulement si elle n'a pas de côté (ex. `chore/03-vitrine.md`).
-- L'ordre change dans le README → renommer les fichiers concernés (`git mv`) et mettre à jour tous les liens (README, roadmap, autres sous-tâches, `AGENTS.md`) dans le même commit. Une nouvelle sous-tâche insérée décale les numéros suivants.
+- L'ordre change dans le README → renommer les fichiers concernés (`git mv`) et mettre à jour tous les liens (README, roadmap, autres sous-tâches, `TODO.md`, `AGENTS.md`) et `dependances.md` (numéros et liens) dans le même commit. Une nouvelle sous-tâche insérée décale les numéros suivants.
 - Une sous-tâche déplacée dans `done/` garde son numéro (il dit dans quel ordre elle a été faite) ; le numéro peut alors réapparaître dans le dossier actif : c'est voulu.
 - `chore/` regroupe ce qui n'est pas une feature produit (outillage, infra de dev, suivi, vitrine).
 - Une issue qui couvre API **et** front se scinde en deux fichiers au moment de la cadrer.
@@ -98,7 +99,7 @@ Règles :
 - Une tâche cochée que le code contredit (régression) **remonte** dans `## Tâches`, décochée, avec la cause.
 - Priorités facultatives : 🔴 bloquant · 🟠 important · 🟡 qualité. Tests : ✅ happy path · ⚠️ cas limite.
 - Le tableau d'ordre TDD n'est utile que pour une sous-tâche qui traverse plusieurs couches.
-- Sous-tâche terminée (PR mergée) : `git mv` dans `<feature>/done/`, liens mis à jour, ✅ dans le README.
+- Sous-tâche terminée (PR mergée) : `git mv` dans `<feature>/done/`, liens mis à jour, ✅ dans le README, ligne retirée de `dependances.md`.
 
 ## Format de `roadmap.md`
 
@@ -107,6 +108,27 @@ Règles :
 3. Sections « À cadrer », « Backlog », « Terminées » (avec la date de fermeture).
 
 États : `📋 À faire` · `🚧 En cours` · `✅ Terminée` · `⏸️ En pause`.
+
+## Format de `dependances.md`
+
+Une section par feature, avec un arbre en **liste imbriquée** (deux espaces par niveau), pas dans un bloc de code : les liens n'y sont pas cliquables. Une ligne par sous-tâche : case à cocher, lien vers son fichier, puis lien vers l'issue (ou « à créer »).
+
+```markdown
+- [ ] [06 demandesEnAttente-api](foyer/06-demandesEnAttente-api.md) · [#22](url)
+  - [ ] [07 detail-front](foyer/07-detail-front.md) · [#32](url) (aussi : [22](foyer/22-erreur-front.md))
+- [ ] [22 erreur-front](foyer/22-erreur-front.md) · [#38](url)
+  - [ ] [23 chargement-front](foyer/23-chargement-front.md) · [#39](url)
+```
+
+- **Liens** : chemins relatifs à `.docs/todo/`. Chaque numéro cité dans « aussi » a aussi son lien. Un fichier renommé ou déplacé → corriger ses liens ici.
+- **Source** : la colonne « Dépend de » du README de la feature. L'arbre la recopie. En cas d'écart, corriger l'arbre. Si l'en-tête de la sous-tâche contredit le README, poser la question.
+- **Sens** : une sous-tâche est placée sous celle dont elle dépend. Sans dépendance ouverte, elle est au premier niveau.
+- **Plusieurs dépendances** : la sous-tâche apparaît une seule fois, sous sa dépendance la plus profonde (à égalité, le plus grand numéro). Les autres s'écrivent `(aussi : [NN](…))`, sauf si elles sont déjà au-dessus d'elle dans la même branche.
+- **Autre feature** : `(aussi : [<feature>/NN](…))`. Les dépendances entre features vont dans la section « Entre features ».
+- **Case cochée** : c'est l'utilisateur qui la coche, pour dire « cette sous-tâche est finie ». Ne jamais la cocher soi-même. Elle est traitée à la procédure E, étape 7.
+- **Sous-tâche terminée** : une fois traitée, la retirer, et remonter celles qui en dépendaient.
+- **Pas d'autre état** dans l'arbre (« 🚧 En cours », etc.) : il est dans le README.
+- **Cycle** (A dépend de B, et B de A) : ne pas trancher, poser la question.
 
 ## Format d'une issue
 
@@ -142,11 +164,20 @@ Lien vers la todo, en bas de l'issue : `Todo détaillée : .docs/todo/<feature>/
 4. Après validation seulement : `gh issue create --title "…" --body-file <fichier>` (fichier temporaire dans le scratchpad).
 5. Créer ou compléter `.docs/todo/<feature>/NN-<sousTache>.md` (format minimal, numéro = position dans le README) : tâches détaillées, tests en cases à cocher ; ajouter la ligne de la sous-tâche dans le README de la feature.
 6. Mettre à jour `roadmap.md` : position, issue, dépendances. Si l'ordre n'est pas évident, demander où placer la feature ou la sous-tâche.
-7. Donner le nom de la branche, avec le numéro reçu de GitHub, et la commande pour la créer depuis `dev`. Ne pas créer la branche sans demande.
+7. **Ajouter la référence de l'issue dans la todo**, dès que GitHub a donné son numéro, sous la forme `[#n](url)`. Remplacer « à créer » partout :
+   - l'en-tête `**Issue**` du fichier de la sous-tâche ;
+   - la colonne « Issue » du README de la feature ;
+   - la ligne de la sous-tâche dans `roadmap.md` ;
+   - sa ligne dans `dependances.md`, placée selon ses dépendances.
+
+   Contrôle : `grep -rn "#<n>" .docs/todo` doit trouver ces quatre fichiers.
+8. Donner le nom de la branche, avec le numéro reçu de GitHub, et la commande pour la créer depuis `dev`. Ne pas créer la branche sans demande.
+
+**Issue créée hors de cette procédure** (par l'utilisateur, sur GitHub) : appliquer les étapes 5 à 7. Si elle couvre seulement une tâche d'une sous-tâche existante, ne pas créer de fichier : ajouter `→ [#n](url)` à la fin de cette tâche, et la référence dans l'en-tête, le README, la roadmap et l'arbre.
 
 ### B. Mettre à jour la todo après une discussion
 
-Quand une solution est discutée (règle de `AGENTS.md`) : ajouter les tâches dans le fichier de la sous-tâche concernée, et la décision dans le README de la feature. Si elles ne rentrent dans aucune sous-tâche existante, **demander** s'il faut en créer une (et donc une issue) plutôt que d'en inventer une.
+Quand une solution est discutée (règle de `AGENTS.md`) : ajouter les tâches dans le fichier de la sous-tâche concernée, et la décision dans le README de la feature. Si elles ne rentrent dans aucune sous-tâche existante, **demander** s'il faut en créer une (et donc une issue) plutôt que d'en inventer une. Si une dépendance change : README de la feature, en-tête de la sous-tâche et `dependances.md`.
 
 ### C. Synchroniser
 
@@ -161,8 +192,9 @@ Pour chaque sous-tâche qui a une issue :
 1. Lire les cases de la section `## Étapes` de l'issue.
 2. Comparer avec le fichier de la sous-tâche : chaque étape de l'issue doit correspondre à une tâche (ou à un `### groupe`) de `## Tâches` ou de `## Réalisé`.
 3. Reporter dans le fichier ce que l'issue dit (GitHub fait foi), puis l'état dans le README de la feature (issue fermée → ✅, fichier déplacé dans `done/`) et la date de synchro de la roadmap.
-4. Lister les issues ouvertes absentes de la roadmap.
-5. Faire un **compte rendu** : ce qui a changé, et les divergences en questions.
+4. Lister les issues ouvertes absentes de la roadmap, et proposer où ajouter leur référence (procédure A, « Issue créée hors de cette procédure »).
+5. Comparer `dependances.md` avec la colonne « Dépend de » des README, corriger l'arbre, et traiter ses cases cochées (procédure E, étape 7).
+6. Faire un **compte rendu** : ce qui a changé, et les divergences en questions.
 
 ### D. Divergences : poser la question
 
@@ -201,7 +233,10 @@ Pour chaque sous-tâche qui a une issue :
    | Aucune preuve dans un sens ou dans l'autre | Ne rien changer, poser la question dans le compte rendu |
 
 6. **Mettre à jour** le tableau d'ordre TDD du fichier et l'état de la sous-tâche dans le README de la feature ; si tout est réalisé, appliquer la procédure D (« tu la coches dans l'issue ? »). Ne jamais toucher à GitHub.
-7. **Compte rendu** court : `TODO` du code ajoutés, déplacé en réalisé, remonté (régression), reformulé, questions ouvertes.
+7. **Traiter les cases cochées de `dependances.md`** (`grep -n "\[x\]" .docs/todo/dependances.md`). Pour chacune, vérifier les tâches ouvertes du fichier et l'état de l'issue (`gh issue view <n> --json state`) :
+   - Aucune tâche ouverte et issue fermée → sous-tâche terminée : ✅ dans le README, `git mv` dans `done/`, liens mis à jour, ligne retirée de l'arbre.
+   - Tâches encore ouvertes, issue ouverte ou « à créer » → garder la ligne cochée, ne rien déplacer, et poser la question (procédure D).
+8. **Compte rendu** court : `TODO` du code ajoutés, déplacé en réalisé, remonté (régression), reformulé, questions ouvertes.
 
 ## À ne pas faire
 
@@ -211,4 +246,4 @@ Pour chaque sous-tâche qui a une issue :
 - Cocher une tâche sans preuve dans le code, les tests ou les outils.
 - Recopier le détail des sous-tâches dans l'issue.
 - Créer un dossier ou un fichier de todo pour une idée non cadrée : elle reste dans la section « À cadrer » de la roadmap.
-- Écrire l'état d'une sous-tâche ailleurs que dans le README de sa feature.
+- Écrire l'état d'une sous-tâche ailleurs que dans le README de sa feature (seule exception : la case cochée par l'utilisateur dans `dependances.md`).

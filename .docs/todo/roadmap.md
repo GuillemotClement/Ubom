@@ -11,6 +11,8 @@ Dernière synchronisation avec GitHub : 2026-12-26 (issues #16 à #35).
 
 ## Sous-tâches
 
+Qui dépend de quoi : [dependances.md](dependances.md).
+
 ### Chore
 
 6. [nommageComposants-front](chore/06-nommageComposants-front.md) · [#34](https://github.com/GuillemotClement/Ubom/issues/34)
@@ -39,7 +41,7 @@ Dernière synchronisation avec GitHub : 2026-12-26 (issues #16 à #35).
 22. [erreur-front](foyer/22-erreur-front.md) · [#38](https://github.com/GuillemotClement/Ubom/issues/38)
 23. [chargement-front](foyer/23-chargement-front.md) · [#39](https://github.com/GuillemotClement/Ubom/issues/39)
 24. [introuvable-front](foyer/24-introuvable-front.md) · [#40](https://github.com/GuillemotClement/Ubom/issues/40)
-25. [listeVide-front](foyer/25-listeVide-front.md) · [#41](https://github.com/GuillemotClement/Ubom/issues/41)
+25. [listeVide-front](foyer/25-listeVide-front.md) · [#41](https://github.com/GuillemotClement/Ubom/issues/41), [#44](https://github.com/GuillemotClement/Ubom/issues/44), [#45](https://github.com/GuillemotClement/Ubom/issues/45)
 
 ## À cadrer
 

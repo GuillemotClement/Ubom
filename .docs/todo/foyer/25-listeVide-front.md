@@ -2,7 +2,7 @@
 
 Un utilisateur sans foyer voit un texte provisoire. Lui proposer de créer ou de rejoindre un foyer.
 
-- **Issue** : [#41](https://github.com/GuillemotClement/Ubom/issues/41) · **Dépend de** : [22-erreur-front](22-erreur-front.md) · **Feature** : [Foyer](README.md)
+- **Issue** : [#41](https://github.com/GuillemotClement/Ubom/issues/41), [#44](https://github.com/GuillemotClement/Ubom/issues/44), [#45](https://github.com/GuillemotClement/Ubom/issues/45) · **Dépend de** : [22-erreur-front](22-erreur-front.md) · **Feature** : [Foyer](README.md)
 
 ## Maquette
 
@@ -16,7 +16,8 @@ Un utilisateur sans foyer voit un texte provisoire. Lui proposer de créer ou de
 
 ### Proposer de créer ou de rejoindre un foyer
 
-- [ ] Lien vers `/hubs/new` et ouverture de `HubJoinDialog`
+- [ ] « Créer un foyer » : lien vers `/hubs/new` → [#45](https://github.com/GuillemotClement/Ubom/issues/45)
+- [ ] « Rejoindre un foyer » : ouverture de `HubJoinDialog` → [#44](https://github.com/GuillemotClement/Ubom/issues/44)
 
 ### Masquer les boutons de l'en-tête quand la liste est vide
 

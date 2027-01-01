@@ -32,7 +32,7 @@
 | 22 | [erreur-front](22-erreur-front.md) | Front | [#38](https://github.com/GuillemotClement/Ubom/issues/38) | 📋 À faire | — |
 | 23 | [chargement-front](23-chargement-front.md) | Front | [#39](https://github.com/GuillemotClement/Ubom/issues/39) | 📋 À faire | 22 |
 | 24 | [introuvable-front](24-introuvable-front.md) | Front | [#40](https://github.com/GuillemotClement/Ubom/issues/40) | 📋 À faire | 22 |
-| 25 | [listeVide-front](25-listeVide-front.md) | Front | [#41](https://github.com/GuillemotClement/Ubom/issues/41) | 📋 À faire | 22 |
+| 25 | [listeVide-front](25-listeVide-front.md) | Front | [#41](https://github.com/GuillemotClement/Ubom/issues/41), [#44](https://github.com/GuillemotClement/Ubom/issues/44), [#45](https://github.com/GuillemotClement/Ubom/issues/45) | 📋 À faire | 22 |
 
 États : 📋 À faire · 🚧 En cours · ✅ Terminée · ⏸️ En pause.
 
