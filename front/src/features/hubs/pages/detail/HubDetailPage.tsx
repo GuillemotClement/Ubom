@@ -9,6 +9,7 @@ import { HubAdress } from './components/HubAdress';
 import { HubInvitationKey } from './components/HubInvitationKey';
 import { HubDelete } from './components/HubDelete';
 import { ErrorState } from '@/components/shared/ErrorState';
+import { LoadingState } from '@/components/shared/LoadingState';
 
 export function HubDetailPage() {
   const { id } = useParams();
@@ -42,9 +43,8 @@ export function HubDetailPage() {
     return <ErrorState refetch={refetch} error={error} />;
   }
 
-  // TODO: créer un composant HubDisplayPending
   if (isPending) {
-    return <div className="">Chargement des données</div>;
+    return <LoadingState />;
   }
 
   // TODO: créer un composant HubDisplayEmpty
@@ -72,7 +72,7 @@ export function HubDetailPage() {
 
       <div className="mb-5 bg-primary-foreground p-5 rounded shadow">
         <div className="flex mb-5 gap-x-4 rounded">
-          <HubMemberList members={hub.members} />
+          <HubMemberList members={hub.members} isOwner={hub.isOwner} />
           <div className="flex-1 flex flex-col gap-y-4">
             {/* ADRESSE */}
             <HubAdress hub={hub} />

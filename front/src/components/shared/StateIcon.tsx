@@ -3,12 +3,13 @@ import { cn } from 'cn';
 import type { ComponentProps } from 'react';
 
 const stateIconVariants = cva(
-  'border size-16 rounded-xl flex items-center justify-center',
+  'size-16 rounded-xl flex items-center justify-center',
   {
     variants: {
       variant: {
-        default: 'bg-card',
-        destructive: 'border-red-500 bg-red-50 text-red-500',
+        'no-border': 'bg-card',
+        default: 'bg-card border',
+        destructive: 'border border-red-500 bg-red-50 text-red-500',
       },
     },
     defaultVariants: {

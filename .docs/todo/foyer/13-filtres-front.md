@@ -9,6 +9,8 @@ Le détail du foyer renvoie déjà tous les membres visibles. Le filtre se fait 
 ### Ajouter les filtres par statut et par rôle
 
 - [ ] Appliquer les filtres à la liste dans `HubMemberList` : les `Select` existent (`FilterSelect`), mais leur choix ne filtre rien. Guide : [07-detail-front](07-detail-front.md)
+- [x] Calculer la liste filtrée pendant le rendu, et retirer le state `listMembers` : une copie de `members` ne suit pas les nouvelles données de l'API
+- [x] Retirer `handleRoleFilterValue` et `handleStatusFilterValue` : `FilterSelect` reçoit déjà les setters
 - [ ] Au départ : seulement les membres validés, avec tous les rôles
 - [ ] Les deux filtres se combinent
 - [ ] Le filtre par statut est utile seulement à un administrateur ou au propriétaire
