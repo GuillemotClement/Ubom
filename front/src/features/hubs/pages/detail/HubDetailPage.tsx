@@ -9,6 +9,7 @@ import { HubAdress } from './components/HubAdress';
 import { HubInvitationKey } from './components/HubInvitationKey';
 import { HubDelete } from './components/HubDelete';
 import { ErrorState } from '@/components/shared/ErrorState';
+import { LoadingState } from '@/components/shared/LoadingState';
 
 export function HubDetailPage() {
   const { id } = useParams();
@@ -44,7 +45,7 @@ export function HubDetailPage() {
 
   // TODO: créer un composant HubDisplayPending
   if (isPending) {
-    return <div className="">Chargement des données</div>;
+    return <LoadingState />;
   }
 
   // TODO: créer un composant HubDisplayEmpty
