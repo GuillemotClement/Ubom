@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { buildHubDetail, buildHubMember } from '../../test/hub.factory';
 import { hubRoleSchema, hubStatusSchema } from '../../hub.schema';
 import { buildUser } from '@/features/auth/test/auth.factory';
-import { mockHubDetailApi } from '../../test/hub.handler';
+import {
+  mockHubDetailApi,
+  mockHubDetailFailedApi,
+} from '../../test/hub.handler';
 import { renderWithProviders } from '@/test/renderwithProviders';
 import { HubDetailPage } from './HubDetailPage';
 import { within, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 describe('when HubDetailPage is rendering', () => {
   describe('HubListUserWaiting', () => {
@@ -104,6 +108,63 @@ describe('when HubDetailPage is rendering', () => {
       expect(
         screen.queryByRole('region', { name: 'Demandes en attente' }),
       ).not.toBeInTheDocument();
+    });
+  });
+
+  describe('when request failed', () => {
+    it('should display component ErrorState with button and description error', async () => {
+      const hub = buildHubDetail();
+
+      mockHubDetailFailedApi(hub);
+
+      renderWithProviders(<HubDetailPage />, {
+        route: `/hubs/detail/${hub.id}`,
+        path: '/hubs/detail/:id',
+      });
+
+      const alert = await screen.findByRole('alert');
+
+      expect(
+        within(alert).getByRole('heading', {
+          name: "Impossible d'afficher les données",
+        }),
+      ).toBeInTheDocument();
+
+      expect(
+        within(alert).getByText(
+          'Le serveur a rencontré un problème. Réessayez plus tard',
+        ),
+      ).toBeInTheDocument();
+
+      expect(
+        within(alert).getByRole('button', { name: 'Réessayer' }),
+      ).toBeInTheDocument();
+    });
+
+    it('should display the hub when user retries and server responds', async () => {
+      const user = userEvent.setup();
+      const hub = buildHubDetail();
+
+      // serveur failed for the first loading
+      mockHubDetailFailedApi(hub);
+      renderWithProviders(<HubDetailPage />, {
+        route: `/hubs/detail/${hub.id}`,
+        path: '/hubs/detail/:id',
+      });
+
+      const retryButton = await screen.findByRole('button', {
+        name: 'Réessayer',
+      });
+
+      // serveur répond de nouveau
+      mockHubDetailApi(hub);
+      await user.click(retryButton);
+
+      // la page du foyer remplace l'erreur
+      expect(
+        await screen.findByRole('heading', { name: hub.name }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
   });
 });

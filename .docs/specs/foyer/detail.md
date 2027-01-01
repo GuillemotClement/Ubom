@@ -98,7 +98,7 @@ Le propriétaire n'est pas un rôle : c'est une information en plus. Un proprié
 | État                                    | Attendu                                                                            |
 | --------------------------------------- | ---------------------------------------------------------------------------------- |
 | Chargement                              | v1 : indicateur dans une feuille ; v2 : squelette, la structure reste stable       |
-| Foyer introuvable ou accès refusé (404) | « Ce foyer n'existe pas ou tu n'y as pas accès », avec un lien vers « Mes foyers » |
+| Foyer introuvable ou accès refusé (404) | « Ce foyer n'existe pas ou vous n'y avez pas accès », avec un lien vers « Mes foyers » |
 | Erreur du serveur                       | message et bouton « Réessayer »                                                    |
 | Un seul membre                          | invitation à ajouter une personne                                                  |
 | Aucune demande en attente               | rien : pas de bloc vide                                                            |

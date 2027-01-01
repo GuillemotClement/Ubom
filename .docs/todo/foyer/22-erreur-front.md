@@ -12,12 +12,12 @@ Quand le serveur ne répond pas, la page de détail affiche « Error serveur »,
 
 ### Créer le cadre `Panel`
 
-- [ ] `Panel` (`components/shared/`), avec les variantes `default` et `warning` : voir le guide dans [07-detail-front](07-detail-front.md)
+- [x] `Panel` (`components/shared/`), avec les variantes `default` et `warning` : voir le guide dans [07-detail-front](07-detail-front.md)
 
 ### Créer le composant de message commun
 
-- [ ] Composant dans `components/shared/` : icône, titre, texte et boutons, dans un `Panel`
-- [ ] Icône rouge pour l'erreur, grise pour les autres messages, sans classe de couleur chez l'appelant
+- [x] Composant dans `components/shared/` : icône, titre, texte et boutons, dans un `Panel`
+- [x] Icône rouge pour l'erreur, grise pour les autres messages, sans classe de couleur chez l'appelant
 
 ### Afficher l'erreur dans le détail et la liste des foyers
 
@@ -32,6 +32,11 @@ Quand le serveur ne répond pas, la page de détail affiche « Error serveur »,
 - [ ] ⚠️ nouvel échec → le message reste affiché
 - [ ] ⚠️ l'erreur est annoncée aux lecteurs d'écran (`role="alert"`)
 - [ ] Vérification manuelle à 390 px
+
+## Décisions
+
+- Décidé (2027-01-01) : `ErrorState` garde un titre générique, « Impossible d'afficher les données », pour toutes les pages. Il remplace le titre « Impossible d'afficher le foyer » de la maquette.
+- Décidé (2027-01-01) : les textes affichés à l'utilisateur utilisent le vouvoiement. Les textes de la maquette, au tutoiement, sont à adapter.
 
 ## Réalisé
 

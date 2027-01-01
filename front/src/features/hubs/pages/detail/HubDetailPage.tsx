@@ -8,6 +8,7 @@ import { HubMemberList } from './components/HubMemberList';
 import { HubAdress } from './components/HubAdress';
 import { HubInvitationKey } from './components/HubInvitationKey';
 import { HubDelete } from './components/HubDelete';
+import { ErrorState } from '@/components/shared/ErrorState';
 
 export function HubDetailPage() {
   const { id } = useParams();
@@ -35,13 +36,12 @@ export function HubDetailPage() {
     throw new Error('hub id is not found');
   }
 
-  const { data: hub, isPending, isError } = useHubDetail(id);
+  const { data: hub, isPending, isError, error, refetch } = useHubDetail(id);
 
-  // TODO: créer un composant HubDisplayError
   if (isError) {
-    console.log(isError);
-    return <div className="">Error serveur</div>;
+    return <ErrorState refetch={refetch} error={error} />;
   }
+
   // TODO: créer un composant HubDisplayPending
   if (isPending) {
     return <div className="">Chargement des données</div>;

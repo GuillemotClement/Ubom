@@ -5,15 +5,23 @@ export const httpStatus = (error: unknown): number | undefined => {
 };
 
 export const handleError = (error: Error): string => {
+  if (!isAxiosError(error)) {
+    return 'Une erreur est survenue. Réessayez plus tard';
+  }
+
   const status = httpStatus(error);
 
-  console.log(error);
-  console.log(status);
-
-  switch (status) {
-    case 400:
-      return 'Données invalides';
-    default:
-      return 'Serveur indisponible';
+  if (status === undefined) {
+    return 'Le serveur ne répond pas. Veuillez réessayer plus tard';
   }
+
+  if (status >= 500) {
+    return 'Le serveur a rencontré un problème. Réessayez plus tard';
+  }
+
+  if (status === 400) {
+    return 'Données invalides';
+  }
+
+  return 'Une erreur est survenue. Réessayez plus tard';
 };
