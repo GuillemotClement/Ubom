@@ -3,7 +3,7 @@ import { describe, it } from 'vitest';
 describe('HubMemberList', () => {
   describe('Filter list member', () => {
     it.todo(
-      'should dispay all roles and only validate status per default',
+      'should display all roles and validate status per default',
       async () => {},
     );
 
