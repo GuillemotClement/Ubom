@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "hub_user_one_principal_per_user" ON "hub_user" ("user_id") WHERE "is_principal" = true;

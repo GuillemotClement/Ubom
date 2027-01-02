@@ -76,20 +76,21 @@ export class HubsController {
     return this.hubsService.findByInvitationKey(key);
   }
 
-  @Post('invitation/:hubId')
-  requestForJoinHub(
-    @Param('hubId', requestToJoin) hubId: string,
-    @CurrentUser('id') userId: string,
-  ) {
-    return this.hubsService.requestToJoin(userId, hubId);
-  }
-
   @Patch('/:id/principal')
   @HttpCode(HttpStatus.NO_CONTENT)
+  // TODO: ajouter un dto de response
   setPrincipalHub(
     @CurrentUser('id') userId: string,
     @Param('id', setPrincipalHub) hubId: string,
   ) {
     return this.hubsService.setPrincipalHub(userId, hubId);
+  }
+
+  @Post(':id/invitation')
+  requestForJoinHub(
+    @Param('id', requestToJoin) hubId: string,
+    @CurrentUser('id') userId: string,
+  ) {
+    return this.hubsService.requestToJoin(userId, hubId);
   }
 }

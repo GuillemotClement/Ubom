@@ -1,21 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import {
-  hub,
-  hubRole,
-  hubStatus,
-  hubUser,
-} from '../../database/schema/hubs.js';
+import { hub, hubUser } from '../../database/schema/hubs.js';
 import { and, count, eq } from 'drizzle-orm';
-import {
-  Hub,
-  HubDetailByUser,
-  HubInsert,
-  HubMember,
-  HubRoleSelect,
-  HubStatusSelect,
-} from './hubs.model.js';
-import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
+import { Hub, HubDetailByUser } from './hubs.model.js';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { listHubsQuery, UpdateHubDto } from './hubs.schema.js';
 import { users } from '../../database/schema/users.js';
@@ -29,27 +16,29 @@ const hubColumns = {
   createdAt: hub.createdAt,
   updatedAt: hub.updatedAt,
   invitationKey: hub.invitationKey,
-  status: hubStatus.name,
+  status: hubUser.status,
   isPrincipal: hubUser.isPrincipal,
-  role: hubRole.name,
+  role: hubUser.role,
   isOwner: hubUser.isOwner,
 };
 
 const hubDetailCols = {
   ...hubColumns,
-  role: hubRole.name,
-  status: hubStatus.name,
-  isOwner: hubUser.isOwner,
-  isPrincipal: hubUser.isPrincipal,
+  userConnectedRole: hubUser.role,
+  userConnectedStatus: hubUser.status,
+  userConnectedIsOwner: hubUser.isOwner,
+  userConnectedIsPrincipal: hubUser.isPrincipal,
   invitationKey: hub.invitationKey,
 };
 
 const hubMembersCols = {
+  userId: users.id,
   email: users.email,
-  addedAt: hubUser.addedAt,
+  submitedAt: hubUser.submitedAt,
+  joinedAt: hubUser.joinedAt,
   updatedAt: hubUser.updatedAt,
-  role: hubRole.name,
-  status: hubStatus.name,
+  role: hubUser.role,
+  status: hubUser.status,
 };
 
 @Injectable()
@@ -73,13 +62,14 @@ export class HubsRepository {
         .from(hubUser)
         // on retourne que les lignes qui sont lier user -> hub
         .innerJoin(hub, eq(hubUser.hubId, hub.id))
-        .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
-        .innerJoin(hubRole, eq(hubRole.id, hubUser.hubRoleId))
+        // .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
+        // .innerJoin(hubRole, eq(hubRole.id, hubUser.hubRoleId))
         .where(
           and(
             eq(hubUser.userId, userId),
             // on recupere que si l'user est valider dans un autre foyer
-            eq(hubStatus.name, HUB_STATUS.VALIDER),
+            // eq(hubStatus.name, HUB_STATUS.VALIDER),
+            eq(hubUser.status, 'validate'),
           ),
         )
         // eq(hubUser.userId, userId))
@@ -104,12 +94,10 @@ export class HubsRepository {
       .select(hubDetailCols)
       .from(hubUser)
       .innerJoin(hub, eq(hubUser.hubId, hub.id))
-      .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
-      .innerJoin(hubRole, eq(hubUser.hubRoleId, hubRole.id))
       .where(
         and(
           eq(hubUser.userId, userId),
-          eq(hubStatus.name, HUB_STATUS.VALIDER),
+          eq(hubUser.status, 'validate'),
           eq(hub.id, hubId),
         ),
       )
@@ -145,15 +133,13 @@ export class HubsRepository {
     return row;
   }
 
-  async getMemberForHub(hubId: string): Promise<HubMember[]> {
-    return this.db
-      .select(hubMembersCols)
-      .from(hubUser)
-      .innerJoin(users, eq(hubUser.userId, users.id))
-      .innerJoin(hubRole, eq(hubUser.hubRoleId, hubRole.id))
-      .innerJoin(hubStatus, eq(hubStatus.id, hubUser.hubStatusId))
-      .where(eq(hubUser.hubId, hubId));
-  }
+  // async getMemberForHub(hubId: string): Promise<HubMember[]> {
+  //   return this.db
+  //     .select(hubMembersCols)
+  //     .from(hubUser)
+  //     .innerJoin(users, eq(hubUser.userId, users.id))
+  //     .where(eq(hubUser.hubId, hubId));
+  // }
 
   /**
    * A la creation, l'user est automatiquement admin et proprietaire du foyer
@@ -164,31 +150,42 @@ export class HubsRepository {
    * @param userId
    * @returns
    */
-  async create(
-    data: HubInsert,
-    roleId: string,
-    statusId: string,
-    userId: string,
-  ): Promise<Hub> {
-    return this.db.transaction(async (tx) => {
-      // creation du hub
-      const [created] = await tx.insert(hub).values(data).returning();
-
-      if (!created) {
-        throw new Error('failed to inserted new Hub');
-      }
-
-      await tx.insert(hubUser).values({
-        hubId: created.id,
-        hubRoleId: roleId,
-        hubStatusId: statusId,
-        userId,
-        isOwner: true,
-      });
-
-      return created;
-    });
-  }
+  //   async create(
+  //     data: HubInsert,
+  //     roleId: string,
+  //     statusId: string,
+  //     userId: string,
+  //   ): Promise<Hub> {
+  //     return this.db.transaction(async (tx) => {
+  //       // creation du hub
+  //       const [created] = await tx.insert(hub).values(data).returning();
+  //
+  //       if (!created) {
+  //         throw new Error('failed to inserted new Hub');
+  //       }
+  //
+  //       // check si l'utilisateur à déjà un foyer principal
+  //       const [principalHub] = await tx
+  //         .select({ id: hubUser.id })
+  //         .from(hubUser)
+  //         .where(and(eq(hubUser.userId, userId), eq(hubUser.isPrincipal, true)))
+  //         .limit(1);
+  //
+  //       // ajout de la relation hub -> user
+  //       await tx.insert(hubUser).values({
+  //         hubId: created.id,
+  //         hubRoleId: roleId,
+  //         hubStatusId: statusId,
+  //         isAccepted: true,
+  //         userId,
+  //         isOwner: true,
+  //         isPrincipal: !principalHub,
+  //         joinedAt: new Date(),
+  //       });
+  //
+  //       return created;
+  //     });
+  //   }
 
   async update(userId: string, hubId: string, dto: UpdateHubDto): Promise<Hub> {
     const [update] = await this.db
@@ -215,10 +212,8 @@ export class HubsRepository {
         count: count(),
       })
       .from(hubUser)
-      .innerJoin(hubStatus, eq(hubStatus.id, hubUser.hubStatusId))
-      .where(
-        and(eq(hubUser.hubId, hubId), eq(hubStatus.name, HUB_STATUS.VALIDER)),
-      );
+      // .innerJoin(hubStatus, eq(hubStatus.id, hubUser.hubStatusId))
+      .where(and(eq(hubUser.hubId, hubId), eq(hubUser.status, 'validate')));
 
     return row?.count ?? 0;
   }
@@ -240,56 +235,57 @@ export class HubsRepository {
   }
 
   // ROLE HUB ===================================================================
-  async findRoleByName(role: HUB_ROLE): Promise<HubRoleSelect | undefined> {
-    const [row] = await this.db
-      .select()
-      .from(hubRole)
-      .where(eq(hubRole.name, role))
-      .limit(1);
+  //   async findRoleByName(role: HUB_ROLE): Promise<HubRoleSelect | undefined> {
+  //     const [row] = await this.db
+  //       .select()
+  //       .from(hubRole)
+  //       .where(eq(hubRole.name, role))
+  //       .limit(1);
+  //
+  //     return row;
+  //   }
 
-    return row;
-  }
-
-  async findUserRoleForHub(
-    userId: string,
-    hubId: string,
-  ): Promise<HUB_ROLE | undefined> {
-    const [row] = await this.db
-      .select({ role: hubRole.name })
-      .from(hubUser)
-      .innerJoin(hubRole, eq(hubUser.hubRoleId, hubRole.id))
-      .where(and(eq(hubUser.hubId, hubId), eq(hubUser.userId, userId)))
-      .limit(1);
-
-    return row?.role;
-  }
+  //   async findUserRoleForHub(
+  //     userId: string,
+  //     hubId: string,
+  //   ): Promise<HUB_ROLE | undefined> {
+  //     const [row] = await this.db
+  //       .select({ role: hubRole.name })
+  //       .from(hubUser)
+  //       .innerJoin(hubRole, eq(hubUser.hubRoleId, hubRole.id))
+  //       .where(and(eq(hubUser.hubId, hubId), eq(hubUser.userId, userId)))
+  //       .limit(1);
+  //
+  //     return row?.role;
+  //   }
 
   // STATUS HUB ===============================================================
-  async findStatusByName(
-    status: HUB_STATUS,
-  ): Promise<HubStatusSelect | undefined> {
-    const [row] = await this.db
-      .select()
-      .from(hubStatus)
-      .where(eq(hubStatus.name, status))
-      .limit(1);
-    return row;
-  }
+  // async findStatusByName(
+  //   status: HUB_STATUS,
+  // ): Promise<HubStatusSelect | undefined> {
+  //   const [row] = await this.db
+  //     .select()
+  //     .from(hubStatus)
+  //     .where(eq(hubStatus.name, status))
+  //     .limit(1);
+  //   return row;
+  // }
 
-  async findUserStatusForHub(
-    userId: string,
-    hubId: string,
-  ): Promise<HUB_STATUS | undefined> {
-    const [row] = await this.db
-      .select({ status: hubStatus.name })
-      .from(hubUser)
-      .innerJoin(hubStatus, eq(hubStatus.id, hubUser.hubStatusId))
-      .where(and(eq(hubUser.hubId, hubId), eq(hubUser.userId, userId)))
-      .limit(1);
+  //   async findUserStatusForHub(
+  //     userId: string,
+  //     hubId: string,
+  //   ): Promise<HUB_STATUS | undefined> {
+  //     const [row] = await this.db
+  //       .select({ status: hubStatus.name })
+  //       .from(hubUser)
+  //       .innerJoin(hubStatus, eq(hubStatus.id, hubUser.hubStatusId))
+  //       .where(and(eq(hubUser.hubId, hubId), eq(hubUser.userId, userId)))
+  //       .limit(1);
+  //
+  //     return row?.status;
+  //   }
 
-    return row?.status;
-  }
-
+  // INVITATION KEY
   async checkGenerateInvitationKey(key: string): Promise<boolean> {
     const [row] = await this.db
       .select({ id: hub.id })
@@ -299,46 +295,46 @@ export class HubsRepository {
 
     return row !== undefined;
   }
-
-  async requestToJoin(
-    hubId: string,
-    userId: string,
-    roleId: string,
-    statusId: string,
-  ) {
-    const [result] = await this.db
-      .insert(hubUser)
-      .values({
-        hubId,
-        hubRoleId: roleId,
-        hubStatusId: statusId,
-        userId,
-        isOwner: false,
-      })
-      .returning();
-
-    return result;
-  }
+  //
+  //   async requestToJoin(
+  //     hubId: string,
+  //     userId: string,
+  //     roleId: string,
+  //     statusId: string,
+  //   ) {
+  //     const [result] = await this.db
+  //       .insert(hubUser)
+  //       .values({
+  //         hubId,
+  //         hubRoleId: roleId,
+  //         hubStatusId: statusId,
+  //         userId,
+  //         isOwner: false,
+  //       })
+  //       .returning();
+  //
+  //     return result;
+  //   }
 
   // NEW ============================================================================
-  async isValidateMember(userId: string, hubId: string): Promise<boolean> {
-    const [row] = await this.db
-      .select({
-        id: hubUser.id,
-      })
-      .from(hubUser)
-      .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
-      .where(
-        and(
-          eq(hubUser.userId, userId),
-          eq(hubUser.hubId, hubId),
-          eq(hubStatus.name, HUB_STATUS.VALIDER),
-        ),
-      )
-      .limit(1);
-
-    return row !== undefined;
-  }
+  //   async isValidateMember(userId: string, hubId: string): Promise<boolean> {
+  //     const [row] = await this.db
+  //       .select({
+  //         id: hubUser.id,
+  //       })
+  //       .from(hubUser)
+  //       .innerJoin(hubStatus, eq(hubUser.hubStatusId, hubStatus.id))
+  //       .where(
+  //         and(
+  //           eq(hubUser.userId, userId),
+  //           eq(hubUser.hubId, hubId),
+  //           eq(hubStatus.name, HUB_STATUS.VALIDER),
+  //         ),
+  //       )
+  //       .limit(1);
+  //
+  //     return row !== undefined;
+  //   }
 
   async setPrincipalHub(userId: string, hubId: string): Promise<void> {
     return this.db.transaction(async (tx) => {

@@ -1,4 +1,5 @@
 import {
+  ConflictException,
   Injectable,
   InternalServerErrorException,
   NotFoundException,
@@ -6,7 +7,6 @@ import {
 } from '@nestjs/common';
 import { Hub, HubDetail } from './hubs.model.js';
 import { HubsRepository } from './hubs.repository.js';
-import { HUB_ROLE, HUB_STATUS } from './hubs.enum.js';
 import { CreateHubDto, listHubsQuery, UpdateHubDto } from './hubs.schema.js';
 import { randomInt } from 'crypto';
 
@@ -53,138 +53,134 @@ export class HubsService {
     return await this.hubsRepository.checkGenerateInvitationKey(key);
   }
 
-  async create(userId: string, dto: CreateHubDto): Promise<Hub> {
-    const [role, status] = await Promise.all([
-      this.hubsRepository.findRoleByName(HUB_ROLE.ADMIN),
-      this.hubsRepository.findStatusByName(HUB_STATUS.VALIDER),
-    ]);
+  //   async create(userId: string, dto: CreateHubDto): Promise<Hub> {
+  //     const [role, status] = await Promise.all([
+  //       this.hubsRepository.findRoleByName(.ADMIN),
+  //       this.hubsRepository.findStatusByName(HUB_STATUS.VALIDER),
+  //     ]);
+  //
+  //     if (!role || !status) {
+  //       throw new InternalServerErrorException();
+  //     }
+  //
+  //     let isValidKey = false;
+  //     let invitationKey = '';
+  //     do {
+  //       invitationKey = this.generateInvitationKey();
+  //       isValidKey = await this.checkValideInvalideKey(invitationKey);
+  //     } while (isValidKey);
+  //
+  //     const values = {
+  //       ...dto,
+  //       invitationKey,
+  //     };
+  //
+  //     return await this.hubsRepository.create(values, role.id, status.id, userId);
+  //   }
 
-    if (!role || !status) {
-      throw new InternalServerErrorException();
-    }
+  //   async update(userId: string, hubId: string, dto: UpdateHubDto): Promise<Hub> {
+  //     const hub = await this.hubsRepository.findOneById(userId, hubId);
+  //     if (!hub) {
+  //       throw new NotFoundException();
+  //     }
+  //
+  //     const status = await this.hubsRepository.findUserStatusForHub(
+  //       userId,
+  //       hubId,
+  //     );
+  //
+  //     const role = await this.hubsRepository.findUserRoleForHub(userId, hubId);
+  //     if (role !== HUB_ROLE.ADMIN && status !== HUB_STATUS.VALIDER) {
+  //       throw new UnauthorizedException(
+  //         "Vous n'avez pas les droits pour modifier le foyer",
+  //       );
+  //     }
+  //
+  //     return this.hubsRepository.update(userId, hubId, dto);
+  //   }
 
-    // TODO: generate key
-    let isValidKey = false;
-    let invitationKey = '';
-    do {
-      invitationKey = this.generateInvitationKey();
-      isValidKey = await this.checkValideInvalideKey(invitationKey);
-    } while (isValidKey);
+  //   async remove(userId: string, hubId: string): Promise<void> {
+  //     // on vérifie si user est bien membre du foyer
+  //     const hub = await this.hubsRepository.findOneById(userId, hubId);
+  //     if (!hub) {
+  //       throw new NotFoundException();
+  //     }
+  //
+  //     // user doit être propriétaire et avoir designer un successeur si plusieurs membres font partis du foyer
+  //     let canDelete = false;
+  //     // on compte le nombre de membre
+  //     const countMembers = await this.hubsRepository.getNumberOfMember(hubId);
+  //     // on verifie si il est propriétaire
+  //     const isOwner = await this.hubsRepository.userIsOwner(userId, hubId);
+  //
+  //     if (countMembers == 1 && !isOwner) {
+  //       throw new UnauthorizedException(
+  //         'un successeur doit être désigner avant de pouvoir supprimer le foyer',
+  //       );
+  //     }
+  //
+  //     return this.hubsRepository.remove(userId, hubId);
+  //   }
 
-    const values = {
-      ...dto,
-      invitationKey,
-    };
+  //   async findByInvitationKey(key: string) {
+  //     const hub = await this.hubsRepository.findByInvitationKey(key);
+  //
+  //     if (!hub) {
+  //       throw new NotFoundException('Foyer introuvable');
+  //     }
+  //
+  //     const numberOfMembers = await this.hubsRepository.getNumberOfMember(hub.id);
+  //
+  //     const owner = await this.hubsRepository.findHubOwner(hub.id);
+  //
+  //     const response = {
+  //       id: hub.id,
+  //       name: hub.name,
+  //       owner: owner.owner,
+  //       members: numberOfMembers,
+  //     };
+  //
+  //     return response;
+  //   }
+  //
 
-    return await this.hubsRepository.create(values, role.id, status.id, userId);
-  }
-
-  async update(userId: string, hubId: string, dto: UpdateHubDto): Promise<Hub> {
-    const hub = await this.hubsRepository.findOneById(userId, hubId);
-    if (!hub) {
-      throw new NotFoundException();
-    }
-
-    const status = await this.hubsRepository.findUserStatusForHub(
-      userId,
-      hubId,
-    );
-
-    const role = await this.hubsRepository.findUserRoleForHub(userId, hubId);
-    if (role !== HUB_ROLE.ADMIN && status !== HUB_STATUS.VALIDER) {
-      throw new UnauthorizedException(
-        "Vous n'avez pas les droits pour modifier le foyer",
-      );
-    }
-
-    return this.hubsRepository.update(userId, hubId, dto);
-  }
-
-  async remove(userId: string, hubId: string): Promise<void> {
-    // on vérifie si user est bien membre du foyer
-    const hub = await this.hubsRepository.findOneById(userId, hubId);
-    if (!hub) {
-      throw new NotFoundException();
-    }
-
-    // user doit être propriétaire et avoir designer un successeur si plusieurs membres font partis du foyer
-    let canDelete = false;
-    // on compte le nombre de membre
-    const countMembers = await this.hubsRepository.getNumberOfMember(hubId);
-    // on verifie si il est propriétaire
-    const isOwner = await this.hubsRepository.userIsOwner(userId, hubId);
-
-    if (countMembers == 1 && !isOwner) {
-      throw new UnauthorizedException(
-        'un successeur doit être désigner avant de pouvoir supprimer le foyer',
-      );
-    }
-
-    return this.hubsRepository.remove(userId, hubId);
-  }
-
-  async findByInvitationKey(key: string) {
-    const hub = await this.hubsRepository.findByInvitationKey(key);
-
-    if (!hub) {
-      throw new NotFoundException('Foyer introuvable');
-    }
-
-    const numberOfMembers = await this.hubsRepository.getNumberOfMember(hub.id);
-
-    const owner = await this.hubsRepository.findHubOwner(hub.id);
-
-    const response = {
-      id: hub.id,
-      name: hub.name,
-      owner: owner.owner,
-      members: numberOfMembers,
-    };
-
-    return response;
-  }
-
-  async requestToJoin(userId: string, hubId: string) {
+  // NEW =========================================================
+  //   async setPrincipalHub(userId: string, hubId: string): Promise<void> {
+  //     // REGLES METIERS
+  //     // un seul foyer principal par user
+  //     // si user a deja un principal, on doit venir set l'ancien a false et le nouveau a true
+  //
+  //     const isValideMember = await this.hubsRepository.isValidateMember(
+  //       userId,
+  //       hubId,
+  //     );
+  //
+  //     if (!isValideMember) {
+  //       throw new NotFoundException('Foyer introuvable');
+  //     }
+  //
+  //     await this.hubsRepository.setPrincipalHub(userId, hubId);
+  //   }
+  //
+  //
+  //
+  // REQUEST TO JOIN ===========================================================
+  async requestToJoin(userId: string, hubId: string): Promise<void> {
     const hub = await this.hubsRepository.findById(hubId);
 
     if (!hub) {
       throw new NotFoundException('Foyer introuvable');
     }
 
-    const [role, status] = await Promise.all([
-      this.hubsRepository.findRoleByName(HUB_ROLE.MEMBER),
-      this.hubsRepository.findStatusByName(HUB_STATUS.EN_ATTENTE),
-    ]);
-
-    if (!role || !status) {
-      throw new InternalServerErrorException();
-    }
-
-    const request = await this.hubsRepository.requestToJoin(
-      hub.id,
-      userId,
-      role.id,
-      status.id,
-    );
-
-    return request;
-  }
-
-  // NEW =========================================================
-  async setPrincipalHub(userId: string, hubId: string): Promise<void> {
-    // REGLES METIERS
-    // un seul foyer principal par user
-    // si user a deja un principal, on doit venir set l'ancien a false et le nouveau a true
-
-    const isValideMember = await this.hubsRepository.isValidateMember(
+    // une ligne existe déjà: en attente, validé ou refuser
+    const status = await this.hubsRepository.findUserStatusForHub(
       userId,
       hubId,
     );
-
-    if (!isValideMember) {
-      throw new NotFoundException('Foyer introuvable');
+    if (status) {
+      throw new ConflictException('Vous avez déjà une demande pour ce foyer');
     }
 
-    await this.hubsRepository.setPrincipalHub(userId, hubId);
+    await this.hubsRepository.requestToJoin(userId, hubId);
   }
 }
