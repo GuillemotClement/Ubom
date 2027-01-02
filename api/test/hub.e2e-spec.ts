@@ -160,7 +160,7 @@ describe('Hub (e2e)', () => {
       const hubId = await insertHub();
 
       // ACT: requête HTTP
-      await requestToJoin(cookie, hubId).expect(201);
+      await requestToJoin(hubId, cookie).expect(201);
 
       // ASSERT: la route renvoie rien, on check la base
       const rows = await db

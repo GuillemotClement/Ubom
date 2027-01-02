@@ -1,3 +1,5 @@
+CREATE TYPE "hub_user_role" AS ENUM('member', 'administrator');--> statement-breakpoint
+CREATE TYPE "hub_user_status" AS ENUM('waiting', 'validate', 'refused');--> statement-breakpoint
 CREATE TYPE "role" AS ENUM('user', 'admin');--> statement-breakpoint
 CREATE TABLE "hub" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -10,29 +12,14 @@ CREATE TABLE "hub" (
 	"invitation_key" text NOT NULL UNIQUE
 );
 --> statement-breakpoint
-CREATE TABLE "hub_role" (
-	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-	"name" text NOT NULL UNIQUE,
-	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
-);
---> statement-breakpoint
-CREATE TABLE "hub_status" (
-	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-	"name" text NOT NULL UNIQUE,
-	"created_at" timestamp with time zone DEFAULT now() NOT NULL,
-	"updated_at" timestamp with time zone DEFAULT now() NOT NULL
-);
---> statement-breakpoint
 CREATE TABLE "hub_user" (
 	"id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
 	"hub_id" uuid NOT NULL,
 	"user_id" uuid NOT NULL,
-	"hub_role_id" uuid NOT NULL,
-	"hub_status_id" uuid NOT NULL,
+	"hub_user_role" "hub_user_role" DEFAULT 'member'::"hub_user_role" NOT NULL,
+	"hub_user_status" "hub_user_status" DEFAULT 'waiting'::"hub_user_status" NOT NULL,
 	"is_principal" boolean DEFAULT false NOT NULL,
 	"is_owner" boolean NOT NULL,
-	"is_accepted" boolean DEFAULT false NOT NULL,
 	"submited_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated_at" timestamp with time zone DEFAULT now() NOT NULL,
 	"joined_at" timestamp with time zone,
@@ -59,9 +46,8 @@ CREATE TABLE "users" (
 	"role" "role" DEFAULT 'user'::"role" NOT NULL
 );
 --> statement-breakpoint
+CREATE UNIQUE INDEX "hub_user_one_principal_per_user" ON "hub_user" ("user_id") WHERE "is_principal" = true;--> statement-breakpoint
 CREATE INDEX "sessions_user_id_idx" ON "sessions" ("user_id");--> statement-breakpoint
 CREATE INDEX "sessions_expires_at_idx" ON "sessions" ("expires_at");--> statement-breakpoint
 ALTER TABLE "hub_user" ADD CONSTRAINT "hub_user_hub_id_hub_id_fkey" FOREIGN KEY ("hub_id") REFERENCES "hub"("id") ON DELETE RESTRICT;--> statement-breakpoint
-ALTER TABLE "hub_user" ADD CONSTRAINT "hub_user_user_id_users_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE;--> statement-breakpoint
-ALTER TABLE "hub_user" ADD CONSTRAINT "hub_user_hub_role_id_hub_role_id_fkey" FOREIGN KEY ("hub_role_id") REFERENCES "hub_role"("id") ON DELETE RESTRICT;--> statement-breakpoint
-ALTER TABLE "hub_user" ADD CONSTRAINT "hub_user_hub_status_id_hub_status_id_fkey" FOREIGN KEY ("hub_status_id") REFERENCES "hub_status"("id") ON DELETE RESTRICT;
+ALTER TABLE "hub_user" ADD CONSTRAINT "hub_user_user_id_users_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE;

@@ -33,8 +33,6 @@ export type listHubsQuery = z.infer<typeof listHubsQuerySchema>;
 // FIND BY INVITATION KEY
 export const invitationKeySchema = z.string().regex(/^[A-Za-z0-9]{10}$/);
 
-export const requestToJoinSchema = z.string();
+export const requestToJoinSchema = z.uuid();
 
 export const setPrincipalHubSchema = z.string();
-
-// TODO: add type for response to RequestToJoin 

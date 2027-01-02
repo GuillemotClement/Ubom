@@ -6,6 +6,7 @@ import { Hub, HubDetailByUser } from './hubs.model.js';
 import { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { listHubsQuery, UpdateHubDto } from './hubs.schema.js';
 import { users } from '../../database/schema/users.js';
+import { HUB_USER_STATUS } from './hubs.enum.js';
 
 const hubColumns = {
   id: hub.id,
@@ -271,19 +272,18 @@ export class HubsRepository {
   //   return row;
   // }
 
-  //   async findUserStatusForHub(
-  //     userId: string,
-  //     hubId: string,
-  //   ): Promise<HUB_STATUS | undefined> {
-  //     const [row] = await this.db
-  //       .select({ status: hubStatus.name })
-  //       .from(hubUser)
-  //       .innerJoin(hubStatus, eq(hubStatus.id, hubUser.hubStatusId))
-  //       .where(and(eq(hubUser.hubId, hubId), eq(hubUser.userId, userId)))
-  //       .limit(1);
-  //
-  //     return row?.status;
-  //   }
+  async findUserStatusForHub(
+    userId: string,
+    hubId: string,
+  ): Promise<HUB_USER_STATUS | undefined> {
+    const [row] = await this.db
+      .select({ status: hubUser.status })
+      .from(hubUser)
+      .where(and(eq(hubUser.hubId, hubId), eq(hubUser.userId, userId)))
+      .limit(1);
+
+    return row?.status;
+  }
 
   // INVITATION KEY
   async checkGenerateInvitationKey(key: string): Promise<boolean> {
@@ -296,25 +296,6 @@ export class HubsRepository {
     return row !== undefined;
   }
   //
-  //   async requestToJoin(
-  //     hubId: string,
-  //     userId: string,
-  //     roleId: string,
-  //     statusId: string,
-  //   ) {
-  //     const [result] = await this.db
-  //       .insert(hubUser)
-  //       .values({
-  //         hubId,
-  //         hubRoleId: roleId,
-  //         hubStatusId: statusId,
-  //         userId,
-  //         isOwner: false,
-  //       })
-  //       .returning();
-  //
-  //     return result;
-  //   }
 
   // NEW ============================================================================
   //   async isValidateMember(userId: string, hubId: string): Promise<boolean> {
@@ -357,5 +338,21 @@ export class HubsRepository {
         throw new Error('failed to set principal hub');
       }
     });
+  }
+
+  async requestToJoin(userId: string, hubId: string): Promise<boolean> {
+    const rows = await this.db
+      .insert(hubUser)
+      .values({
+        hubId,
+        userId,
+        isOwner: false,
+        role: 'member',
+        status: 'waiting',
+      })
+      .onConflictDoNothing({ target: [hubUser.userId, hubUser.hubId] })
+      .returning({ id: hubUser.id });
+
+    return rows.length > 0;
   }
 }

@@ -53,30 +53,30 @@ export class HubsService {
     return await this.hubsRepository.checkGenerateInvitationKey(key);
   }
 
-    async create(userId: string, dto: CreateHubDto): Promise<Hub> {
-      const [role, status] = await Promise.all([
-        this.hubsRepository.findRoleByName(.ADMIN),
-        this.hubsRepository.findStatusByName(HUB_STATUS.VALIDER),
-      ]);
-  
-      if (!role || !status) {
-        throw new InternalServerErrorException();
-      }
-  
-      let isValidKey = false;
-      let invitationKey = '';
-      do {
-        invitationKey = this.generateInvitationKey();
-        isValidKey = await this.checkValideInvalideKey(invitationKey);
-      } while (isValidKey);
-  
-      const values = {
-        ...dto,
-        invitationKey,
-      };
-  
-      return await this.hubsRepository.create(values, role.id, status.id, userId);
-    }
+  async create(userId: string, dto: CreateHubDto): Promise<Hub> {
+    //     const [role, status] = await Promise.all([
+    //       this.hubsRepository.findRoleByName(.ADMIN),
+    //       this.hubsRepository.findStatusByName(HUB_STATUS.VALIDER),
+    //     ]);
+    //
+    //     if (!role || !status) {
+    //       throw new InternalServerErrorException();
+    //     }
+
+    let isValidKey = false;
+    let invitationKey = '';
+    do {
+      invitationKey = this.generateInvitationKey();
+      isValidKey = await this.checkValideInvalideKey(invitationKey);
+    } while (isValidKey);
+
+    const values = {
+      ...dto,
+      invitationKey,
+    };
+
+    return await this.hubsRepository.create(values, role.id, status.id, userId);
+  }
 
   //   async update(userId: string, hubId: string, dto: UpdateHubDto): Promise<Hub> {
   //     const hub = await this.hubsRepository.findOneById(userId, hubId);
@@ -167,7 +167,7 @@ export class HubsService {
   // REQUEST TO JOIN ===========================================================
   async requestToJoin(userId: string, hubId: string): Promise<void> {
     const hub = await this.hubsRepository.findById(hubId);
-
+    const conflictExceptionMessage = 'Vous avez déjà une demande pour ce foyer';
     if (!hub) {
       throw new NotFoundException('Foyer introuvable');
     }
@@ -178,9 +178,12 @@ export class HubsService {
       hubId,
     );
     if (status) {
-      throw new ConflictException('Vous avez déjà une demande pour ce foyer');
+      throw new ConflictException(conflictExceptionMessage);
     }
 
-    await this.hubsRepository.requestToJoin(userId, hubId);
+    const created = await this.hubsRepository.requestToJoin(userId, hubId);
+    if (!created) {
+      throw new ConflictException(conflictExceptionMessage);
+    }
   }
 }

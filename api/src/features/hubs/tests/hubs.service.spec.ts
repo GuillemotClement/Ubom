@@ -69,6 +69,7 @@ describe('HubsService', () => {
       hubRepository.findById.mockResolvedValue(hub);
       // vérifie si user a déjà une ligne dans le foyer
       hubRepository.findUserStatusForHub.mockResolvedValue(undefined);
+      hubRepository.requestToJoin.mockResolvedValue(true);
 
       // méthode que l'on doit tester
       await service.requestToJoin('user-1', hub.id);
@@ -110,5 +111,23 @@ describe('HubsService', () => {
         expect(hubRepository.requestToJoin).not.toHaveBeenCalled();
       },
     );
+
+    it('should throw ConflictException when simultaneous request already created the row', async () => {
+      // ARRANGE: aucune demande à la lecture
+      const hub = buildHub({ id: 'hub-1' });
+      hubRepository.findById.mockResolvedValue(hub);
+      hubRepository.findUserStatusForHub.mockResolvedValue(undefined);
+      // ... une autre requete vient créer la ligne avant l'insertion
+      hubRepository.requestToJoin.mockResolvedValue(false);
+
+      await expect(service.requestToJoin('user-1', hub.id)).rejects.toThrow(
+        new ConflictException('Vous avez déjà une demande pour ce foyer'),
+      );
+
+      expect(hubRepository.requestToJoin).toHaveBeenCalledExactlyOnceWith(
+        'user-1',
+        hub.id,
+      );
+    });
   });
 });

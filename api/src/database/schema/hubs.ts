@@ -1,5 +1,6 @@
 import {
   boolean,
+  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -10,10 +11,18 @@ import {
 import { users } from './users.js';
 import { createdAt, primaryId, updatedAt } from '../drizzle-utils.js';
 import { sql } from 'drizzle-orm';
-import {
-  hubUserRoleEnum,
-  hubUserStatusEnum,
-} from '../../features/hubs/hubs.enum.js';
+
+// INFO: définis les valeurs possible dans la colonne de la table avec Drizzle
+// doit être placé dans le fichier de drizzle pour que ca marche
+export const hubUserRoleEnum = pgEnum('hub_user_role', [
+  'member',
+  'administrator',
+]);
+export const hubUserStatusEnum = pgEnum('hub_user_status', [
+  'waiting',
+  'validate',
+  'refused',
+]);
 
 export const hub = pgTable('hub', {
   id: primaryId(),
@@ -37,8 +46,8 @@ export const hubUser = pgTable(
     userId: uuid('user_id')
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
-    role: hubUserRoleEnum('role').notNull().default('member'),
-    status: hubUserStatusEnum('status').notNull().default('waiting'),
+    role: hubUserRoleEnum('hub_user_role').notNull().default('member'),
+    status: hubUserStatusEnum('hub_user_status').notNull().default('waiting'),
     isPrincipal: boolean('is_principal').default(false).notNull(),
     isOwner: boolean('is_owner').notNull(), // indique qui est le propriétaire
     submitedAt: createdAt('submited_at').defaultNow(), // date de la demande pour rejoindre

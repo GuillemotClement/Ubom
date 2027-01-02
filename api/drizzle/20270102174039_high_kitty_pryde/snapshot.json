@@ -2,11 +2,45 @@
   "type": "base",
   "version": "10",
   "dialect": "postgres",
-  "id": "50738170-8011-43de-b475-73eea94d0e51",
+  "id": "726d9a9a-9864-4e11-bf5d-d89fcaef32ff",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
   "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "hub_user_role"
+      ],
+      "writes": [
+        "s|enum|public.hub_user_role",
+        "n|enum|public.hub_user_role",
+        "e|enum|public.hub_user_role",
+        "n|type|public.hub_user_role"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "hub_user_status"
+      ],
+      "writes": [
+        "s|enum|public.hub_user_status",
+        "n|enum|public.hub_user_status",
+        "e|enum|public.hub_user_status",
+        "n|type|public.hub_user_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
     {
       "statementType": "create_enum",
       "statementTarget": [
@@ -49,46 +83,6 @@
       "statementTarget": [
         "table",
         "public",
-        "hub_role"
-      ],
-      "writes": [
-        "s|tbl|public.hub_role",
-        "n|tbl|public.hub_role",
-        "e|tbl|public.hub_role",
-        "n|rel|public.hub_role",
-        "n|type|public.hub_role",
-        "n|rel|public.hub_role_pkey",
-        "n|rel|public.hub_role_name_key"
-      ],
-      "reads": [
-        "n|sch|public"
-      ]
-    },
-    {
-      "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "hub_status"
-      ],
-      "writes": [
-        "s|tbl|public.hub_status",
-        "n|tbl|public.hub_status",
-        "e|tbl|public.hub_status",
-        "n|rel|public.hub_status",
-        "n|type|public.hub_status",
-        "n|rel|public.hub_status_pkey",
-        "n|rel|public.hub_status_name_key"
-      ],
-      "reads": [
-        "n|sch|public"
-      ]
-    },
-    {
-      "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
         "hub_user"
       ],
       "writes": [
@@ -101,7 +95,9 @@
         "n|rel|public.hub_user_user_id_hub_id_unique"
       ],
       "reads": [
-        "n|sch|public"
+        "n|sch|public",
+        "n|enum|public.hub_user_role",
+        "n|enum|public.hub_user_status"
       ]
     },
     {
@@ -142,6 +138,26 @@
       "reads": [
         "n|sch|public",
         "n|enum|public.role"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "hub_user",
+        "hub_user_one_principal_per_user"
+      ],
+      "writes": [
+        "s|idx|public.hub_user_one_principal_per_user",
+        "n|idx|public.hub_user_one_principal_per_user",
+        "e|idx|public.hub_user_one_principal_per_user",
+        "n|rel|public.hub_user_one_principal_per_user"
+      ],
+      "reads": [
+        "n|tbl|public.hub_user",
+        "n|sch|public",
+        "n|col|public.hub_user.user_id"
       ]
     },
     {
@@ -229,70 +245,12 @@
         "n|col|public.users.id",
         "e|uniqueness|public.users.id"
       ]
-    },
-    {
-      "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "hub_user"
-      ],
-      "writes": [
-        "s|fk|public.hub_user.hub_user_hub_role_id_hub_role_id_fkey",
-        "n|fk|public.hub_user.hub_user_hub_role_id_hub_role_id_fkey",
-        "e|fk|public.hub_user.hub_user_hub_role_id_hub_role_id_fkey",
-        "n|con|public.hub_user.hub_user_hub_role_id_hub_role_id_fkey"
-      ],
-      "reads": [
-        "n|tbl|public.hub_user",
-        "n|sch|public",
-        "n|tbl|public.hub_role",
-        "n|sch|public",
-        "n|col|public.hub_user.hub_role_id",
-        "n|col|public.hub_role.id",
-        "e|uniqueness|public.hub_role.id"
-      ]
-    },
-    {
-      "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "hub_user"
-      ],
-      "writes": [
-        "s|fk|public.hub_user.hub_user_hub_status_id_hub_status_id_fkey",
-        "n|fk|public.hub_user.hub_user_hub_status_id_hub_status_id_fkey",
-        "e|fk|public.hub_user.hub_user_hub_status_id_hub_status_id_fkey",
-        "n|con|public.hub_user.hub_user_hub_status_id_hub_status_id_fkey"
-      ],
-      "reads": [
-        "n|tbl|public.hub_user",
-        "n|sch|public",
-        "n|tbl|public.hub_status",
-        "n|sch|public",
-        "n|col|public.hub_user.hub_status_id",
-        "n|col|public.hub_status.id",
-        "e|uniqueness|public.hub_status.id"
-      ]
     }
   ],
   "ddl": [
     {
       "schema": "public",
       "name": "hub",
-      "isRlsEnabled": false,
-      "entityType": "tables"
-    },
-    {
-      "schema": "public",
-      "name": "hub_role",
-      "isRlsEnabled": false,
-      "entityType": "tables"
-    },
-    {
-      "schema": "public",
-      "name": "hub_status",
       "isRlsEnabled": false,
       "entityType": "tables"
     },
@@ -313,6 +271,25 @@
       "name": "users",
       "isRlsEnabled": false,
       "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "hub_user_role",
+      "values": [
+        "member",
+        "administrator"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "hub_user_status",
+      "values": [
+        "waiting",
+        "validate",
+        "refused"
+      ],
+      "entityType": "enums"
     },
     {
       "schema": "public",
@@ -429,110 +406,6 @@
     },
     {
       "schema": "public",
-      "table": "hub_role",
-      "name": "id",
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "gen_random_uuid()",
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "hub_role",
-      "name": "name",
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "hub_role",
-      "name": "created_at",
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "hub_role",
-      "name": "updated_at",
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "hub_status",
-      "name": "id",
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "gen_random_uuid()",
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "hub_status",
-      "name": "name",
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "hub_status",
-      "name": "created_at",
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "hub_status",
-      "name": "updated_at",
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
       "table": "hub_user",
       "name": "id",
       "type": "uuid",
@@ -573,12 +446,12 @@
     {
       "schema": "public",
       "table": "hub_user",
-      "name": "hub_role_id",
-      "type": "uuid",
-      "typeSchema": null,
+      "name": "hub_user_role",
+      "type": "hub_user_role",
+      "typeSchema": "public",
       "notNull": true,
       "dimensions": 0,
-      "default": null,
+      "default": "'member'",
       "generated": null,
       "identity": null,
       "entityType": "columns"
@@ -586,12 +459,12 @@
     {
       "schema": "public",
       "table": "hub_user",
-      "name": "hub_status_id",
-      "type": "uuid",
-      "typeSchema": null,
+      "name": "hub_user_status",
+      "type": "hub_user_status",
+      "typeSchema": "public",
       "notNull": true,
       "dimensions": 0,
-      "default": null,
+      "default": "'waiting'",
       "generated": null,
       "identity": null,
       "entityType": "columns"
@@ -618,19 +491,6 @@
       "notNull": true,
       "dimensions": 0,
       "default": null,
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "hub_user",
-      "name": "is_accepted",
-      "type": "boolean",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "false",
       "generated": null,
       "identity": null,
       "entityType": "columns"
@@ -858,6 +718,26 @@
     },
     {
       "schema": "public",
+      "table": "hub_user",
+      "name": "hub_user_one_principal_per_user",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"is_principal\" = true",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
       "table": "sessions",
       "name": "sessions_user_id_idx",
       "nameExplicit": true,
@@ -932,62 +812,8 @@
     },
     {
       "schema": "public",
-      "table": "hub_user",
-      "name": "hub_user_hub_role_id_hub_role_id_fkey",
-      "nameExplicit": false,
-      "columns": [
-        "hub_role_id"
-      ],
-      "schemaTo": "public",
-      "tableTo": "hub_role",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "RESTRICT",
-      "entityType": "fks"
-    },
-    {
-      "schema": "public",
-      "table": "hub_user",
-      "name": "hub_user_hub_status_id_hub_status_id_fkey",
-      "nameExplicit": false,
-      "columns": [
-        "hub_status_id"
-      ],
-      "schemaTo": "public",
-      "tableTo": "hub_status",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "RESTRICT",
-      "entityType": "fks"
-    },
-    {
-      "schema": "public",
       "table": "hub",
       "name": "hub_pkey",
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "entityType": "pks"
-    },
-    {
-      "schema": "public",
-      "table": "hub_role",
-      "name": "hub_role_pkey",
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "entityType": "pks"
-    },
-    {
-      "schema": "public",
-      "table": "hub_status",
-      "name": "hub_status_pkey",
       "columns": [
         "id"
       ],
@@ -1043,28 +869,6 @@
       "nameExplicit": false,
       "columns": [
         "invitation_key"
-      ],
-      "nullsNotDistinct": false,
-      "entityType": "uniques"
-    },
-    {
-      "schema": "public",
-      "table": "hub_role",
-      "name": "hub_role_name_key",
-      "nameExplicit": false,
-      "columns": [
-        "name"
-      ],
-      "nullsNotDistinct": false,
-      "entityType": "uniques"
-    },
-    {
-      "schema": "public",
-      "table": "hub_status",
-      "name": "hub_status_name_key",
-      "nameExplicit": false,
-      "columns": [
-        "name"
       ],
       "nullsNotDistinct": false,
       "entityType": "uniques"
