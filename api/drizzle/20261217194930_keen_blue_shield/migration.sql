@@ -1,1 +1,0 @@
-ALTER TABLE "hub" ADD COLUMN "invitation_key" text NOT NULL;

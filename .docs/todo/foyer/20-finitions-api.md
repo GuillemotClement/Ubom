@@ -19,6 +19,14 @@ Regroupe les finitions non bloquantes des features Foyer déjà livrées. Une fe
 
 - [ ] 🟠 `HubsRepository.create()` : mettre `isPrincipal` à vrai si l'utilisateur n'a pas encore de foyer principal, dans la même transaction (la réponse complète reste dans [01-creation-api](01-creation-api.md))
 
+### Remplacer les tables `hub_role` et `hub_status` par des enums PostgreSQL
+
+- [ ] 🔴 `hubs.ts` : exporter les deux `pgEnum`, et leur donner un nom SQL propre (`role` est déjà pris par `users.ts`)
+- [ ] 🔴 `hubs.model.ts` : déduire les types `HubRole` et `HubStatus` des enums, puis supprimer `hubs.enum.ts`
+- [ ] 🔴 Repository et service : lire `hubUser.role` et `hubUser.status`, retirer les jointures, `findRoleByName` et `findStatusByName`
+- [ ] 🔴 Front : aligner `hubRoleSchema` et `hubStatusSchema` sur les nouvelles valeurs, avec les libellés français séparés
+- [ ] Régénérer les migrations, puis supprimer `src/database/seed.sql`
+
 ### Nettoyer
 
 - [ ] 🟡 `HubsRepository.setPrincipalHub` : retirer le `// }` resté en commentaire

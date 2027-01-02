@@ -37,3 +37,15 @@ export const hubUser = pgTable(
 ## Contrainte unique partiel 
 
 La règle s'applique seulement qu ligne qui respectent une conditon: `uniqueIndex('nom').on(...).where(...)`
+
+Ici dans l'exemple, un user ne peut avoir qu'un seul foyer principal.
+
+```ts
+(table) => [
+    unique().on(table.userId, table.hubId),
+    // contrainte partiel -> un user ne peut avoir qu'un foyer isPrincipal
+    uniqueIndex('hub_user_one_principal_per_user')
+      .on(table.userId)
+      .where(sql`${table.isPrincipal} = true`),
+  ],
+```

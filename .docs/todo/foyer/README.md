@@ -40,7 +40,7 @@
 
 - Décidé (2026-12-23) : seul le propriétaire modifie ou supprime le foyer.
 - Décidé (2026-12-23) : « Supprimer » est possible seulement si le propriétaire est le seul membre validé. Sinon, il désigne un successeur, puis quitte le foyer (#31).
-- Décidé (2026-12-23) : une personne refusée peut redemander. La même ligne repasse à « En attente ».
+- ~~Décidé (2026-12-23) : une personne refusée peut redemander. La même ligne repasse à « En attente ».~~ Remplacé le 2027-01-02.
 - Décidé (2026-12-23) : un non-membre ne voit pas l'e-mail du propriétaire.
 - Décidé (2026-12-23) : « Mes foyers » affiche les demandes en attente, avec un badge et sans accès au détail.
 - Décidé (2026-12-23) : la page détail suit la maquette « porte ».
@@ -51,6 +51,8 @@
 - Décidé (2026-12-29) : le propriétaire a toujours le rôle « Administrateur ». Pour les droits d'un administrateur, vérifier le rôle suffit.
 - Décidé (2026-12-29) : une demande en attente garde le rôle « Membre » en base. Le statut fait foi : un rôle ne donne aucun droit sans le statut « Valider ». Un rôle vide (`null`) est écarté : migration et `null` à gérer partout.
 - Décidé (2026-12-30) : #32 se limite à la refacto de la page détail en composants, sans changer son comportement. Les fonctionnalités (filtres, actions sur les membres, suppression…) se font ensuite, chacune dans son issue.
+- Décidé (2027-01-02) : les rôles et les statuts d'un membre sont des enums PostgreSQL, pas des tables. Les valeurs sont déjà fixées dans le code, et il n'y a plus de données de référence à insérer.
+- Décidé (2027-01-02) : une personne refusée ne peut pas redemander (409). Seul un administrateur du foyer pourra autoriser une nouvelle demande : feature dans le [backlog](../roadmap.md#backlog), à confirmer.
 
 ## À décider
 

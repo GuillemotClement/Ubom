@@ -51,6 +51,7 @@ Qui dépend de quoi : [dependances.md](dependances.md).
 
 - Foyer : régénérer la clé d'invitation.
 - Foyer : notifications par e-mail.
+- Foyer : un administrateur autorise une nouvelle demande après un refus (API et front). Nécessité à confirmer. Piste : supprimer la ligne refusée, pour que la personne puisse redemander.
 
 ## Terminées
 

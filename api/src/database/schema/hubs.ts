@@ -1,7 +1,19 @@
-import { boolean, pgTable, text, unique, uuid } from 'drizzle-orm/pg-core';
+import {
+  boolean,
+  pgTable,
+  text,
+  timestamp,
+  unique,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core';
 import { users } from './users.js';
 import { createdAt, primaryId, updatedAt } from '../drizzle-utils.js';
-import { HUB_ROLE, HUB_STATUS } from '../../features/hubs/hubs.enum.js';
+import { sql } from 'drizzle-orm';
+import {
+  hubUserRoleEnum,
+  hubUserStatusEnum,
+} from '../../features/hubs/hubs.enum.js';
 
 export const hub = pgTable('hub', {
   id: primaryId(),
@@ -12,21 +24,6 @@ export const hub = pgTable('hub', {
   createdAt: createdAt(),
   updatedAt: updatedAt(),
   invitationKey: text('invitation_key').notNull().unique(),
-});
-
-export const hubRole = pgTable('hub_role', {
-  id: primaryId(),
-  // on utilise l'enum pour définir les valeurs possible
-  name: text('name').$type<HUB_ROLE>().notNull().unique(),
-  createdAt: createdAt(),
-  updatedAt: updatedAt(),
-});
-
-export const hubStatus = pgTable('hub_status', {
-  id: primaryId(),
-  name: text('name').$type<HUB_STATUS>().notNull().unique(),
-  createdAt: createdAt(),
-  updatedAt: updatedAt(),
 });
 
 export const hubUser = pgTable(
@@ -40,16 +37,20 @@ export const hubUser = pgTable(
     userId: uuid('user_id')
       .notNull()
       .references(() => users.id, { onDelete: 'cascade' }),
-    hubRoleId: uuid('hub_role_id')
-      .notNull()
-      .references(() => hubRole.id, { onDelete: 'restrict' }),
-    hubStatusId: uuid('hub_status_id')
-      .notNull()
-      .references(() => hubStatus.id, { onDelete: 'restrict' }),
+    role: hubUserRoleEnum('role').notNull().default('member'),
+    status: hubUserStatusEnum('status').notNull().default('waiting'),
     isPrincipal: boolean('is_principal').default(false).notNull(),
     isOwner: boolean('is_owner').notNull(), // indique qui est le propriétaire
-    addedAt: createdAt('add_at').defaultNow(),
+    submitedAt: createdAt('submited_at').defaultNow(), // date de la demande pour rejoindre
     updatedAt: updatedAt(),
+    joinedAt: timestamp('joined_at', { withTimezone: true, mode: 'date' }), // date ou user a été valider dans le foyer
   },
-  (table) => [unique().on(table.userId, table.hubId)],
+  // contrainte -> une demande d'user par foyer
+  (table) => [
+    unique().on(table.userId, table.hubId),
+    // contrainte partiel -> un user ne peut avoir qu'un foyer isPrincipal
+    uniqueIndex('hub_user_one_principal_per_user')
+      .on(table.userId)
+      .where(sql`${table.isPrincipal} = true`),
+  ],
 );
